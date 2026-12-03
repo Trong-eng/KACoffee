@@ -146,11 +146,42 @@ This section examines whether KACoffee can be built and used successfully from f
 
 \subsubsection{Economic Feasibility}
 
+The economic analysis follows the course method: identify the cost and benefit items, give them values, build the cash flow over a number of years and evaluate it with ROI, BEP and NPV. KACoffee has not been operated with real customers yet, so every value below is an \textbf{assumption} for a chain of four branches, the size of the demonstration data; the figures show the order of magnitude and must be recalculated with real transaction volumes and quotations before an investment decision.
+
 \begin{itemize}
-  \item \textbf{Cost of development:} The course project relies on the team's existing computers and a local demonstration environment. The main resource demands are development time, integration work and documentation.
-  \item \textbf{Optional costs:} Hosting, a domain and managed database services are optional costs if remote deployment is later required. The team will confirm service terms and obtain current quotations before making spending commitments.
-  \item \textbf{Expected benefits:} The initial economic benefit will be demonstrated through fewer repeated entries, consistent calculations and easier access to operating information. Financial savings and commercial payback require real transaction volumes and operating costs before they can be estimated credibly.
+  \item \textbf{Development costs (year 0), VND 255 million:} development team salaries of five members for two months at VND 20 million per member per month (VND 200 million); setting up the servers and training the staff of the four branches (VND 15 million); one tablet for the point-of-sale screen in each branch at VND 10 million (VND 40 million).
+  \item \textbf{Operating costs, VND 80 million per year:} cloud hosting with a managed database and daily backup (VND 3 million per month, VND 36 million per year); domain and certificate (VND 4 million); software updates and maintenance by a part-time developer (VND 40 million).
+  \item \textbf{Tangible benefits, VND 223.2 million per year when fully used:}
+  \begin{itemize}
+    \item \emph{Reduced labour costs:} two working hours saved per branch per day on taking phone orders by hand, calculating discounts and points and reconciling orders, at VND 40,000 per hour over 360 days: $2 \times 4 \times 360 \times 40{,}000$ = VND 115.2 million.
+    \item \emph{Increased sales:} 20 additional online orders per day across the chain, with an average value of VND 50,000 and a gross margin of 30\%, over 360 days: $20 \times 50{,}000 \times 0.3 \times 360$ = VND 108 million.
+  \end{itemize}
+  In the first year the system is assumed to reach only 60\% of these benefits (VND 133.92 million) while customers and staff adopt it.
+  \item \textbf{Intangible benefits:} loyal customers through the membership programme, consistent prices and discounts across branches, less waste through bottle exchange, and up-to-date figures for managers. They are not given a value.
 \end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Assumed cash flow of KACoffee over three years (million VND)}\label{tab:cash-flow}
+  \begin{tabular}{|c|r|r|r|r|}
+    \hline
+    \textbf{Year} & \textbf{Costs} & \textbf{Benefits} & \textbf{Net cash flow} & \textbf{Cumulative cash flow} \\ \hline
+    0 & 255.00 & 0.00 & $-$255.00 & $-$255.00 \\ \hline
+    1 & 80.00 & 133.92 & 53.92 & $-$201.08 \\ \hline
+    2 & 80.00 & 223.20 & 143.20 & $-$57.88 \\ \hline
+    3 & 80.00 & 223.20 & 143.20 & 85.32 \\ \hline
+    \textbf{Total} & \textbf{495.00} & \textbf{580.32} & \textbf{85.32} & \\ \hline
+  \end{tabular}
+\end{table}
+
+From Table~\ref{tab:cash-flow}:
+\begin{itemize}
+  \item \textbf{ROI} = (sum of benefits $-$ sum of costs) / sum of costs = (580.32 $-$ 495.00) / 495.00 = 17.2\% over three years.
+  \item \textbf{BEP:} the cumulative cash flow is negative at the end of year 2 ($-$57.88) and the net cash flow of year 3 is 143.20, so BEP = 2 + 57.88 / 143.20 = 2.4 years.
+  \item \textbf{NPV} with a discount rate of 10\%: the present value of the benefits is 121.75 + 184.46 + 167.69 = 473.90 and the present value of the costs is 255.00 + 72.73 + 66.12 + 60.11 = 453.95, so NPV = 473.90 $-$ 453.95 = VND 19.95 million.
+\end{itemize}
+
+The ROI and NPV are positive and the investment is recovered within the third year, so the project is economically feasible under these assumptions. The margin is small, however: if the chain gains fewer online orders than assumed, payback moves beyond three years. The benefits grow with the number of branches while most of the costs do not, so the case becomes stronger as the chain expands.
 
 \subsubsection{Legal \& Regulatory Feasibility}
 
