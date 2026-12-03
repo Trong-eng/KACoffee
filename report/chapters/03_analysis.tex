@@ -271,3 +271,39 @@ These three diagrams are referenced by the \texttt{ref} fragments above. The inc
 
 \paragraph{Award Loyalty Points (shared interaction)}
 \diagram[0.6]{SD-AwardLoyaltyPoints}{Sequence diagram of the Award Loyalty Points interaction used in UC005 and UC008}{fig:sd-award-points}{0.92}
+
+\clearpage
+\subsection{Non-functional Requirements}\label{sec:nfr}
+
+Besides the functional requirements described by the use cases, the system must also meet the following non-functional requirements.
+
+\textbf{Performance Requirements:}
+\begin{itemize}
+  \item The system should serve at least 300 concurrent users (customers, staff, shippers and managers of all branches) without noticeable slowdown.
+  \item For 95\% of requests under normal load, a screen should load, and an order or status change should be confirmed, within 2 seconds.
+  \item Lookups that staff perform while serving a customer, such as finding a member by phone number or listing the orders and deliveries of a branch, should use indexed searches so that they remain fast as the data grows.
+\end{itemize}
+
+\textbf{Operational Requirements:}
+\begin{itemize}
+  \item The system should be available during the opening hours of every branch, from 6:00 to 23:00 every day; planned maintenance should take place outside these hours.
+  \item Customers, staff and shippers use the system through a web browser on desktop computers, tablets at the counter and mobile phones, without installing any application.
+  \item Business settings that change often, such as the delivery fee, the public notice and the support contacts, must be editable by the Admin without redeploying the system.
+  \item The database should be backed up at least once a day, so that no more than one day of data can be lost.
+\end{itemize}
+
+\textbf{Security Requirements:}
+\begin{itemize}
+  \item Passwords must never be stored in plain text; only a salted one-way hash is kept. Refresh tokens are also stored only as hashes and can be revoked.
+  \item Every protected operation must check the role of the user (role-based access control) and, for Staff, Shipper and Manager, the branch of the user. Customers can read and change only their own records, and shippers can update only the deliveries assigned to them.
+  \item Access tokens must expire after a short time (one hour), after which the user must use a valid refresh token or sign in again.
+  \item Data exchanged between the browser and the server must be encrypted with HTTPS in production.
+  \item Important business actions, such as creating orders, changing order and delivery status, assigning deliveries and processing bottle exchanges, must be recorded in an audit log with the acting user and the time.
+\end{itemize}
+
+\textbf{Cultural and Political Requirements:}
+\begin{itemize}
+  \item The user interface is presented in Vietnamese, the language of the customers and employees; prices are shown in Vietnamese đồng (VND) and phone numbers follow the Vietnamese format.
+  \item The collection and processing of customers' personal data (name, phone number, email and address) must comply with Vietnam's regulations on personal data protection (Decree 13/2023/ND-CP); customers can view and update their own profile.
+  \item Screens should follow common accessibility practice, such as readable font sizes, sufficient colour contrast and clear validation messages, so that customers of all ages can order without help.
+\end{itemize}

@@ -1,0 +1,290 @@
+\subsection{User Interface Design}\label{sec:ui-design}
+
+The user interface is designed as a set of screens, one for each class of the View package. KACoffee has four groups of users, and each group has its own part of the web application: the public website and member area for visitors and customers, the staff portal for counter staff, the shipper portal and the administration area for managers and administrators. Every screen of a group shares the same header (V\_AppHeader) and, in the staff and administration portals, the same side menu, so that the arrangement of menus and actions stays consistent across the system.
+
+The prototypes below are wireframes: they fix the content, layout and actions of each screen but not its colours, fonts or images. For readability in this report the prototypes are labelled in English, while the delivered interface is in Vietnamese. Prices are shown in Vietnamese dong (VND); the sample names and values only illustrate the content of each field.
+
+\subsubsection{Interface Prototype}
+
+\paragraph{Homepage}
+\diagram[0.4]{WF-HomePage}{Interface prototype of the homepage}{fig:wf-home}{1.0}
+
+\paragraph{Menu}
+\diagram[0.4]{WF-MenuPage}{Interface prototype of the menu page}{fig:wf-menu}{1.0}
+
+\paragraph{Product Options}
+\diagram[0.4]{WF-ProductOptionsForm}{Interface prototype of the product options form}{fig:wf-options}{0.74}
+
+\paragraph{Cart}
+\diagram[0.4]{WF-CartPage}{Interface prototype of the cart page}{fig:wf-cart}{1.0}
+
+\paragraph{Register Form}
+\diagram[0.4]{WF-RegistrationForm}{Interface prototype of the registration form}{fig:wf-register}{1.0}
+
+\paragraph{Login Form}
+\diagram[0.4]{WF-LoginForm}{Interface prototype of the login form}{fig:wf-login}{1.0}
+
+\paragraph{Header and Log Out}
+The header is not a separate screen: it is the top bar of every prototype in this section. For a visitor it offers Cart, Log In and Register (Figure~\ref{fig:wf-home}); for a signed-in customer it offers Cart, Alerts, Account and Log Out (Figure~\ref{fig:wf-checkout}); in the staff, shipper and administration portals it shows the signed-in employee and Log Out (Figure~\ref{fig:wf-pos}).
+
+\paragraph{Notification Panel}
+The notification panel is part of the membership page (Figure~\ref{fig:wf-membership}); the Alerts button of the customer header opens that page.
+
+\paragraph{Checkout}
+\diagram[0.4]{WF-CheckoutPage}{Interface prototype of the checkout page}{fig:wf-checkout}{1.0}
+
+\paragraph{My Profile}
+\diagram[0.4]{WF-ProfilePage}{Interface prototype of the profile page}{fig:wf-profile}{1.0}
+
+\paragraph{My Orders}
+\diagram[0.4]{WF-OrderHistoryPage}{Interface prototype of the order history page}{fig:wf-history}{1.0}
+
+\paragraph{Order Details}
+\diagram[0.4]{WF-OrderDetailPage}{Interface prototype of the order details page}{fig:wf-detail}{1.0}
+
+\paragraph{Membership and Points}
+\diagram[0.4]{WF-MembershipPage}{Interface prototype of the membership page with the notification panel}{fig:wf-membership}{1.0}
+
+\paragraph{New Order (POS)}
+\diagram[0.4]{WF-POSOrderScreen}{Interface prototype of the POS order screen}{fig:wf-pos}{1.0}
+
+\paragraph{Order Status}
+\diagram[0.4]{WF-OrderStatusScreen}{Interface prototype of the order status screen}{fig:wf-status}{1.0}
+
+\paragraph{Bottle Exchange}
+\diagram[0.4]{WF-BottleExchangeScreen}{Interface prototype of the bottle exchange screen}{fig:wf-bottle}{1.0}
+
+\paragraph{My Deliveries}
+\diagram[0.4]{WF-ShipperDeliveryScreen}{Interface prototype of the shipper's deliveries screen}{fig:wf-shipper}{1.0}
+
+\paragraph{Deliveries}
+\diagram[0.4]{WF-DeliveryBoard}{Interface prototype of the delivery board}{fig:wf-deliveries}{1.0}
+
+\paragraph{Business Dashboard}
+\diagram[0.4]{WF-DashboardPage}{Interface prototype of the business dashboard}{fig:wf-dashboard}{1.0}
+
+\paragraph{Employee Accounts}
+\diagram[0.4]{WF-EmployeePage}{Interface prototype of the employee accounts page}{fig:wf-employees}{1.0}
+
+\paragraph{Audit Log}
+\diagram[0.4]{WF-AuditLogPage}{Interface prototype of the audit log page}{fig:wf-audit}{1.0}
+
+\paragraph{Branches}
+\diagram[0.4]{WF-BranchPage}{Interface prototype of the branches page}{fig:wf-branches}{1.0}
+
+\paragraph{System Settings}
+\diagram[0.4]{WF-SystemSettingsPage}{Interface prototype of the system settings page}{fig:wf-settings}{1.0}
+
+\paragraph{Performance Targets}
+\diagram[0.4]{WF-TargetPage}{Interface prototype of the performance targets page}{fig:wf-targets}{1.0}
+
+\paragraph{Categories}
+\diagram[0.4]{WF-CategoryPage}{Interface prototype of the categories page}{fig:wf-categories}{1.0}
+
+\paragraph{Products}
+\diagram[0.4]{WF-ProductPage}{Interface prototype of the products page}{fig:wf-products}{1.0}
+
+\paragraph{Discount Codes}
+\diagram[0.4]{WF-DiscountCodePage}{Interface prototype of the discount codes page}{fig:wf-discounts}{1.0}
+
+\paragraph{Bottle Exchange History}
+\diagram[0.4]{WF-BottleExchangeHistoryPage}{Interface prototype of the bottle exchange history page}{fig:wf-bottle-history}{1.0}
+
+% ---- Interface specification tables (layout of the template's 4.4.2) ----
+\newcommand{\uispec}[4]{%
+  \par\noindent
+  \begin{tabularx}{\textwidth}{|L{4.6cm}|Y|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Interface}} & \multicolumn{1}{c|}{\textbf{#1}} \\ \hline
+    Content & #2 \\ \hline
+    Condition & #3 \\ \hline
+    Complexity & #4 \\ \hline
+  \end{tabularx}\par\medskip}
+
+\subsubsection{Interface Specification}
+
+Each interface is specified by its content, the condition under which it is opened and its complexity. The complexity is Simple for a screen that shows data or submits one short form, Medium for a screen that combines a form with a list or several actions, and Complex for a screen that assembles a whole order or coordinates several kinds of data.
+
+\paragraph{Homepage}
+\uispec{Homepage (V\_HomePage)}
+  {Public landing page with the brand headline, the public notice, the best-selling products and the support contacts.}
+  {None; opened at the root address of the website by any visitor.}
+  {Simple}
+
+\paragraph{Menu}
+\uispec{Menu (V\_MenuPage)}
+  {Active products grouped by category, with search by name, description or flavour; each product shows its price range and a button to choose options (UC012).}
+  {Any visitor selects ``Menu'' or ``View Menu''.}
+  {Medium}
+
+\paragraph{Product Options}
+\uispec{Product Options (V\_ProductOptionsForm)}
+  {Dialog for one product: size, ice level, sugar level, quantity (1--50) and an optional note, with the line total; adds the configured product to the cart (UC013) or saves the changes of a cart line (UC014).}
+  {Any visitor selects ``Choose options'' on the menu, or ``Edit'' on a cart line.}
+  {Simple}
+
+\paragraph{Cart}
+\uispec{Cart (V\_CartPage)}
+  {Cart lines with options, unit price, quantity and line total; actions to edit a line (UC014) or remove it (UC015); subtotal and the button to check out.}
+  {Any visitor selects the Cart button of the header. The cart is kept in the browser and needs no account.}
+  {Medium}
+
+\paragraph{Register Form}
+\uispec{Register Form (V\_RegistrationForm)}
+  {Registration form with full name, phone number, password and optional email, and field-level validation messages (UC001).}
+  {A visitor who is not signed in selects ``Register''.}
+  {Simple}
+
+\paragraph{Login Form}
+\uispec{Login Form (V\_LoginForm)}
+  {Sign-in form of one portal: phone number and password for customers, username and password for staff, shippers and administrators; shows ``Invalid credentials'' on failure (UC006).}
+  {A user who is not signed in selects ``Log In'', opens a protected page, or opens the sign-in page of the staff, shipper or administration portal.}
+  {Simple}
+
+\paragraph{Header and Log Out}
+\uispec{Header (V\_AppHeader)}
+  {Brand, navigation links and the account actions: Cart, Log In and Register for visitors; Cart, Alerts, Account and Log Out for customers; the employee's name and branch and Log Out in the portals (UC007).}
+  {Shown at the top of every screen; Log Out is offered only to a signed-in user.}
+  {Simple}
+
+\paragraph{Notification Panel}
+\uispec{Notification Panel (V\_NotificationPanel)}
+  {The customer's notifications, newest first, with unread ones highlighted and an action to mark all as read (UC020).}
+  {A signed-in customer selects ``Alerts'' in the header or opens the membership page.}
+  {Simple}
+
+\paragraph{Checkout}
+\uispec{Checkout (V\_CheckoutPage)}
+  {Branch, fulfilment method (store pickup or delivery in Hanoi), recipient name and phone, delivery address, order note, discount code with preview (UC016), and the order summary with subtotal, discount, delivery fee and total; places the order (UC002).}
+  {A signed-in customer selects ``Checkout'' with at least one product in the cart; a visitor who is not signed in is sent to the login form first.}
+  {Complex}
+
+\paragraph{My Profile}
+\uispec{My Profile (V\_ProfilePage)}
+  {The customer's phone number and rank (read only), full name, email and default delivery address, with a button to save the changes (UC011).}
+  {A signed-in customer selects ``Account'' in the header or ``My Profile'' in the account menu.}
+  {Simple}
+
+\paragraph{My Orders}
+\uispec{My Orders (V\_OrderHistoryPage)}
+  {The customer's orders, newest first, with order number, date, fulfilment method, status and total, and a link to each order's details (UC017).}
+  {A signed-in customer selects ``My Orders'' in the account menu.}
+  {Simple}
+
+\paragraph{Order Details}
+\uispec{Order Details (V\_OrderDetailPage)}
+  {Order number, status progress, branch, recipient, address, payment state, items with options, totals and status history; ``Cancel Order'' is enabled only while the order is preparing (UC018).}
+  {A signed-in customer selects ``View'' on one of their own orders, or has just placed an order.}
+  {Medium}
+
+\paragraph{Membership and Points}
+\uispec{Membership and Points (V\_MembershipPage)}
+  {Current rank, total points and progress to the next rank, the rank thresholds, the notification panel, the point history and the discount codes available to the rank (UC019).}
+  {A signed-in customer selects ``Membership \& Points'' in the account menu or ``Alerts'' in the header.}
+  {Medium}
+
+\paragraph{New Order (POS)}
+\uispec{New Order (V\_POSOrderScreen)}
+  {Order source (in-store or phone), product selector with size, ice, sugar, serving option and quantity, line items with running subtotal, member lookup by phone (UC021), recipient and fulfilment, discount code for members (UC016), order note and the confirm and cancel buttons; shows the created order with the total calculated by the system (UC003).}
+  {A signed-in Staff member, Manager or Admin selects ``New Order (POS)'' in the staff menu.}
+  {Complex}
+
+\paragraph{Order Status}
+\uispec{Order Status (V\_OrderStatusScreen)}
+  {The branch's orders with source, fulfilment method, customer and status, filtered by text and status; each row offers only the allowed actions: Ready or Cancel for a preparing order and Complete for a ready pickup order (UC008).}
+  {A signed-in Staff member, Manager or Admin opens the staff portal or selects ``Order Status''.}
+  {Medium}
+
+\paragraph{Bottle Exchange}
+\uispec{Bottle Exchange (V\_BottleExchangeScreen)}
+  {Form with the number of returned bottles, the reward product, the optional member phone and a note; shows the reward quantity, the eligible bottled products and the recorded exchange (UC010).}
+  {A signed-in Staff member, Manager or Admin selects ``Bottle Exchange'' in the staff menu.}
+  {Simple}
+
+\paragraph{My Deliveries}
+\uispec{My Deliveries (V\_ShipperDeliveryScreen)}
+  {The deliveries assigned to the shipper, each with recipient, address, items, amount to collect and status, and the actions allowed from that status: Confirm Pickup, Start Delivery, Confirm Delivered, or Report Failed with a reason (UC005).}
+  {A signed-in Shipper opens the shipper portal.}
+  {Medium}
+
+\paragraph{Deliveries}
+\uispec{Deliveries (V\_DeliveryBoard)}
+  {Deliveries in scope with order number, recipient and address, status and shipper, filtered by branch, status and text; a shipper selector with Assign or Reassign for pending and failed deliveries (UC009).}
+  {A signed-in Manager (own branch) or Admin (all branches) selects ``Deliveries''.}
+  {Medium}
+
+\paragraph{Business Dashboard}
+\uispec{Business Dashboard (V\_DashboardPage)}
+  {Key figures (orders, completed orders, revenue, customers, open orders), revenue by day, delivery performance, staff performance and branch target progress, filtered by branch (UC036).}
+  {A signed-in Manager (own branch) or Admin (any branch) opens the administration area.}
+  {Medium}
+
+\paragraph{Employee Accounts}
+\uispec{Employee Accounts (V\_EmployeePage)}
+  {Form for a new employee account (branch, role, username, password, full name, phone) and the employee list with filters and an Edit action that loads an account into the form (UC031, UC032).}
+  {A signed-in Manager (Staff and Shipper accounts of the own branch) or Admin (all accounts) selects ``Employees''.}
+  {Medium}
+
+\paragraph{Audit Log}
+\uispec{Audit Log (V\_AuditLogPage)}
+  {Read-only list of recorded actions with time, actor, action, entity and description, filtered by branch, action and text (UC037).}
+  {A signed-in Manager (own branch) or Admin (all branches) selects ``Audit Log''.}
+  {Simple}
+
+\paragraph{Branches}
+\uispec{Branches (V\_BranchPage)}
+  {Branch form (code, name, phone, address, city, opening hours, map link, image and amenities) and the branch list with an Edit action (UC029, UC030).}
+  {A signed-in Admin selects ``Branches''.}
+  {Medium}
+
+\paragraph{System Settings}
+\uispec{System Settings (V\_SystemSettingsPage)}
+  {Form with the site title, home page headline and subheadline, support phone and email, delivery fee and public notice (UC035).}
+  {A signed-in Admin selects ``System Settings''.}
+  {Simple}
+
+\paragraph{Performance Targets}
+\uispec{Performance Targets (V\_TargetPage)}
+  {Monthly targets and bonus rules per role (orders, revenue, deliveries, bonus rate, bonuses per extra order or delivery, flat bonus, active state) and per branch, each with its list and Edit action (UC033, UC034).}
+  {A signed-in Admin selects ``Targets''.}
+  {Medium}
+
+\paragraph{Categories}
+\uispec{Categories (V\_CategoryPage)}
+  {Category form (name, slug, display order, description, active state) and the category list with Edit and Delete actions (UC026--UC028).}
+  {A signed-in Admin selects ``Categories''.}
+  {Simple}
+
+\paragraph{Products}
+\uispec{Products (V\_ProductPage)}
+  {Product form (category, name, slug, product type, medium, small and large prices, image, badge, flavour note, description, and the featured, active, online and in-store flags) and the searchable product list with Edit and Delete actions (UC023--UC025).}
+  {A signed-in Admin selects ``Products''.}
+  {Medium}
+
+\paragraph{Discount Codes}
+\uispec{Discount Codes (V\_DiscountCodePage)}
+  {Discount code form (code, description, percentage or fixed type, value, minimum order value, eligible ranks), the success message and the code list with an Edit action that also exposes the validity dates and the active state (UC004, UC022).}
+  {A signed-in Admin selects ``Discount Codes''.}
+  {Medium}
+
+\paragraph{Bottle Exchange History}
+\uispec{Bottle Exchange History (V\_BottleExchangeHistoryPage)}
+  {Read-only list of bottle exchanges of all branches with time, branch, staff member, member, returned bottles and reward (UC038).}
+  {A signed-in Admin selects ``Bottle Exchanges''.}
+  {Simple}
+
+\subsubsection{Screen Flow}
+
+The screen flows show how the users of each group move between the screens. A box is a screen and an arrow is the action that opens the next screen.
+
+\paragraph{Visitor and Customer Screen Flow}
+\diagram[0.62]{SF-Customer}{Screen flow of visitors and customers}{fig:sf-customer}{1.0}
+
+\paragraph{Staff Screen Flow}
+\diagram[0.4]{SF-Staff}{Screen flow of the staff portal}{fig:sf-staff}{0.85}
+
+\paragraph{Shipper Screen Flow}
+\diagram[0.3]{SF-Shipper}{Screen flow of the shipper portal}{fig:sf-shipper}{0.6}
+
+\paragraph{Manager and Admin Screen Flow}
+\diagram[0.7]{SF-Admin}{Screen flow of the administration area}{fig:sf-admin}{1.0}

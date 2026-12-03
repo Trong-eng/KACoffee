@@ -1,0 +1,2790 @@
+[
+ {
+  "class": "Branch",
+  "module": "admin",
+  "table": "branches",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "code",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(50)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "address",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(255)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "city",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "phone",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(20)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "opening_hours",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "map_url",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(500)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "image_url",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(500)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "amenities_text",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "Role",
+  "module": "admin",
+  "table": "roles",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "code",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(30)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(50)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "Employee",
+  "module": "admin",
+  "table": "employees",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "branch_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "branches.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "role_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "roles.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "username",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(50)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "password_hash",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(255)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "full_name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "phone",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(20)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "branch",
+    "target": "Branch"
+   },
+   {
+    "name": "role",
+    "target": "Role"
+   }
+  ]
+ },
+ {
+  "class": "AuditLog",
+  "module": "audit_logs",
+  "table": "audit_logs",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "actor_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "actor_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "actor_name",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "branch_id",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "action",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(80)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "entity_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(50)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "entity_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "payload_json",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": "current time"
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "RefreshToken",
+  "module": "auth",
+  "table": "refresh_tokens",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "actor_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "actor_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "token_hash",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(255)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "expires_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "revoked_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "BottleExchangeRecord",
+  "module": "bottle_exchange",
+  "table": "bottle_exchange_records",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "branch_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "branches.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "customer_id",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": "customers.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "processed_by_employee_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "employees.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "returned_bottle_qty",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "reward_product_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "products.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "reward_quantity",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 1
+   },
+   {
+    "name": "customer_phone_snapshot",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(20)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "reward_product_name_snapshot",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(150)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "note",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "branch",
+    "target": "Branch"
+   },
+   {
+    "name": "customer",
+    "target": "Customer"
+   },
+   {
+    "name": "reward_product",
+    "target": "Product"
+   },
+   {
+    "name": "processor",
+    "target": "Employee"
+   }
+  ]
+ },
+ {
+  "class": "Category",
+  "module": "catalog",
+  "table": "categories",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "slug",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "display_order",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "Product",
+  "module": "catalog",
+  "table": "products",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "category_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "categories.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(150)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "slug",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(150)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "product_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "price_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "small_price_vnd",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "large_price_vnd",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "image_url",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(255)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "badge_text",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(80)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "flavor_note",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(120)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_featured",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": false
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "track_inventory",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": false
+   },
+   {
+    "name": "inventory_qty",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "is_online_available",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "is_in_store_available",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "category",
+    "target": "Category"
+   }
+  ]
+ },
+ {
+  "class": "CustomerNotification",
+  "module": "customer_notifications",
+  "table": "customer_notifications",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "customer_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "customers.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "notification_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(40)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(150)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "message",
+    "python": "Mapped[str]",
+    "type": "TEXT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_read",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": false
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "customer",
+    "target": "Customer"
+   }
+  ]
+ },
+ {
+  "class": "Customer",
+  "module": "customers",
+  "table": "customers",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "phone",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "password_hash",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(255)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "full_name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(255)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "membership_rank_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "membership_ranks.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "total_points",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "default_address_line",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(255)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "default_ward",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "default_district",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "default_city",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "membership_rank",
+    "target": "MembershipRank"
+   },
+   {
+    "name": "point_entries",
+    "target": "CustomerPointLedger",
+    "back_populates": "customer"
+   }
+  ]
+ },
+ {
+  "class": "Delivery",
+  "module": "deliveries",
+  "table": "deliveries",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "order_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "orders.id",
+    "unique": true,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "branch_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "branches.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "shipper_employee_id",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": "employees.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "status",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(30)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "delivery_note",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "failure_reason",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "assigned_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "picked_up_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "delivering_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "delivered_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "failed_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   },
+   {
+    "name": "updated_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time",
+    "onupdate": true
+   }
+  ],
+  "relationships": [
+   {
+    "name": "order",
+    "target": "Order"
+   },
+   {
+    "name": "branch",
+    "target": "Branch"
+   },
+   {
+    "name": "shipper",
+    "target": "Employee"
+   },
+   {
+    "name": "history_entries",
+    "target": "DeliveryStatusHistory",
+    "back_populates": "delivery",
+    "cascade": "all, delete-orphan"
+   }
+  ]
+ },
+ {
+  "class": "DeliveryStatusHistory",
+  "module": "deliveries",
+  "table": "delivery_status_history",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "delivery_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "deliveries.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "from_status",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(30)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "to_status",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(30)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "changed_by_employee_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "employees.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "note",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "delivery",
+    "target": "Delivery",
+    "back_populates": "history_entries"
+   }
+  ]
+ },
+ {
+  "class": "Discount",
+  "module": "discounts",
+  "table": "discounts",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "code",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(50)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "discount_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "min_order_value_vnd",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "start_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "end_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "DiscountRankEligibility",
+  "module": "discounts",
+  "table": "discount_rank_eligibilities",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "discount_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "discounts.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "membership_rank_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "membership_ranks.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "CustomerDiscountUsage",
+  "module": "discounts",
+  "table": "customer_discount_usages",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "customer_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "customers.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "discount_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "discounts.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "order_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "orders.id",
+    "unique": true,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "used_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "MembershipRank",
+  "module": "membership",
+  "table": "membership_ranks",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "code",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(30)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(50)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "min_points",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "priority",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "CustomerPointLedger",
+  "module": "membership",
+  "table": "customer_point_ledger",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "customer_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "customers.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "order_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "orders.id",
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "points_delta",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "reason",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "customer",
+    "target": "Customer",
+    "back_populates": "point_entries"
+   }
+  ]
+ },
+ {
+  "class": "Order",
+  "module": "orders",
+  "table": "orders",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "order_no",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(30)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "branch_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "branches.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "customer_id",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": "customers.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "created_by_employee_id",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": "employees.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "source",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "fulfillment_method",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "status",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "payment_method",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "payment_status",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "subtotal_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "discount_id",
+    "python": "Mapped[int | None]",
+    "type": "INT",
+    "nullable": true,
+    "pk": false,
+    "fk": "discounts.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "discount_code_snapshot",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(50)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "discount_amount_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "delivery_fee_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "total_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "recipient_name",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "recipient_phone",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "address_line",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(255)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "ward",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "district",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "city",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(100)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "note",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "points_awarded_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "completed_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "cancelled_at",
+    "python": "Mapped[datetime | None]",
+    "type": "DATETIME",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": [
+   {
+    "name": "branch",
+    "target": "Branch"
+   },
+   {
+    "name": "customer",
+    "target": "Customer"
+   },
+   {
+    "name": "items",
+    "target": "OrderItem",
+    "back_populates": "order",
+    "cascade": "all, delete-orphan"
+   }
+  ]
+ },
+ {
+  "class": "OrderItem",
+  "module": "orders",
+  "table": "order_items",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "order_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "orders.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "product_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "products.id",
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "product_name_snapshot",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(150)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "product_type_snapshot",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "serving_option",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "takeaway"
+   },
+   {
+    "name": "size_option",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "medium"
+   },
+   {
+    "name": "ice_level",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "normal_ice"
+   },
+   {
+    "name": "sugar_level",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "normal_sugar"
+   },
+   {
+    "name": "unit_price_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "quantity",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "line_total_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "is_free_item",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": false
+   },
+   {
+    "name": "note",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   }
+  ],
+  "relationships": [
+   {
+    "name": "order",
+    "target": "Order",
+    "back_populates": "items"
+   }
+  ]
+ },
+ {
+  "class": "OrderStatusHistory",
+  "module": "orders",
+  "table": "order_status_history",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "order_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "orders.id",
+    "unique": false,
+    "index": true,
+    "default": null
+   },
+   {
+    "name": "from_status",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(20)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "to_status",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "changed_by_actor_type",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(20)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "changed_by_actor_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "note",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "changed_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "RoleTargetPolicy",
+  "module": "performance_targets",
+  "table": "role_target_policies",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "role_code",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(30)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "monthly_order_target",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "monthly_revenue_target_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "monthly_delivery_target",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "bonus_rate_percent",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "bonus_per_extra_order_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "bonus_per_extra_delivery_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "bonus_flat_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "updated_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time",
+    "onupdate": true
+   }
+  ],
+  "relationships": []
+ },
+ {
+  "class": "BranchTargetPolicy",
+  "module": "performance_targets",
+  "table": "branch_target_policies",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "branch_id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": "branches.id",
+    "unique": true,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "monthly_order_target",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "monthly_revenue_target_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "bonus_rate_percent",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "bonus_flat_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 0
+   },
+   {
+    "name": "is_active",
+    "python": "Mapped[bool]",
+    "type": "BOOLEAN",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": true
+   },
+   {
+    "name": "updated_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time",
+    "onupdate": true
+   }
+  ],
+  "relationships": [
+   {
+    "name": "branch",
+    "target": "Branch"
+   }
+  ]
+ },
+ {
+  "class": "SystemSetting",
+  "module": "system_settings",
+  "table": "system_settings",
+  "columns": [
+   {
+    "name": "id",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": true,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "site_title",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(100)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "KACoffee"
+   },
+   {
+    "name": "brand_headline",
+    "python": "Mapped[str]",
+    "type": "VARCHAR(255)",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "Fresh coffee, trusted service, and one shared membership across every KACoffee branch."
+   },
+   {
+    "name": "brand_subheadline",
+    "python": "Mapped[str]",
+    "type": "TEXT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "Discover signature drinks, easy online ordering, and branch-to-branch consistency that lets customers enjoy the same membership benefits anywhere in the KACoffee chain."
+   },
+   {
+    "name": "support_phone",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(20)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "support_email",
+    "python": "Mapped[str | None]",
+    "type": "VARCHAR(255)",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "delivery_fee_vnd",
+    "python": "Mapped[int]",
+    "type": "INT",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": 20000
+   },
+   {
+    "name": "public_notice",
+    "python": "Mapped[str | None]",
+    "type": "TEXT",
+    "nullable": true,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time"
+   },
+   {
+    "name": "updated_at",
+    "python": "Mapped[datetime]",
+    "type": "DATETIME",
+    "nullable": false,
+    "pk": false,
+    "fk": null,
+    "unique": false,
+    "index": false,
+    "default": "current time",
+    "onupdate": true
+   }
+  ],
+  "relationships": []
+ }
+]

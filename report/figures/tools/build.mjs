@@ -7,11 +7,16 @@ import { FIG_DIR } from "./lib.mjs";
 
 const toolDir = path.join(FIG_DIR, "tools");
 const wanted = process.argv.slice(2);
-const files = fs.readdirSync(toolDir).filter((f) => /^(ad_|uc_|sd_).*\.mjs$/.test(f)).sort();
+const files = fs.readdirSync(toolDir).filter((f) => /^(ad_|uc_|sd_|pk_|cd_|er_|wf_|sf_).*\.mjs$/.test(f)).sort();
 const report = [];
+// A generator returns one diagram, or an array of diagrams (e.g. one per screen).
+const diagrams = [];
 for (const f of files) {
   const mod = await import(`./${f}`);
   const d = f.startsWith("sd_") ? (await import("./seq.mjs")).Sequence.build(mod.default) : mod.default();
+  diagrams.push(...(Array.isArray(d) ? d : [d]));
+}
+for (const d of diagrams) {
   if (wanted.length && !wanted.includes(d.name)) continue;
   const r = d.save();
   report.push(r);
