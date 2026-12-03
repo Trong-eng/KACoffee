@@ -1,6 +1,6 @@
 import { Sequence } from "./seq.mjs";
 
-// SD-UC004 Manage Discount Codes
+// SD-UC004 Create Discount Code
 export default function () {
   const s = new Sequence("SD-UC004", {
     title: "UC004",

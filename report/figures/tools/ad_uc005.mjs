@@ -25,7 +25,7 @@ export default function () {
   d.action("hand", "Hand over, collect payment and confirm success", H, 6, { w: 190, h: 50 });
   d.action("ok", "Set delivery delivered; set order completed and paid", S, 6, { w: 200, h: 50, dx: M });
   d.decision("dP", S, 7, { dx: M });
-  d.action("pts", "Award loyalty points; upgrade rank if reached (UC025)", S, 8, { w: 200, h: 50, dx: M });
+  d.action("pts", "Award loyalty points; upgrade rank if reached", S, 8, { w: 200, h: 50, dx: M });
   d.decision("mP", S, 9, { dx: M });
   d.action("show", "Display the updated delivery", S, 10, { w: 200, dx: M });
   d.end("e1", S, 11, { dx: M });

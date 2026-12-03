@@ -2,69 +2,100 @@
 
 \subsection{General Use Case Diagram}
 
-Figure~\ref{fig:general-uc} depicts the general use case diagram of the KACoffee system. The system boundary contains the browser interface, the application API and the data managed by the system; the database, services and authentication tokens are internal parts of the system and are therefore not actors. External services such as payment gateways, SMS verification and GPS tracking are outside this release and do not appear in the diagram.
+A use case represents one sequence of events between an actor and the system, with a clear start, a clear end and an observable result; it is not a group of functions. The functional requirements of KACoffee are therefore not drawn as one top-level diagram of broad functions such as ``manage products''. Instead, they are first decomposed into eight packages (Figure~\ref{fig:uc-packages}), and each package has its own use case diagram whose use cases are single, complete interactions (Figures~\ref{fig:uc-p1} to~\ref{fig:uc-p8}).
 
-\diagram{general_use_case}{General use case diagram of the KACoffee system}{fig:general-uc}{1.0}
+The system boundary contains the browser interface, the application API and the data managed by the system; the database, services and authentication tokens are internal parts of the system and are therefore not actors. External services such as payment gateways, SMS verification and GPS tracking are outside this release and do not appear in the diagrams.
 
-The system has six actors:
+\diagram[0.62]{UC-Packages}{Package diagram: functional decomposition of KACoffee into use case packages}{fig:uc-packages}{0.85}
+
+The system has six concrete actors and three abstract actors:
 
 \begin{itemize}
-  \item \textbf{Guest:} Represents a visitor who has not signed in. A Guest can browse the public menu and content, prepare a cart and register as a Customer. Upon successful registration, the visitor becomes a Customer.
-  \item \textbf{Customer:} Represents a registered member who signs in with a phone number. Customers place online orders for pickup or delivery, manage their profile, review and cancel their own orders while they are still being prepared, and view their membership rank, points and notifications.
+  \item \textbf{Visitor} (abstract): any person who uses the KACoffee website, signed in or not. A Visitor can browse the menu and prepare a cart.
+  \item \textbf{Guest:} Represents a visitor who has no account yet. A Guest can register as a Customer; upon successful registration, the visitor becomes a Customer.
+  \item \textbf{User} (abstract): a visitor who has an account, either a customer account or an employee account. A User signs in and signs out.
+  \item \textbf{Customer:} Represents a registered member who signs in with a phone number. Customers place online orders for pickup or delivery, update their profile, review and cancel their own orders while they are still being prepared, and view their membership rank, points and notifications.
   \item \textbf{Staff:} Represents a store employee working at the counter of one branch. Staff create staff-assisted orders for walk-in customers and telephone callers, look up members by phone number, update the status of the branch's orders and process bottle exchanges.
   \item \textbf{Shipper:} Represents a delivery employee of a branch. Shippers view the deliveries assigned to them and record pickup, delivery progress and a successful or failed outcome.
-  \item \textbf{Manager:} Represents the supervisor of one branch. Managers assign and reassign shippers, manage Staff and Shipper accounts of their branch and view the branch's reports, target progress and audit log. Managers may also use the Staff functions.
-  \item \textbf{Admin:} Represents the system administrator. Admin manages system-wide products, categories, branches, employee accounts, discount codes, performance targets and system settings, and can view reports for all branches. Admin may also use the Staff and Manager functions.
+  \item \textbf{Manager:} Represents the supervisor of one branch. Managers assign and reassign shippers, create and update Staff and Shipper accounts of their branch and view the branch's dashboard and audit log.
+  \item \textbf{Admin:} Represents the system administrator. Admin maintains the products, categories, discount codes, branches, performance targets and system settings, and can see the data of all branches.
+  \item \textbf{Employee} (abstract): groups the internal accounts that sign in through the shared employee authentication service; it is not a separate user group.
 \end{itemize}
 
-To keep the diagram readable, actor generalisation is used where one role can perform every use case of another: Manager specialises Staff and Admin specialises Manager, so the Staff use cases are drawn only once. \textit{Employee} is an abstract actor that groups the internal accounts (Staff and Shipper, and through them Manager and Admin) which sign in through the shared employee authentication service; it is not a separate user group.
+Each use case is started by exactly one primary actor, so no use case is linked to two actors. When several actors can perform the same use case, they inherit it from a common parent instead (Figure~\ref{fig:uc-actors}): a specialised actor takes part in every use case of its parent with the same role. Guest and User specialise Visitor, so both can browse the menu and use the cart; Customer and Employee specialise User, so both sign in and sign out through UC006 and UC007; Manager specialises Staff and Admin specialises Manager, so a Manager or an Admin can also perform the Staff use cases, and the Staff use cases are drawn only once.
 
-Table~\ref{tab:uc-catalogue} lists the use cases shown in the diagram. UC001 to UC005 are the five core use cases of the project; UC006 to UC010 are supporting use cases that complete the order lifecycle. These ten use cases are specified in Section~\ref{sec:uc-details} and modelled in Section~\ref{sec:activity}. The remaining use cases are included to show the full scope of the system.
+\diagram[0.4]{UC-Actors}{Actors of the KACoffee system and their generalisation}{fig:uc-actors}{0.62}
 
-\begin{longtable}{|L{1.5cm}|L{6.2cm}|L{6.4cm}|}
+The use case diagrams of the eight packages follow. A use case that belongs to one package but extends a use case of another package, such as UC016 Apply Discount Code, is drawn again in the diagram of the package that uses it.
+
+\diagram[0.42]{UC-P1-Account}{Use case diagram of package P1 Account}{fig:uc-p1}{0.62}
+\diagram[0.5]{UC-P2-OnlineOrdering}{Use case diagram of package P2 Online Ordering}{fig:uc-p2}{0.9}
+\diagram[0.25]{UC-P3-Membership}{Use case diagram of package P3 Membership}{fig:uc-p3}{0.55}
+\diagram[0.36]{UC-P4-StoreOperations}{Use case diagram of package P4 Store Operations}{fig:uc-p4}{0.8}
+\diagram[0.25]{UC-P5-Delivery}{Use case diagram of package P5 Delivery}{fig:uc-p5}{0.62}
+\diagram[0.55]{UC-P6-Catalogue}{Use case diagram of package P6 Catalogue and Promotions}{fig:uc-p6}{0.55}
+\diagram[0.55]{UC-P7-Administration}{Use case diagram of package P7 Branch and Staff Administration}{fig:uc-p7}{0.6}
+\diagram[0.32]{UC-P8-Reporting}{Use case diagram of package P8 Reporting and Monitoring}{fig:uc-p8}{0.62}
+
+Table~\ref{tab:uc-catalogue} lists all use cases. UC001 to UC005 are the five core use cases of the project; UC006 to UC010 are supporting use cases that complete the order lifecycle. These ten use cases are specified in Section~\ref{sec:uc-details} and modelled in Sections~\ref{sec:activity} and~\ref{sec:sequence}. The remaining use cases complete the scope of the system.
+
+\begin{longtable}{|L{1.4cm}|L{5.4cm}|L{3.2cm}|L{4.1cm}|}
   \caption{Use case catalogue}\label{tab:uc-catalogue}\\
   \hline
-  \textbf{Code} & \textbf{Use case} & \textbf{Actors} \\ \hline
+  \textbf{Code} & \textbf{Use case} & \textbf{Package} & \textbf{Primary actor} \\ \hline
   \endfirsthead
   \hline
-  \textbf{Code} & \textbf{Use case} & \textbf{Actors} \\ \hline
+  \textbf{Code} & \textbf{Use case} & \textbf{Package} & \textbf{Primary actor} \\ \hline
   \endhead
-  UC001 & Register as Customer & Guest \\ \hline
-  UC002 & Place Online Order & Customer \\ \hline
-  UC003 & Create Staff-Assisted Order & Staff (also Manager, Admin) \\ \hline
-  UC004 & Manage Discount Codes & Admin \\ \hline
-  UC005 & Update Delivery Status & Shipper \\ \hline
-  UC006 & Log In & Customer, Staff, Shipper, Manager, Admin \\ \hline
-  UC007 & Log Out & Customer, Staff, Shipper, Manager, Admin \\ \hline
-  UC008 & Update Store Order Status & Staff (also Manager, Admin) \\ \hline
-  UC009 & Assign Delivery & Manager, Admin \\ \hline
-  UC010 & Process Bottle Exchange & Staff (also Manager, Admin) \\ \hline
-  UC011 & Browse Menu and Public Content & Guest, Customer \\ \hline
-  UC012 & Manage Cart & Guest, Customer \\ \hline
-  UC013 & Manage Profile & Customer \\ \hline
-  UC014 & View Orders and Order Tracking & Customer \\ \hline
-  UC015 & Cancel Own Order & Customer \\ \hline
-  UC016 & View Membership, Points and Notifications & Customer \\ \hline
-  UC017 & Manage Products and Categories & Admin \\ \hline
-  UC018 & Manage Branches & Admin \\ \hline
-  UC019 & Manage Employees & Manager (own branch), Admin \\ \hline
-  UC020 & View Reports and Audit Logs & Manager (own branch), Admin \\ \hline
-  UC021 & Configure Targets and System Settings & Admin \\ \hline
-  UC022 & View Bottle Exchange History & Admin \\ \hline
-  UC023 & Validate Discount Code & --- (extends UC002, UC003) \\ \hline
-  UC024 & Look Up Member & --- (extends UC003) \\ \hline
-  UC025 & Award Loyalty Points & --- (extends UC005, UC008) \\ \hline
+  UC001 & Register as Customer & P1 Account & Guest \\ \hline
+  UC002 & Place Online Order & P2 Online Ordering & Customer \\ \hline
+  UC003 & Create Staff-Assisted Order & P4 Store Operations & Staff (also Manager, Admin) \\ \hline
+  UC004 & Create Discount Code & P6 Catalogue and Promotions & Admin \\ \hline
+  UC005 & Update Delivery Status & P5 Delivery & Shipper \\ \hline
+  UC006 & Log In & P1 Account & User (Customer, Employee and their children) \\ \hline
+  UC007 & Log Out & P1 Account & User (Customer, Employee and their children) \\ \hline
+  UC008 & Update Store Order Status & P4 Store Operations & Staff (also Manager, Admin) \\ \hline
+  UC009 & Assign Delivery & P5 Delivery & Manager (also Admin) \\ \hline
+  UC010 & Process Bottle Exchange & P4 Store Operations & Staff (also Manager, Admin) \\ \hline
+  UC011 & Update Profile & P1 Account & Customer \\ \hline
+  UC012 & Browse Menu & P2 Online Ordering & Visitor (Guest, User) \\ \hline
+  UC013 & Add Product to Cart & P2 Online Ordering & Visitor (Guest, User) \\ \hline
+  UC014 & Update Cart Item & P2 Online Ordering & Visitor (Guest, User) \\ \hline
+  UC015 & Remove Product from Cart & P2 Online Ordering & Visitor (Guest, User) \\ \hline
+  UC016 & Apply Discount Code & P2 Online Ordering & --- (extends UC002, UC003) \\ \hline
+  UC017 & View Order History & P2 Online Ordering & Customer \\ \hline
+  UC018 & Cancel Own Order & P2 Online Ordering & --- (extends UC017) \\ \hline
+  UC019 & View Membership and Points & P3 Membership & Customer \\ \hline
+  UC020 & View Notifications & P3 Membership & Customer \\ \hline
+  UC021 & Look Up Member & P4 Store Operations & --- (extends UC003) \\ \hline
+  UC022 & Update Discount Code & P6 Catalogue and Promotions & Admin \\ \hline
+  UC023 & Create Product & P6 Catalogue and Promotions & Admin \\ \hline
+  UC024 & Update Product & P6 Catalogue and Promotions & Admin \\ \hline
+  UC025 & Delete Product & P6 Catalogue and Promotions & Admin \\ \hline
+  UC026 & Create Category & P6 Catalogue and Promotions & Admin \\ \hline
+  UC027 & Update Category & P6 Catalogue and Promotions & Admin \\ \hline
+  UC028 & Delete Category & P6 Catalogue and Promotions & Admin \\ \hline
+  UC029 & Create Branch & P7 Branch and Staff Administration & Admin \\ \hline
+  UC030 & Update Branch & P7 Branch and Staff Administration & Admin \\ \hline
+  UC031 & Create Employee Account & P7 Branch and Staff Administration & Manager, own branch (also Admin) \\ \hline
+  UC032 & Update Employee Account & P7 Branch and Staff Administration & Manager, own branch (also Admin) \\ \hline
+  UC033 & Create Performance Target & P7 Branch and Staff Administration & Admin \\ \hline
+  UC034 & Update Performance Target & P7 Branch and Staff Administration & Admin \\ \hline
+  UC035 & Update System Settings & P7 Branch and Staff Administration & Admin \\ \hline
+  UC036 & View Business Dashboard & P8 Reporting and Monitoring & Manager, own branch (also Admin) \\ \hline
+  UC037 & View Audit Log & P8 Reporting and Monitoring & Manager, own branch (also Admin) \\ \hline
+  UC038 & View Bottle Exchange History & P8 Reporting and Monitoring & Admin \\ \hline
 \end{longtable}
 
-UC023 to UC025 have no actor of their own; they are reached only through the base use cases they extend. The diagram uses the following «extend» relationships:
+Three use cases are optional actions that the actor of a base use case chooses to perform, so they are drawn as extending use cases:
 
 \begin{itemize}
-  \item \textbf{UC023 Validate Discount Code} «extend» UC002 and UC003: executed only when a discount code is entered. The same validation rules (active state, validity dates, minimum order value and eligible ranks) are shared by both ordering channels.
-  \item \textbf{UC024 Look Up Member} «extend» UC003: executed only when the customer is a member and Staff enters a phone number.
-  \item \textbf{UC025 Award Loyalty Points} «extend» UC005 and UC008: executed when an order linked to a member reaches the completed status, either by a successful delivery (UC005) or by completing a pickup order (UC008). Points are not awarded when an order is created in UC002 or UC003.
+  \item \textbf{UC016 Apply Discount Code} «extend» UC002 and UC003: performed only when the Customer, or Staff on behalf of a member, enters a discount code. The code is applied only if it is active, within its validity dates, the minimum order value is met and the member's rank is eligible; the same rules hold in both ordering channels.
+  \item \textbf{UC018 Cancel Own Order} «extend» UC017: performed only when the Customer, while viewing an order that is still being prepared, chooses to cancel it.
+  \item \textbf{UC021 Look Up Member} «extend» UC003: performed only when the customer is a member and Staff enters the phone number to identify them.
 \end{itemize}
 
-Each extension is inserted at the named extension point of the base use case, and the arrow points from the extending use case to the base use case. Signing in (UC006) is a precondition of the protected use cases rather than an included use case, and a failed delivery is described as an alternative flow of UC005 instead of a separate use case.
+Each extension is inserted at the named extension point of the base use case, and the arrow points from the extending use case to the base use case. Signing in (UC006) is a precondition of the protected use cases rather than an included use case, and a failed delivery is described as an alternative flow of UC005 instead of a separate use case. Awarding loyalty points is not a use case either: no actor starts it and it gives no actor a goal of its own. The system performs it automatically as a step of UC005 and UC008 when an order linked to a member is completed; points are not awarded when an order is created in UC002 or UC003.
 
 \subsection{Use Case Details}\label{sec:uc-details}
 
@@ -146,8 +177,8 @@ Each activity diagram uses swimlanes to show who performs each action. The left 
 \diagram{AD-UC009}{Activity diagram of UC009 Assign Delivery}{fig:ad-uc009}{0.9}
 
 \clearpage
-\paragraph{UC004: Manage Discount Codes}
-\diagram{AD-UC004}{Activity diagram of UC004 Manage Discount Codes}{fig:ad-uc004}{0.9}
+\paragraph{UC004: Create Discount Code}
+\diagram{AD-UC004}{Activity diagram of UC004 Create Discount Code}{fig:ad-uc004}{0.9}
 
 \clearpage
 \subsection{Sequence Diagram}\label{sec:sequence}
@@ -160,7 +191,7 @@ The sequence diagrams show, for each use case specified in Section~\ref{sec:uc-d
   \item \textbf{Entity} objects hold the data that the system keeps, such as customers, orders, deliveries and discount codes.
 \end{itemize}
 
-The actor only talks to a boundary object, and a boundary object only talks to its controller; entities are reached through the controller. Each diagram is framed and tagged with the code of its use case. Solid arrows with a filled head are calls and dashed arrows are replies, read from top to bottom. Activation bars show when an object is working; the actor stays active for the whole interaction. In UC006 and UC007, \emph{User} stands for any of the signed-in actors (Customer, Staff, Shipper, Manager or Admin), as in their activity diagrams. Combined fragments model the alternative and exception flows of the use case tables: \texttt{alt} for mutually exclusive branches, \texttt{opt} for an optional step and \texttt{loop} for repeated actions. A \texttt{ref} fragment points to the diagram of an extending use case, so that discount validation (UC023), member lookup (UC024) and the awarding of loyalty points (UC025) are drawn once and reused. Participants who never use the system directly, such as the store customer in UC003 and UC010, are left out because they exchange no messages with it.
+The actor only talks to a boundary object, and a boundary object only talks to its controller; entities are reached through the controller. Each diagram is framed and tagged with the code of its use case. Solid arrows with a filled head are calls and dashed arrows are replies, read from top to bottom. Activation bars show when an object is working; the actor stays active for the whole interaction. In UC006 and UC007 the actor is \emph{User}, the abstract actor of Section~3.1 that generalises Customer and Employee, as in their activity diagrams. Combined fragments model the alternative and exception flows of the use case tables: \texttt{alt} for mutually exclusive branches, \texttt{opt} for an optional step and \texttt{loop} for repeated actions. A \texttt{ref} fragment points to another interaction that is drawn once and reused: the extending use cases Apply Discount Code (UC016) and Look Up Member (UC021), and the Award Loyalty Points interaction, which the system performs inside UC005 and UC008 and which is therefore not a use case. Participants who never use the system directly, such as the store customer in UC003 and UC010, are left out because they exchange no messages with it.
 
 Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams.
 
@@ -223,20 +254,20 @@ Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams
 \diagram[0.86]{SD-UC009}{Sequence diagram of UC009 Assign Delivery}{fig:sd-uc009}{1.0}
 
 \clearpage
-\paragraph{UC004: Manage Discount Codes}
-\diagram[0.9]{SD-UC004}{Sequence diagram of UC004 Manage Discount Codes}{fig:sd-uc004}{1.0}
+\paragraph{UC004: Create Discount Code}
+\diagram[0.9]{SD-UC004}{Sequence diagram of UC004 Create Discount Code}{fig:sd-uc004}{1.0}
 
 \clearpage
-\subsubsection{Shared Extension Use Cases}
+\subsubsection{Extending Use Cases and Shared Interactions}
 
 These three diagrams are referenced by the \texttt{ref} fragments above. The incoming message enters through a gate on the frame, because the caller is the controller of the base use case.
 
-\paragraph{UC023: Validate Discount Code}
-\diagram[0.6]{SD-UC023}{Sequence diagram of UC023 Validate Discount Code}{fig:sd-uc023}{0.75}
+\paragraph{UC016: Apply Discount Code}
+\diagram[0.6]{SD-UC016}{Sequence diagram of UC016 Apply Discount Code}{fig:sd-uc016}{0.75}
 
 \clearpage
-\paragraph{UC024: Look Up Member}
-\diagram[0.4]{SD-UC024}{Sequence diagram of UC024 Look Up Member}{fig:sd-uc024}{0.55}
+\paragraph{UC021: Look Up Member}
+\diagram[0.4]{SD-UC021}{Sequence diagram of UC021 Look Up Member}{fig:sd-uc021}{0.55}
 
-\paragraph{UC025: Award Loyalty Points}
-\diagram[0.6]{SD-UC025}{Sequence diagram of UC025 Award Loyalty Points}{fig:sd-uc025}{0.92}
+\paragraph{Award Loyalty Points (shared interaction)}
+\diagram[0.6]{SD-AwardLoyaltyPoints}{Sequence diagram of the Award Loyalty Points interaction used in UC005 and UC008}{fig:sd-award-points}{0.92}

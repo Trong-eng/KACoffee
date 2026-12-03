@@ -1,9 +1,9 @@
 import { Activity } from "./lib.mjs";
 
-// AD-UC004 Manage Discount Codes
+// AD-UC004 Create Discount Code
 export default function () {
   const d = new Activity("AD-UC004", {
-    title: "Manage Discount Codes",
+    title: "Create Discount Code",
     pre: "The Admin is signed in with the admin role.",
     post: "A new active discount code exists with zero or more eligible ranks.",
     lanes: ["Admin", "KACoffee System"],

@@ -25,7 +25,7 @@ export default function () {
   s.opt("discount code entered", () => {
     s.call("c", "ui", "previewDiscount(code)");
     s.call("ui", "ctl", "previewDiscount(code, subtotal)");
-    s.ref("Validate Discount Code (UC023)\n(code, customer, subtotal)", ["ctl"]);
+    s.ref("Apply Discount Code (UC016)\n(code, customer, subtotal)", ["ctl"]);
     s.ret("ctl", "ui", "discount or reason");
     s.ret("ui", "c", "updated summary or reason");
   });
@@ -35,7 +35,7 @@ export default function () {
   s.callRet("ctl", "pr", "findOnline(productIds)", "products");
   s.self("ctl", "checkItemsAndCity()");
   s.self("ctl", "calculatePrices()");
-  s.opt("discount code kept", () => s.ref("Validate Discount Code (UC023)\n(code, customer, subtotal)", ["ctl"]));
+  s.opt("discount code kept", () => s.ref("Apply Discount Code (UC016)\n(code, customer, subtotal)", ["ctl"]));
   s.self("ctl", "addDeliveryFee()");
   s.alt(
     ["a check failed", () => {

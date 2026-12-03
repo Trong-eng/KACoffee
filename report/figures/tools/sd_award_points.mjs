@@ -1,9 +1,9 @@
 import { Sequence } from "./seq.mjs";
 
-// SD-UC025 Award Loyalty Points (referenced from SD-UC005 and SD-UC008)
+// SD-AwardLoyaltyPoints: shared interaction (not a use case), referenced from SD-UC005 and SD-UC008
 export default function () {
-  const s = new Sequence("SD-UC025", {
-    title: "UC025",
+  const s = new Sequence("SD-AwardLoyaltyPoints", {
+    title: "Award Loyalty Points",
     parts: [
       { id: "lc", kind: "control", name: "LoyaltyController" },
       { id: "led", kind: "entity", name: "PointLedger" },

@@ -1,9 +1,9 @@
 import { Sequence } from "./seq.mjs";
 
-// SD-UC023 Validate Discount Code (referenced from SD-UC002 and SD-UC003)
+// SD-UC016 Apply Discount Code (referenced from SD-UC002 and SD-UC003)
 export default function () {
-  const s = new Sequence("SD-UC023", {
-    title: "UC023",
+  const s = new Sequence("SD-UC016", {
+    title: "UC016",
     parts: [
       { id: "v", kind: "control", name: "DiscountValidator" },
       { id: "dc", kind: "entity", name: "DiscountCode" },

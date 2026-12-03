@@ -21,7 +21,7 @@ export default function () {
   d.decision("dS", S, 6);
   d.action("ready", "Notify the member; create a delivery record for delivery orders", S, 7.3, { w: 160, h: 64, dx: -180 });
   d.action("canc", "Set the payment status to cancelled", S, 7.3, { w: 150, h: 64 });
-  d.action("comp", "Record payment as paid; award member points (UC025)", S, 7.3, { w: 160, h: 64, dx: 180 });
+  d.action("comp", "Record payment as paid; award member points", S, 7.3, { w: 160, h: 64, dx: 180 });
   d.decision("m", S, 8.8);
   d.action("show", "Display the updated order", S, 9.8);
   d.end("e", S, 10.8);

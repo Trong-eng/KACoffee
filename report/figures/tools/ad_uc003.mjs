@@ -19,12 +19,12 @@ export default function () {
   d.action("sub", "Update line items and subtotal", S, 4);
   d.decision("dM", T, 5);
   d.action("phone", "Enter the member's phone number", T, 6);
-  d.action("look", "Look up the member (UC024)", S, 6);
+  d.action("look", "Look up the member (UC021)", S, 6);
   d.decision("dF", S, 7);
   d.action("mem", "Display member rank and points", S, 8);
   d.action("recip", "Enter recipient, fulfilment method and discount code", T, 9, { w: 190, h: 50 });
   d.action("conf", "Confirm the order", T, 10);
-  d.action("val", "Validate products, delivery data, member and code (UC023); calculate total", S, 11, { w: 210, h: 54 });
+  d.action("val", "Validate products, delivery data, member and code (UC016); calculate total", S, 11, { w: 210, h: 54 });
   d.decision("dV", S, 12);
   d.action("rec", "Record the order in the staff member's branch (preparing, unpaid) and display it", S, 13, { w: 220, h: 54 });
   d.end("e", S, 14);

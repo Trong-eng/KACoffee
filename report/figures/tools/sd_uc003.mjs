@@ -25,7 +25,7 @@ export default function () {
   s.opt("customer is a member", () => {
     s.call("st", "ui", "lookUpMember(phone)");
     s.call("ui", "ctl", "lookUpMember(phone)");
-    s.ref("Look Up Member (UC024)\n(phone)", ["ctl"]);
+    s.ref("Look Up Member (UC021)\n(phone)", ["ctl"]);
     s.ret("ctl", "ui", "member or \"not found\"");
     s.ret("ui", "st", "member details or \"not found\"");
   });
@@ -37,7 +37,7 @@ export default function () {
   s.self("ctl", "checkItemsAndDelivery()");
   s.opt("discount code entered", () => {
     s.self("ctl", "requireMember()");
-    s.ref("Validate Discount Code (UC023)\n(code, customer, subtotal)", ["ctl"]);
+    s.ref("Apply Discount Code (UC016)\n(code, customer, subtotal)", ["ctl"]);
   });
   s.self("ctl", "calculateTotal()");
   s.alt(

@@ -40,7 +40,7 @@ export default function () {
               ["delivered", () => {
                 s.callRet("ctl", "del", "setStatus(delivered)", "updated");
                 s.callRet("ctl", "ord", "complete()", "completed, paid");
-                s.ref("Award Loyalty Points (UC025)\n(order)", ["ctl"]);
+                s.ref("Award Loyalty Points\n(order)", ["ctl"]);
                 s.callRet("ctl", "aud", "record(deliveryCompleted)", "entry");
               }],
               ["failed", () => {

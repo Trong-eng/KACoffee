@@ -44,7 +44,7 @@ export default function () {
         }],
         ["newStatus = completed (pickup)", () => {
           s.callRet("ctl", "ord", "complete()", "completed, paid");
-          s.ref("Award Loyalty Points (UC025)\n(order)", ["ctl"]);
+          s.ref("Award Loyalty Points\n(order)", ["ctl"]);
         }],
         ["newStatus = cancelled", () => s.callRet("ctl", "ord", "cancel()", "cancelled")],
       );

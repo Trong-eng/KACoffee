@@ -14,7 +14,7 @@
 \ucflowend
 \ucalthead
 \ucalt{A1}{3}{Staff cancels an order that is still preparing.}{Steps 4--5 apply; the order and its payment status become cancelled and no notification is sent. The flow continues at step 7.}
-\ucalt{A2}{3}{Staff completes a ready pickup order.}{Steps 4--5 apply; the system records the payment as paid and, at the extension point \emph{Award Loyalty Points}, credits the member's points once. The flow continues at step 7.}
+\ucalt{A2}{3}{Staff completes a ready pickup order.}{Steps 4--5 apply; the system records the payment as paid and, if the order belongs to a member, credits the member's points once. The flow continues at step 7.}
 \ucalt{E1}{4}{The transition is not allowed, e.g. completing a delivery order or changing a completed or cancelled order.}{The system shows ``Invalid status transition''; Staff chooses another action (step 3).}
 \ucalt{E2}{4}{The order belongs to another branch.}{Access is denied and the use case ends.}
 \ucflowend

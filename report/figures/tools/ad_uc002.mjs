@@ -20,7 +20,7 @@ export default function () {
   d.decision("mF", C, 5);
   d.decision("dD", C, 6);
   d.action("code", "Enter a discount code and request a preview", C, 7, { w: 180, h: 50 });
-  d.action("val", "Validate the discount code (UC023)", S, 7);
+  d.action("val", "Validate the discount code (UC016)", S, 7);
   d.decision("dV", S, 8);
   d.action("show", "Show the discount in the order summary", S, 9);
   d.action("conf", "Confirm the order", C, 10);
