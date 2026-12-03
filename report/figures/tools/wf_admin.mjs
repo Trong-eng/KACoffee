@@ -14,11 +14,17 @@ function adminFrame(name, title, menu, h, who = "admin · All branches") {
   return wf;
 }
 
+// branch filter of a Manager: pinned to the own branch, shown read-only
+function fixedBranch(wf, x, y, w, label = "Branch: Hoan Kiem (fixed)") {
+  wf.box(x, y, w, 26, label, { fill: "#f2f2f2", stroke: "#999999", color: "#666666", align: "left" });
+  return y + 26;
+}
+
 function deliveryBoard() {
-  const wf = adminFrame("WF-DeliveryBoard", "Deliveries", "Deliveries", 470, "manager1 · Hoan Kiem");
-  wf.select(X, 112, 170, "", "Branch: Hoan Kiem");
-  wf.select(X + 182, 112, 170, "", "All delivery statuses");
-  wf.input(X + 364, 112, 194, "", "Order no., name or phone");
+  const wf = adminFrame("WF-DeliveryBoard", "Deliveries", "Deliveries", 390, "manager1 · Hoan Kiem");
+  fixedBranch(wf, X, 112, 190);
+  wf.select(X + 202, 112, 166, "", "All delivery statuses");
+  wf.input(X + 380, 112, 178, "", "Order no., name or phone");
   wf.table(X, 152, [["Order no.", 72], ["Recipient / address", 180], ["Status", 96], ["Shipper", 124], ["Action", 86]], [
     ["KA-0012", "Nguyen Van A, Trang Tien", "Pending", "Select shipper ▾", "[Assign]"],
     ["KA-0011", "Le Van D, Ly Thuong Kiet", "Delivering", "shipper1", "–"],
@@ -38,17 +44,19 @@ function kpi(wf, x, y, w, label, value) {
 
 function dashboard() {
   const wf = adminFrame("WF-DashboardPage", "Business Dashboard", "Dashboard", 640, "manager1 · Hoan Kiem");
-  wf.select(X + 358, 80, 200, "", "Branch: Hoan Kiem");
+  fixedBranch(wf, X + 358, 80, 200);
   const tiles = [["Orders", "1,248"], ["Completed", "1,102"], ["Revenue (VND)", "96.4 M"], ["Customers", "534"], ["Prep. / Ready", "12 / 5"]];
   tiles.forEach(([l, v], i) => kpi(wf, X + i * 113, 116, 106, l, v));
   let y = wf.panel(X, 194, 272, 190, "Revenue by day");
   wf.image(X + 16, y, 240, 140, "revenue chart");
   y = wf.panel(X + 286, 194, 272, 190, "Delivery performance");
   wf.table(X + 302, y, [["Status", 120], ["Count", 120]], [["Delivered", "318"], ["Failed", "9"], ["In progress", "6"]]);
-  wf.text(X + 302, y + 112, 240, "Success rate 97.3%", { h: 18, bold: true });
+  wf.text(X + 302, y + 112, 240, "Success rate 97.2% (318 of 327)", { h: 18, bold: true });
   y = wf.panel(X, 396, CW, 120, "Staff performance this month");
-  wf.table(X + 16, y, [["Employee", 160], ["Role", 100], ["Orders", 80], ["Revenue", 90], ["Bonus", 96]], [
-    ["staff1", "Staff", "212", "18.2 M", "500,000"], ["shipper1", "Shipper", "–", "–", "300,000"]]);
+  // bonus from the role targets (Targets page): Staff 200 orders / 15 M, 2% of extra revenue,
+  // 2,000 per extra order, 300,000 flat when met -> 2% x 3.2 M + 12 x 2,000 + 300,000 = 388,000
+  wf.table(X + 16, y, [["Employee", 120], ["Role", 80], ["Orders", 70], ["Revenue", 84], ["Deliveries", 84], ["Bonus", 88]], [
+    ["staff1", "Staff", "212", "18.2 M", "–", "388,000"], ["shipper1", "Shipper", "–", "–", "150", "300,000"]]);
   y = wf.panel(X, 528, CW, 90, "Branch target progress");
   wf.text(X + 16, y, 120, "Orders 1,248 / 1,500", { h: 18, size: 11 });
   wf.box(X + 140, y + 2, 400, 14, "", { kind: "container" });
@@ -60,48 +68,54 @@ function dashboard() {
 }
 
 function employees() {
-  const wf = adminFrame("WF-EmployeePage", "Employee Accounts", "Employees", 620, "manager1 · Hoan Kiem");
-  let y = wf.panel(X, 112, CW, 196, "Create employee account");
-  wf.select(X + 16, y, 255, "Branch", "Hoan Kiem");
+  const wf = adminFrame("WF-EmployeePage", "Employee Accounts", "Employees", 614, "manager1 · Hoan Kiem");
+  wf.button(X + 418, 78, 140, "New Account", { h: 26 });
+  let y = wf.panel(X, 112, CW, 230, "Edit employee account staff2");
+  wf.text(X + 16, y, 255, "Branch", { h: 16 });
+  fixedBranch(wf, X + 16, y + 18, 255, "Hoan Kiem (fixed)");
   wf.select(X + 287, y, 255, "Role", "Staff");
-  wf.input(X + 16, y + 54, 255, "Username", "staff3", { filled: true });
-  wf.input(X + 287, y + 54, 255, "Password", "••••••", { filled: true });
-  wf.input(X + 16, y + 108, 255, "Full name", "Vu Thi G", { filled: true });
-  wf.input(X + 287, y + 108, 130, "Phone", "0911 222 333", { filled: true });
-  wf.button(X + 432, y + 126, 110, "Create", { primary: true, h: 26 });
-  wf.text(X, 318, 170, "Employee list", { bold: true, size: 13, h: 20 });
-  wf.select(X + 180, 316, 120, "", "All roles");
-  wf.input(X + 312, 316, 246, "", "Search name, username, phone");
-  wf.table(X, 352, [["Username", 96], ["Full name", 120], ["Role", 80], ["Branch", 96], ["Status", 72], ["Action", 94]], [
+  wf.text(X + 16, y + 54, 255, "Username", { h: 16 });
+  wf.box(X + 16, y + 72, 255, 26, "staff2", { fill: "#f2f2f2", stroke: "#999999", align: "left" });
+  wf.input(X + 287, y + 54, 255, "New password (optional)", "Leave empty to keep");
+  wf.input(X + 16, y + 108, 255, "Full name", "Tran Van I", { filled: true });
+  wf.input(X + 287, y + 108, 255, "Phone", "0911 222 333", { filled: true });
+  wf.checkbox(X + 16, y + 168, "Active", true, 80);
+  wf.button(X + 312, y + 164, 100, "Cancel", { h: 26 });
+  wf.button(X + 424, y + 164, 118, "Save Changes", { primary: true, h: 26 });
+  wf.text(X, 354, 170, "Employee list", { bold: true, size: 13, h: 20 });
+  wf.select(X + 180, 352, 120, "", "All roles");
+  wf.input(X + 312, 352, 246, "", "Search name, username, phone");
+  wf.table(X, 388, [["Username", 96], ["Full name", 120], ["Role", 80], ["Branch", 96], ["Status", 72], ["Action", 94]], [
     ["staff1", "Nguyen Van H", "Staff", "Hoan Kiem", "Active", "[Edit]"],
     ["staff2", "Tran Van I", "Staff", "Hoan Kiem", "Inactive", "[Edit]"],
     ["shipper1", "Le Van K", "Shipper", "Hoan Kiem", "Active", "[Edit]"],
     ["shipper2", "Pham Van L", "Shipper", "Hoan Kiem", "Active", "[Edit]"],
   ]);
-  wf.text(X, 490, CW, "Edit loads the account into the form (full name, phone, role, active state; a new password is optional). A Manager creates and edits only Staff and Shipper accounts of the own branch; Admin can manage every branch and role.", { ...NOTE, h: 50 });
+  wf.text(X, 526, CW, "New Account empties the form, whose button then reads Create (branch, role, username, password, full name, phone). Edit loads an account into the form to change its full name, phone, role, password or active state. A Manager creates and edits only Staff and Shipper accounts of the own branch; Admin manages every branch and role.", { ...NOTE, h: 66 });
   return wf;
 }
 
 function auditLog() {
-  const wf = adminFrame("WF-AuditLogPage", "Audit Log", "Audit Log", 450, "manager1 · Hoan Kiem");
-  wf.select(X, 112, 160, "", "Branch: Hoan Kiem");
-  wf.input(X + 172, 112, 170, "", "Action, e.g. delivery_failed");
-  wf.input(X + 354, 112, 204, "", "Search description or actor");
+  const wf = adminFrame("WF-AuditLogPage", "Audit Log", "Audit Log", 360, "manager1 · Hoan Kiem");
+  fixedBranch(wf, X, 112, 190);
+  wf.input(X + 202, 112, 186, "", "Action, e.g. delivery_failed");
+  wf.input(X + 400, 112, 158, "", "Free-text search");
   wf.table(X, 152, [["Time", 92], ["Actor", 76], ["Action", 146], ["Entity", 84], ["Description", 160]], [
     ["03/12 09:30", "manager1", "delivery_assigned", "Delivery 41", "KA-0012 to shipper1"],
     ["03/12 09:20", "staff1", "order_status_changed", "Order 12", "Preparing → Ready"],
     ["03/12 09:14", "staff1", "order_created", "Order 15", "In-store order"],
     ["02/12 17:05", "shipper2", "delivery_failed", "Delivery 37", "Customer absent"],
-    ["02/12 16:40", "staff1", "bottle_exchanged", "Exchange 9", "10 bottles, 2 rewards"],
+    ["01/12 09:12", "staff2", "bottle_exchanged", "Exchange 7", "15 bottles, 3 rewards"],
   ], { size: 11 });
   wf.text(X, 320, CW, "Newest entries first; read-only. A Manager sees the entries of the own branch.", NOTE);
   return wf;
 }
 
 function branches() {
-  const wf = adminFrame("WF-BranchPage", "Branches", "Branches", 560);
-  let y = wf.panel(X, 112, CW, 246, "Create branch");
-  wf.input(X + 16, y, 120, "Code", "HK01", { filled: true });
+  const wf = adminFrame("WF-BranchPage", "Branches", "Branches", 578);
+  wf.button(X + 418, 78, 140, "New Branch", { h: 26 });
+  let y = wf.panel(X, 112, CW, 282, "Edit branch hoan-kiem");
+  wf.input(X + 16, y, 120, "Code", "hoan-kiem", { filled: true });
   wf.input(X + 148, y, 210, "Name", "KACoffee Hoan Kiem", { filled: true });
   wf.input(X + 370, y, 172, "Phone", "024 3825 0000", { filled: true });
   wf.input(X + 16, y + 54, 342, "Address", "12 Hang Bai", { filled: true });
@@ -109,13 +123,15 @@ function branches() {
   wf.input(X + 16, y + 108, 172, "Opening hours", "07:00 – 22:30", { filled: true });
   wf.input(X + 200, y + 108, 342, "Map link", "https://maps.example/…");
   wf.input(X + 16, y + 162, 342, "Image URL and amenities", "Wi-Fi | Parking | Air conditioning");
-  wf.button(X + 432, y + 180, 110, "Create", { primary: true, h: 26 });
-  wf.table(X, 372, [["Code", 70], ["Name", 160], ["City", 80], ["Phone", 110], ["Status", 66], ["Action", 72]], [
-    ["HK01", "KACoffee Hoan Kiem", "Hanoi", "024 3825 0000", "Active", "[Edit]"],
-    ["CG02", "KACoffee Cau Giay", "Hanoi", "024 3768 0000", "Active", "[Edit]"],
-    ["DD03", "KACoffee Dong Da", "Hanoi", "024 3513 0000", "Inactive", "[Edit]"],
+  wf.checkbox(X + 16, y + 218, "Active", true, 80);
+  wf.button(X + 312, y + 214, 100, "Cancel", { h: 26 });
+  wf.button(X + 424, y + 214, 118, "Save Changes", { primary: true, h: 26 });
+  wf.table(X, 408, [["Code", 70], ["Name", 160], ["City", 80], ["Phone", 110], ["Status", 66], ["Action", 72]], [
+    ["hoan-kiem", "KACoffee Hoan Kiem", "Hanoi", "024 3825 0000", "Active", "[Edit]"],
+    ["cau-giay", "KACoffee Cau Giay", "Hanoi", "024 3768 0000", "Active", "[Edit]"],
+    ["dong-da", "KACoffee Dong Da", "Hanoi", "024 3513 0000", "Inactive", "[Edit]"],
   ]);
-  wf.text(X, 486, CW, "Edit loads the branch into the form; the active state can be switched there.", NOTE);
+  wf.text(X, 522, CW, "New Branch empties the form, whose button then reads Create. Edit loads a branch into the form, where its details and active state are changed.", { ...NOTE, h: 34 });
   return wf;
 }
 
@@ -178,8 +194,8 @@ function categories() {
 }
 
 function products() {
-  const wf = adminFrame("WF-ProductPage", "Products", "Products", 660);
-  let y = wf.panel(X, 112, CW, 316, "Create product");
+  const wf = adminFrame("WF-ProductPage", "Products", "Products", 628);
+  let y = wf.panel(X, 112, CW, 288, "Create product");
   wf.select(X + 16, y, 170, "Category", "Coffee");
   wf.input(X + 198, y, 186, "Name", "Coconut Coffee", { filled: true });
   wf.input(X + 396, y, 146, "Slug", "coconut-coffee", { filled: true });
@@ -196,18 +212,18 @@ function products() {
   wf.checkbox(X + 196, y + 222, "Sold online", true, 100);
   wf.checkbox(X + 306, y + 222, "Sold in store", true, 110);
   wf.button(X + 452, y + 218, 90, "Save", { primary: true, h: 26 });
-  wf.input(X, 440, 300, "", "Search name, slug, badge or category");
-  wf.table(X, 478, [["Name", 148], ["Category", 72], ["Type", 72], ["Price", 60], ["Online", 50], ["Store", 44], ["Action", 112]], [
+  wf.input(X, 412, 300, "", "Search name, slug, badge or category");
+  wf.table(X, 450, [["Name", 126], ["Category", 98], ["Type", 68], ["Price", 60], ["Online", 50], ["Store", 44], ["Action", 112]], [
     ["Coconut Coffee", "Coffee", "Takeaway", "45,000", "Yes", "Yes", "[Edit] [Delete]"],
-    ["Cold Brew Bottle", "Bottled", "Bottled", "49,000", "Yes", "Yes", "[Edit] [Delete]"],
+    ["Cold Brew Bottle", "Bottled Drinks", "Bottled", "49,000", "Yes", "Yes", "[Edit] [Delete]"],
     ["Egg Coffee", "Coffee", "Signature", "55,000", "No", "Yes", "[Edit] [Delete]"],
   ]);
-  wf.text(X, 590, CW, "Delete asks for confirmation; a product used in past orders is kept in those orders by name and price.", { ...NOTE, h: 34 });
+  wf.text(X, 562, CW, "Delete asks for confirmation; a product used in past orders is kept in those orders by name and price.", { ...NOTE, h: 34 });
   return wf;
 }
 
 function discounts() {
-  const wf = adminFrame("WF-DiscountCodePage", "Discount Codes", "Discount Codes", 600);
+  const wf = adminFrame("WF-DiscountCodePage", "Discount Codes", "Discount Codes", 692);
   let y = wf.panel(X, 112, CW, 238, "Create discount code");
   wf.input(X + 16, y, 160, "Code *", "KA10", { filled: true });
   wf.input(X + 188, y, 354, "Description", "10% off orders from VND 100,000");
@@ -223,9 +239,19 @@ function discounts() {
   wf.table(X, 404, [["Code", 80], ["Type", 80], ["Value", 70], ["Min order", 80], ["Ranks", 110], ["Active", 60], ["Action", 78]], [
     ["KA10", "Percent", "10%", "100,000", "Silver, Gold, Dia.", "Yes", "[Edit]"],
     ["SILVER20", "Fixed", "20,000", "150,000", "Silver and above", "Yes", "[Edit]"],
+    ["GOLD15", "Percent", "15%", "–", "Gold, Diamond", "Yes", "[Edit]"],
     ["WELCOME", "Fixed", "15,000", "–", "All ranks", "No", "[Edit]"],
   ]);
-  wf.text(X, 516, CW, "Edit loads the code into the form, where the validity dates and the active state can also be changed.", { ...NOTE, h: 34 });
+  // Edit opens the code with its validity dates and active state (UC022)
+  y = wf.panel(X, 546, CW, 128, "Edit discount code WELCOME");
+  wf.input(X + 16, y, 116, "Value *", "15000", { filled: true });
+  wf.input(X + 144, y, 150, "Minimum order (VND)", "");
+  wf.input(X + 306, y, 112, "Start date", "01/12/2026", { filled: true });
+  wf.input(X + 430, y, 112, "End date", "31/12/2026", { filled: true });
+  wf.checkbox(X + 16, y + 62, "Active", true, 80);
+  wf.text(X + 100, y + 56, 200, "Description, type and ranks are edited as in the create form.", { ...NOTE, h: 34 });
+  wf.button(X + 312, y + 58, 100, "Cancel", { h: 26 });
+  wf.button(X + 424, y + 58, 118, "Save Changes", { primary: true, h: 26 });
   return wf;
 }
 

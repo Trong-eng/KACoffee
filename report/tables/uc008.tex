@@ -1,8 +1,8 @@
 \begin{usecase}{UC008}{Update Store Order Status}
-\ucrow{Actor}{Staff (Manager and Admin may also use this function)}
+\ucrow{Actor}{Staff (a Manager or an Admin may also perform this use case, by generalisation)}
 \ucrow{Usage}{Move an order of the branch through preparation: mark it ready, complete a pickup order or cancel an order that is still being prepared.}
 \ucrow{Activation Event}{Staff selects an order on the order status screen and chooses a new status.}
-\ucrow{Preconditions}{Staff is signed in. The order belongs to the staff member's branch (Admin is not restricted to a branch).}
+\ucrow{Preconditions}{Staff is signed in and assigned to a branch.}
 \ucflowhead
 \ucstep{1}{Staff}{Open the order status screen.}
 \ucstep{2}{System}{Display the branch's orders with their current status.}
@@ -19,5 +19,5 @@
 \ucalt{E2}{4}{The order belongs to another branch.}{Access is denied and the use case ends.}
 \ucflowend
 \ucrow{Postconditions}{The order has a new status and a status history entry. A ready delivery order has a delivery record awaiting assignment (UC009); a completed pickup order is paid and, for a member, its points are credited.}
-\ucrow{Business Rules}{Allowed transitions: preparing $\rightarrow$ ready or cancelled; ready $\rightarrow$ completed for pickup orders only. Delivery orders are completed through UC005. Points are credited once per order and exclude delivery fees and free items.}
+\ucrow{Business Rules}{Staff and Managers change only the orders of their own branch; an Admin is not restricted to a branch. Allowed transitions: preparing $\rightarrow$ ready or cancelled; ready $\rightarrow$ completed for pickup orders only. Delivery orders are completed through UC005. Points are credited once per order and exclude delivery fees and free items.}
 \end{usecase}

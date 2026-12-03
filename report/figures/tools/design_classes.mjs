@@ -17,11 +17,12 @@ export const MODEL = {
     assoc: [
       ["rank", "M_MembershipRank", "Current membership rank."],
       ["pointEntries", "List<M_CustomerPointLedger>", "Point awards of the customer."],
+      ["notifications", "List<M_CustomerNotification>", "Notifications of the customer."],
     ],
     methods: [
       ["findByPhone(phone)", "phone: string", "M_Customer | null", pub, "Finds a customer by phone number, active or not (used to reject a duplicate registration)."],
       ["findActiveByPhone(phone)", "phone: string", "M_Customer | null", pub, "Finds an active customer by phone number (sign-in, member lookup, staff orders, bottle exchange)."],
-      ["find(customerId)", "customerId: int", "M_Customer", pub, "Loads a customer by identifier."],
+      ["find(customerId)", "customerId: int", "M_Customer | null", pub, "Loads a customer by identifier."],
       ["create(data, rank, points)", "data: RegistrationData, rank: M_MembershipRank, points: int", "M_Customer", pub, "Creates an active customer with the hashed password, the default rank and zero points."],
       ["updateProfile(changes)", "changes: ProfileData", "M_Customer", pub, "Updates name, email and default delivery address."],
       ["addPoints(points)", "points: int", "int", pub, "Adds points to the balance and returns the new balance."],
@@ -38,7 +39,10 @@ export const MODEL = {
   },
   M_CustomerPointLedger: {
     desc: "One award of loyalty points for one completed order.",
-    assoc: [["customer", "M_Customer", "Customer who received the points."]],
+    assoc: [
+      ["customer", "M_Customer", "Customer who received the points."],
+      ["order", "M_Order", "Completed order that earned the points."],
+    ],
     methods: [
       ["create(customer, order, points)", "customer: M_Customer, order: M_Order, points: int", "M_CustomerPointLedger", pub, "Records an award; the unique order reference prevents a second award for the same order."],
       ["findByCustomer(customerId)", "customerId: int", "List<M_CustomerPointLedger>", pub, "Lists the point history of a customer, newest first."],
@@ -59,9 +63,9 @@ export const MODEL = {
   M_RefreshToken: {
     desc: "A refresh token issued at sign-in, stored as a hash.",
     methods: [
-      ["store(refreshTokenHash)", "refreshTokenHash: string, actor, expiresAt: datetime", "M_RefreshToken", pub, "Stores the hash of a new refresh token."],
+      ["store(refreshTokenHash, actor)", "refreshTokenHash: string, actor: M_Customer | M_Employee", "M_RefreshToken", pub, "Stores the hash of a new refresh token of the customer or employee, valid for 14 days."],
       ["findValid(tokenHash)", "tokenHash: string", "M_RefreshToken | null", pub, "Finds a token that is neither expired nor revoked."],
-      ["revoke()", "None", "boolean", pub, "Marks the token as revoked."],
+      ["revoke()", "None", "boolean", pub, "Marks the token as revoked at log-out, so that it can no longer renew the session."],
     ],
   },
   M_Branch: {
@@ -76,7 +80,7 @@ export const MODEL = {
   M_Role: {
     desc: "An employee role (employee, shipper, manager, admin).",
     methods: [
-      ["findByCode(code)", "code: string", "M_Role", pub, "Returns the role with the given code."],
+      ["findByCode(code)", "code: string", "M_Role | null", pub, "Returns the role with the given code."],
       ["findAll()", "None", "List<M_Role>", pub, "Lists the active roles."],
     ],
   },
@@ -88,7 +92,7 @@ export const MODEL = {
     ],
     methods: [
       ["findActiveByUsername(name)", "name: string", "M_Employee | null", pub, "Finds an active employee for sign-in."],
-      ["find(employeeId)", "employeeId: int", "M_Employee", pub, "Loads an employee, e.g. the shipper chosen in UC009."],
+      ["find(employeeId)", "employeeId: int", "M_Employee | null", pub, "Loads an employee, e.g. the shipper chosen in UC009."],
       ["findByBranch(branchId, role)", "branchId: int, role: string", "List<M_Employee>", pub, "Lists employees of a branch, optionally of one role."],
       ["create(employeeData)", "employeeData: EmployeeData", "M_Employee", pub, "Creates an account with a unique username and a hashed password."],
       ["update(changes)", "changes: EmployeeData", "M_Employee", pub, "Updates details, role, branch, password or active state."],
@@ -110,7 +114,7 @@ export const MODEL = {
     methods: [
       ["findForMenu(categoryId, keyword)", "categoryId: int, keyword: string", "List<M_Product>", pub, "Lists active products for the public menu."],
       ["findOnline(productIds)", "productIds: List<int>", "List<M_Product>", pub, "Loads products that are active and available online."],
-      ["findInStore(productIds)", "productIds: List<int> (optional)", "List<M_Product>", pub, "Loads products that are active and available at the counter."],
+      ["findInStore(productIds)", "productIds: List<int> | null", "List<M_Product>", pub, "Loads products that are active and available at the counter (all of them when no identifiers are given)."],
       ["findActiveBottled()", "None", "List<M_Product>", pub, "Lists active bottled products that can be given as a reward."],
       ["find(productId)", "productId: int", "M_Product | null", pub, "Loads a product by identifier."],
       ["getPrice(size)", "size: string", "int", pub, "Returns the small or large price if set, otherwise the default price."],
@@ -123,13 +127,15 @@ export const MODEL = {
     desc: "An order from any channel, with its items, totals, recipient and status.",
     assoc: [
       ["branch", "M_Branch", "Branch that prepares the order."],
-      ["customer", "M_Customer", "Member who owns the order, if any."],
+      ["customer", "M_Customer | null", "Member who owns the order; null for a walk-in customer."],
+      ["createdBy", "M_Employee | null", "Staff member who created a staff-assisted order."],
+      ["discount", "M_Discount | null", "Discount code applied, if any."],
       ["items", "List<M_OrderItem>", "Lines of the order."],
       ["history", "List<M_OrderStatusHistory>", "Status changes."],
     ],
     methods: [
       ["create(orderData, items)", "orderData: OrderData, items: List<M_OrderItem>", "M_Order", pub, "Creates an order with status preparing and payment unpaid, and generates its order number."],
-      ["find(orderId)", "orderId: int", "M_Order", pub, "Loads an order with its items."],
+      ["find(orderId)", "orderId: int", "M_Order | null", pub, "Loads an order with its items."],
       ["findByBranch(branchId)", "branchId: int", "List<M_Order>", pub, "Lists the orders of a branch for the status screen."],
       ["findByCustomer(customerId)", "customerId: int", "List<M_Order>", pub, "Lists the orders of a customer, newest first."],
       ["setStatus(status)", "status: string", "boolean", pub, "Changes the status; cancelling also cancels the payment."],
@@ -142,7 +148,10 @@ export const MODEL = {
   },
   M_OrderItem: {
     desc: "One line of an order.",
-    assoc: [["product", "M_Product", "Product ordered."]],
+    assoc: [
+      ["order", "M_Order", "Order that contains the line."],
+      ["product", "M_Product", "Product ordered."],
+    ],
     methods: [
       ["create(product, options, quantity)", "product: M_Product, options: ItemOptions, quantity: int", "M_OrderItem", pub, "Creates a line with snapshots of the product name, type and the unit price of the chosen size."],
       ["getLineTotal()", "None", "int", pub, "Returns unit price $\\times$ quantity."],
@@ -150,20 +159,22 @@ export const MODEL = {
   },
   M_OrderStatusHistory: {
     desc: "One status change of an order.",
+    assoc: [["order", "M_Order", "Order whose status changed."]],
     methods: [
-      ["create(order, from, to, actor, note)", "order: M_Order, from: string, to: string, actor, note: string", "M_OrderStatusHistory", pub, "Records who changed the status, from what to what, and when."],
+      ["create(order, from, to, actor, note)", "order: M_Order, from: string | null, to: string, actor: M_Customer | M_Employee, note: string | null", "M_OrderStatusHistory", pub, "Records who changed the status, from what to what, and when."],
     ],
   },
   M_Delivery: {
     desc: "The delivery record of a delivery order.",
     assoc: [
       ["order", "M_Order", "Order being delivered."],
-      ["shipper", "M_Employee", "Assigned shipper."],
+      ["branch", "M_Branch", "Branch that ships the order."],
+      ["shipper", "M_Employee | null", "Assigned shipper; null until assignment."],
       ["history", "List<M_DeliveryStatusHistory>", "Status changes."],
     ],
     methods: [
       ["create(order, status)", "order: M_Order, status: string", "M_Delivery", pub, "Creates the delivery with status pending\\_assignment when a delivery order becomes ready."],
-      ["find(deliveryId)", "deliveryId: int", "M_Delivery", pub, "Loads a delivery with its order."],
+      ["find(deliveryId)", "deliveryId: int", "M_Delivery | null", pub, "Loads a delivery with its order."],
       ["findInScope(branchId)", "branchId: int | null", "List<M_Delivery>", pub, "Lists deliveries of one branch, or of all branches for Admin."],
       ["findByShipper(shipperId)", "shipperId: int", "List<M_Delivery>", pub, "Lists the deliveries assigned to a shipper."],
       ["assign(shipper)", "shipper: M_Employee", "boolean", pub, "Assigns or reassigns the shipper and sets status assigned."],
@@ -175,32 +186,45 @@ export const MODEL = {
   },
   M_DeliveryStatusHistory: {
     desc: "One status change of a delivery.",
+    assoc: [
+      ["delivery", "M_Delivery", "Delivery whose status changed."],
+      ["changedBy", "M_Employee", "Employee who made the change."],
+    ],
     methods: [
-      ["create(delivery, from, to, employee, note)", "delivery: M_Delivery, from: string, to: string, employee: M_Employee, note: string", "M_DeliveryStatusHistory", pub, "Records who changed the delivery status and when."],
+      ["create(delivery, from, to, employee, note)", "delivery: M_Delivery, from: string | null, to: string, employee: M_Employee, note: string | null", "M_DeliveryStatusHistory", pub, "Records who changed the delivery status and when."],
     ],
   },
   M_Discount: {
     desc: "A discount code and its conditions.",
-    assoc: [["eligibleRanks", "List<M_MembershipRank>", "Ranks allowed to use the code."]],
+    assoc: [["rankEligibilities", "List<M_DiscountRankEligibility>", "Links to the ranks allowed to use the code; empty means every rank."]],
     methods: [
       ["findAll()", "None", "List<M_Discount>", pub, "Lists all codes for the administration page."],
       ["findByCode(code)", "code: string", "M_Discount | null", pub, "Finds a code, ignoring case and spaces."],
       ["create(codeData, active)", "codeData: DiscountData, active: boolean", "M_Discount", pub, "Creates a code stored in upper case."],
       ["update(changes)", "changes: DiscountData", "M_Discount", pub, "Updates a code and its conditions."],
       ["addEligibleRanks(ranks)", "ranks: List<M_MembershipRank>", "List<M_DiscountRankEligibility>", pub, "Links the code to the ranks that may use it."],
-      ["getEligibleRanks()", "None", "List<M_MembershipRank>", pub, "Returns the linked ranks."],
+      ["getEligibleRanks()", "None", "List<M_MembershipRank>", pub, "Returns the linked ranks; an empty list means that every rank may use the code."],
       ["isValidAt(time)", "time: datetime", "boolean", pub, "Checks that the code is active and inside its validity period."],
       ["recordUsage(customer, order)", "customer: M_Customer, order: M_Order", "M_CustomerDiscountUsage", pub, "Records that a member used the code on an order."],
     ],
   },
   M_DiscountRankEligibility: {
     desc: "Link between a discount code and a membership rank that may use it.",
+    assoc: [
+      ["discount", "M_Discount", "Discount code."],
+      ["rank", "M_MembershipRank", "Rank allowed to use the code."],
+    ],
     methods: [
       ["create(discount, rank)", "discount: M_Discount, rank: M_MembershipRank", "M_DiscountRankEligibility", pub, "Creates the link."],
     ],
   },
   M_CustomerDiscountUsage: {
     desc: "Use of a discount code by a member on one order.",
+    assoc: [
+      ["customer", "M_Customer", "Member who used the code."],
+      ["discount", "M_Discount", "Discount code used."],
+      ["order", "M_Order", "Order on which the code was used."],
+    ],
     methods: [
       ["create(customer, discount, order)", "customer: M_Customer, discount: M_Discount, order: M_Order", "M_CustomerDiscountUsage", pub, "Records the usage; one usage per order."],
     ],
@@ -208,19 +232,20 @@ export const MODEL = {
   M_BottleExchangeRecord: {
     desc: "A bottle exchange processed at a branch.",
     assoc: [
-      ["customer", "M_Customer", "Member, if the customer is registered."],
+      ["branch", "M_Branch", "Branch where the exchange took place."],
+      ["customer", "M_Customer | null", "Member; null for an unregistered customer."],
       ["rewardProduct", "M_Product", "Bottled product given."],
       ["processor", "M_Employee", "Staff member who processed it."],
     ],
     methods: [
       ["create(branch, staff, member, reward)", "branch: M_Branch, staff: M_Employee, member: M_Customer | null, reward: Reward", "M_BottleExchangeRecord", pub, "Records the exchange with the returned bottles, the reward product and quantity."],
-      ["findAll(filter)", "filter: ExchangeFilter", "List<M_BottleExchangeRecord>", pub, "Lists exchanges by branch, date or phone for the history page."],
+      ["findAll()", "None", "List<M_BottleExchangeRecord>", pub, "Lists the exchanges of all branches, newest first, for the history page."],
     ],
   },
   M_AuditLog: {
     desc: "An entry of the audit trail.",
     methods: [
-      ["record(action, entity, actor)", "action: string, entity, actor", "M_AuditLog", pub, "Writes an entry with the actor, branch, affected record and description."],
+      ["record(entry)", "entry: AuditData", "M_AuditLog", pub, "Writes an entry with the action, actor, branch, affected record and description."],
       ["findInScope(branchId, filter)", "branchId: int | null, filter: LogFilter", "List<M_AuditLog>", pub, "Lists entries of one branch, or of all branches for Admin."],
     ],
   },
@@ -267,6 +292,9 @@ export const MODEL_LINKS = [
   ["M_Order", "M_Discount", "0..*", "0..1", "assoc", "uses"],
   ["M_Delivery", "M_Order", "0..1", "1", "assoc", "delivers"],
   ["M_Delivery", "M_Employee", "0..*", "0..1", "assoc", "shipper"],
+  ["M_Delivery", "M_Branch", "0..*", "1", "assoc", "shipped from"],
+  ["M_DeliveryStatusHistory", "M_Employee", "0..*", "1", "assoc", "changed by"],
+  ["M_Order", "M_Employee", "0..*", "0..1", "assoc", "created by"],
   ["M_Delivery", "M_DeliveryStatusHistory", "1", "1..*", "comp", ""],
   ["M_Discount", "M_DiscountRankEligibility", "1", "0..*", "comp", ""],
   ["M_DiscountRankEligibility", "M_MembershipRank", "0..*", "1", "assoc", ""],
@@ -285,10 +313,10 @@ export const MODEL_LINKS = [
 export const VIEW = {
   V_HomePage: {
     group: "public", ucs: ["UC012"],
-    desc: "Public landing page with the brand headline, featured products and links to the menu, sign-in and registration.",
-    attrs: [["headline", "string", "Headline and notice from the system settings."], ["featuredProducts", "List<Product>", "Featured products."]],
+    desc: "Public landing page with the brand headline, the public notice, the best-selling products and links to the menu and registration.",
+    attrs: [["headline", "string", "Headline and notice from the system settings."], ["bestSellers", "List<Product>", "Best-selling products."]],
     methods: [
-      ["displayPage()", "None", "None", pub, "Loads the settings and featured products and shows the page."],
+      ["displayPage()", "None", "None", pub, "Loads the settings and the best-selling products and shows the page."],
       ["openMenu()", "None", "None", pub, "Navigates to the menu page."],
     ],
   },
@@ -303,8 +331,8 @@ export const VIEW = {
   },
   V_ProductOptionsForm: {
     group: "public", ucs: ["UC013", "UC014"],
-    desc: "Form for the options of one product: size, ice, sugar, serving option, quantity and note.",
-    attrs: [["product", "Product", "Product being added."], ["options", "ItemOptions", "Chosen size, ice, sugar, serving option and note."], ["quantity", "int", "Quantity (at least 1)."]],
+    desc: "Form for the options of one product ordered online: size, ice level, sugar level, quantity and a note, with the line total. The serving option (dine-in or takeaway) is not offered here; it is chosen only on the POS screen.",
+    attrs: [["product", "Product", "Product being added."], ["options", "ItemOptions", "Chosen size, ice level, sugar level and note."], ["quantity", "int", "Quantity (1--50)."]],
     methods: [
       ["showOptions(product)", "product: Product", "None", pub, "Shows the options with the price of each size."],
       ["addToCart()", "None", "None", pub, "Adds the configured product to the cart."],
@@ -334,8 +362,8 @@ export const VIEW = {
   },
   V_LoginForm: {
     group: "public", ucs: ["UC006"],
-    desc: "Sign-in form, shown for one portal: customer (phone number) or Staff, Shipper and Admin (username).",
-    attrs: [["portal", "string", "customer, staff, shipper or admin."], ["identifierField", "string", "Phone number or username."], ["passwordField", "string", "Password."], ["errorMessage", "string", "Invalid credentials message."]],
+    desc: "Sign-in form of one portal. Each portal has its own form: the customer portal asks for the phone number, the Staff, Shipper and Admin portals ask for the username (a Manager signs in at the Staff or Admin portal).",
+    attrs: [["portal", "string", "customer, staff, shipper or admin."], ["identifierField", "string", "Phone number (customer portal) or username (employee portals)."], ["passwordField", "string", "Password."], ["errorMessage", "string", "Invalid credentials message."]],
     methods: [
       ["openSignIn(portal)", "portal: string", "None", pub, "Shows the form of the portal."],
       ["submit(credentials)", "credentials: Credentials", "None", pub, "Sends the credentials to the controller."],
@@ -347,7 +375,7 @@ export const VIEW = {
     desc: "Header shown on every page: navigation, cart badge, account menu and the log-out button.",
     attrs: [["actor", "Profile | null", "Signed-in user, if any."], ["cartCount", "int", "Number of cart items."]],
     methods: [
-      ["selectLogOut()", "None", "None", pub, "Asks the session controller to end the session."],
+      ["selectLogOut()", "None", "None", pub, "Asks the session controller to end the session, then tells the protected route that the session has ended."],
       ["showSignedOut()", "None", "None", pub, "Shows the header of a visitor who is not signed in."],
     ],
   },
@@ -357,7 +385,7 @@ export const VIEW = {
     attrs: [["actorType", "string", "customer or employee."], ["roles", "List<string>", "Roles allowed."], ["redirectTo", "string", "Sign-in page of the portal."]],
     methods: [
       ["checkAccess()", "None", "boolean", pub, "Checks the stored session against the allowed actor type and roles."],
-      ["sessionEnded()", "None", "None", pub, "Reacts to the end of the session."],
+      ["sessionEnded()", "None", "None", pub, "Called by the header after log-out; if the current page is protected, redirects to the sign-in page."],
       ["redirectToSignIn()", "None", "None", pri, "Redirects to the sign-in page of the portal."],
     ],
   },
@@ -411,10 +439,10 @@ export const VIEW = {
   },
   V_MembershipPage: {
     group: "customer", ucs: ["UC019"],
-    desc: "Membership summary: rank, points, progress to the next rank and point history.",
-    attrs: [["summary", "MembershipSummary", "Rank, points and next rank."], ["pointHistory", "List<PointEntry>", "Point awards."]],
+    desc: "Membership page: current rank, point balance, progress to the next rank and the points each rank needs, the notification panel, the point history and the discount offers available to the rank.",
+    attrs: [["summary", "MembershipSummary", "Rank, points, next rank and the rank thresholds."], ["notificationPanel", "V_NotificationPanel", "Notifications shown on the page."], ["pointHistory", "List<PointEntry>", "Point awards."], ["offers", "List<Discount>", "Discount codes the rank may use."]],
     methods: [
-      ["displayMembership()", "None", "None", pub, "Loads and shows the summary and the history."],
+      ["displayMembership()", "None", "None", pub, "Loads and shows the summary, the notifications, the history and the offers."],
     ],
   },
   V_POSOrderScreen: {
@@ -467,10 +495,10 @@ export const VIEW = {
   },
   V_DashboardPage: {
     group: "admin", ucs: ["UC036"],
-    desc: "Business dashboard: revenue, orders, delivery performance, employee performance and target progress.",
-    attrs: [["branchFilter", "int | null", "Branch shown (fixed for a manager)."], ["period", "DateRange", "Reporting period."], ["reports", "DashboardData", "Figures shown."]],
+    desc: "Business dashboard: order and revenue figures, revenue by day, delivery performance, staff performance of the month and branch target progress.",
+    attrs: [["branchFilter", "int | null", "Branch shown (fixed for a manager)."], ["reports", "DashboardData", "Figures shown."]],
     methods: [
-      ["displayDashboard(branchId, period)", "branchId: int | null, period: DateRange", "None", pub, "Loads and shows the figures."],
+      ["displayDashboard(branchId)", "branchId: int | null", "None", pub, "Loads and shows the figures of the branch, or of all branches for Admin."],
     ],
   },
   V_EmployeePage: {
@@ -485,8 +513,8 @@ export const VIEW = {
   },
   V_AuditLogPage: {
     group: "admin", ucs: ["UC037"],
-    desc: "Audit log with filters by action, type and date.",
-    attrs: [["entries", "List<AuditEntry>", "Log entries."], ["filter", "LogFilter", "Filter values."]],
+    desc: "Read-only audit log, newest entries first, with filters by branch, action and free text (description or actor).",
+    attrs: [["entries", "List<AuditEntry>", "Log entries."], ["filter", "LogFilter", "Branch, action and search text."]],
     methods: [
       ["displayLog(filter)", "filter: LogFilter", "None", pub, "Loads and shows the entries."],
     ],
@@ -534,7 +562,7 @@ export const VIEW = {
   V_ProductPage: {
     group: "admin", ucs: ["UC023", "UC024", "UC025"],
     desc: "List of products with create, update and delete actions.",
-    attrs: [["products", "List<Product>", "Products."], ["productForm", "ProductData", "Category, name, type, prices, availability, stock."]],
+    attrs: [["products", "List<Product>", "Products."], ["productForm", "ProductData", "Category, name, slug, type, size prices, image, badge, flavour note, description, featured, active and channel availability."]],
     methods: [
       ["displayProducts()", "None", "None", pub, "Loads and shows the products."],
       ["submitCreate(productData)", "productData: ProductData", "None", pub, "Creates a product."],
@@ -554,10 +582,10 @@ export const VIEW = {
   },
   V_BottleExchangeHistoryPage: {
     group: "admin", ucs: ["UC038"],
-    desc: "History of bottle exchanges of all branches with filters.",
-    attrs: [["exchanges", "List<Exchange>", "Exchanges."], ["filter", "ExchangeFilter", "Branch, date and phone filter."]],
+    desc: "Read-only list of the bottle exchanges of all branches, newest first: time, branch, staff member, member, returned bottles and reward.",
+    attrs: [["exchanges", "List<Exchange>", "Exchanges."]],
     methods: [
-      ["displayExchanges(filter)", "filter: ExchangeFilter", "None", pub, "Loads and shows the exchanges."],
+      ["displayExchanges()", "None", "None", pub, "Loads and shows the exchanges."],
     ],
   },
 };
@@ -567,7 +595,7 @@ export const CONTROL = {
   C_RegisterController: {
     group: "account", ucs: ["UC001"],
     desc: "Registers a new customer and signs them in.",
-    attrs: [["validationRules", "object", "Length rules of phone, password, name and email."]],
+    attrs: [["validationRules", "ValidationRules", "Length rules of phone, password, name and email."]],
     methods: [
       ["register(registrationData)", "registrationData: RegistrationData", "Tokens", pub, "Validates, rejects a registered phone, creates the customer with the New rank, sends the welcome notification and issues tokens."],
       ["validateLengths(data)", "data: RegistrationData", "List<string>", pri, "Returns the validation errors."],
@@ -578,17 +606,17 @@ export const CONTROL = {
     desc: "Authenticates customers and employees and issues tokens.",
     attrs: [["tokenService", "TokenService", "Creates signed access and refresh tokens."]],
     methods: [
-      ["logIn(portal, credentials)", "portal: string, credentials: Credentials", "Tokens, Profile", pub, "Finds the active account of the portal, verifies the password and issues tokens with the role."],
+      ["logIn(portal, credentials)", "portal: string, credentials: Credentials", "LoginResult", pub, "Finds the active account of the portal, verifies the password and issues tokens with the role."],
       ["verifyPassword(password, hash)", "password: string, hash: string", "boolean", pri, "Compares the password with the stored hash."],
       ["issueTokens(actor)", "actor: M_Customer | M_Employee", "Tokens", pri, "Creates an access token (1 hour) and stores a refresh token (14 days)."],
     ],
   },
   C_SessionController: {
     group: "account", ucs: ["UC007"],
-    desc: "Keeps the session in the browser and ends it.",
+    desc: "Runs in the browser: keeps the session (tokens and profile) of the signed-in user, renews the access token and ends the session.",
     attrs: [["tokens", "Tokens", "Stored access and refresh tokens."], ["profile", "Profile", "Signed-in user and role."]],
     methods: [
-      ["logOut()", "None", "None", pub, "Clears the session and notifies the protected pages."],
+      ["logOut()", "None", "None", pub, "Asks the server to revoke the refresh token of the session, then clears the local session."],
       ["refresh(refreshToken)", "refreshToken: string", "Tokens", pub, "Obtains a new access token with a valid refresh token."],
       ["clearTokensAndProfile()", "None", "None", pri, "Removes the tokens and profile from the browser."],
     ],
@@ -625,7 +653,7 @@ export const CONTROL = {
   },
   C_CartController: {
     group: "ordering", ucs: ["UC013", "UC014", "UC015"],
-    desc: "Keeps the cart in the browser until checkout.",
+    desc: "Runs in the browser: keeps the cart lines until checkout; the server prices them again when the order is placed.",
     attrs: [["lines", "List<CartLine>", "Cart lines with options and quantity."]],
     methods: [
       ["addItem(product, options, quantity)", "product: Product, options: ItemOptions, quantity: int", "None", pub, "Adds a line, or increases the quantity of an identical line."],
@@ -641,9 +669,9 @@ export const CONTROL = {
     attrs: [["currentCustomer", "M_Customer", "Signed-in customer."], ["discountValidator", "C_DiscountValidator", "Applies discount codes (UC016)."]],
     methods: [
       ["getCheckoutOptions()", "None", "CheckoutOptions", pub, "Returns the active branches and the delivery fee."],
-      ["previewDiscount(code, subtotal)", "code: string, subtotal: int", "Discount | reason", pub, "Checks a code before the order is confirmed."],
+      ["previewDiscount(code, subtotal)", "code: string, subtotal: int", "AppliedDiscount", pub, "Checks a code before the order is confirmed, through the discount validator."],
       ["placeOrder(orderRequest)", "orderRequest: OrderRequest", "M_Order", pub, "Validates branch, items and city, prices the items, applies the code and fee, creates the order with history, usage and audit entry."],
-      ["checkItemsAndCity()", "None", "boolean", pri, "Checks that every item is available online and the delivery city is the branch city."],
+      ["checkItemsAndCity()", "None", "boolean", pri, "Checks that every item is active and available online and, for delivery, that the delivery city is recognised as Hanoi."],
       ["calculatePrices()", "None", "int", pri, "Computes line totals and the subtotal from the size prices."],
       ["addDeliveryFee()", "None", "int", pri, "Adds the delivery fee for delivery orders."],
     ],
@@ -653,7 +681,7 @@ export const CONTROL = {
     desc: "Applies the discount rules shared by UC002 and UC003.",
     attrs: [],
     methods: [
-      ["validate(code, customer, subtotal)", "code: string, customer: M_Customer, subtotal: int", "AppliedDiscount", pub, "Checks that the code exists, is active and in its period, the minimum is met and the rank is eligible; returns the discount or the reason."],
+      ["validate(code, customer, subtotal)", "code: string, customer: M_Customer, subtotal: int", "AppliedDiscount", pub, "Checks that the code exists, is active and in its period, the minimum is met and the rank is eligible; returns the discount amount or the reason the code is refused."],
       ["computeDiscount(subtotal)", "subtotal: int", "int", pri, "Computes a percentage or fixed discount, never above the subtotal."],
     ],
   },
@@ -674,6 +702,7 @@ export const CONTROL = {
     methods: [
       ["getSummary()", "None", "MembershipSummary", pub, "Returns rank, points and the next rank."],
       ["getPointHistory()", "None", "List<M_CustomerPointLedger>", pub, "Returns the point awards."],
+      ["listAvailableOffers()", "None", "List<M_Discount>", pub, "Returns the active discount codes that the customer's rank may use."],
     ],
   },
   C_NotificationController: {
@@ -688,9 +717,10 @@ export const CONTROL = {
   C_LoyaltyController: {
     group: "membership", ucs: ["UC005", "UC008"],
     desc: "Awards loyalty points when an order of a member is completed (Award Loyalty Points interaction).",
-    attrs: [["pointsPerVnd", "int", "One point per 1,000 VND of the eligible amount."]],
+    attrs: [["vndPerPoint", "int", "VND of the eligible amount that earn one point (1,000)."]],
     methods: [
       ["awardPoints(order)", "order: M_Order", "None", pub, "Adds a ledger entry, updates the balance and rank, notifies a rank-up and marks the order as awarded; does nothing if already awarded."],
+      ["calculatePoints(order)", "order: M_Order", "int", pri, "One point per full VND 1,000 of the eligible amount, excluding the delivery fee and free items."],
     ],
   },
   C_StaffOrderController: {
@@ -732,7 +762,8 @@ export const CONTROL = {
       ["getRewardProducts()", "None", "List<M_Product>", pub, "Returns the bottled reward products."],
       ["processExchange(request)", "request: ExchangeRequest", "M_BottleExchangeRecord", pub, "Checks the bottles and product, finds the member if a phone is given, computes the reward and records the exchange and audit entry."],
       ["checkMultipleOfFive(bottles)", "bottles: int", "boolean", pri, "Accepts only positive multiples of five."],
-      ["listExchanges(filter)", "filter: ExchangeFilter", "List<M_BottleExchangeRecord>", pub, "Returns the exchange history (Admin)."],
+      ["calculateReward(bottles)", "bottles: int", "int", pri, "One free bottled product per five returned bottles."],
+      ["listExchanges()", "None", "List<M_BottleExchangeRecord>", pub, "Returns the exchanges of all branches, newest first (Admin)."],
     ],
   },
   C_DeliveryStatusController: {
@@ -758,7 +789,7 @@ export const CONTROL = {
     desc: "Creates and updates discount codes.",
     attrs: [],
     methods: [
-      ["loadPage()", "None", "List<M_Discount>, List<M_MembershipRank>", pub, "Returns the codes and ranks."],
+      ["loadPage()", "None", "DiscountPageData", pub, "Returns the codes and the ranks to choose from."],
       ["createCode(codeData)", "codeData: DiscountData", "M_Discount", pub, "Validates, rejects a duplicate code and creates it with its eligible ranks."],
       ["updateCode(id, changes)", "id: int, changes: DiscountData", "M_Discount", pub, "Validates and saves the changes."],
       ["normaliseAndValidate(codeData)", "codeData: DiscountData", "List<string>", pri, "Upper-cases the code and checks value, minimum and dates."],
@@ -813,9 +844,9 @@ export const CONTROL = {
     desc: "Creates and updates role and branch target policies.",
     attrs: [],
     methods: [
-      ["listTargets()", "None", "List<M_RoleTargetPolicy>, List<M_BranchTargetPolicy>", pub, "Returns all policies."],
-      ["createTarget(kind, targetData)", "kind: string, targetData: TargetData", "Policy", pub, "Creates a role or branch policy; one per role or branch."],
-      ["updateTarget(kind, id, changes)", "kind: string, id: int, changes: TargetData", "Policy", pub, "Saves the changes."],
+      ["listTargets()", "None", "TargetPolicies", pub, "Returns the role policies and the branch policies."],
+      ["createTarget(kind, targetData)", "kind: string, targetData: TargetData", "M_RoleTargetPolicy | M_BranchTargetPolicy", pub, "Creates a role or branch policy; one per role or branch."],
+      ["updateTarget(kind, id, changes)", "kind: string, id: int, changes: TargetData", "M_RoleTargetPolicy | M_BranchTargetPolicy", pub, "Saves the changes."],
     ],
   },
   C_SystemSettingsController: {
@@ -832,7 +863,7 @@ export const CONTROL = {
     desc: "Computes the figures of the business dashboard.",
     attrs: [["currentEmployee", "M_Employee", "Signed-in manager or admin."]],
     methods: [
-      ["getSummary(branchId, period)", "branchId: int | null, period: DateRange", "DashboardData", pub, "Returns revenue, order counts, delivery outcomes, employee performance and target progress in scope."],
+      ["getSummary(branchId)", "branchId: int | null", "DashboardData", pub, "Returns order and revenue figures, revenue by day, delivery outcomes, staff performance of the month and target progress in scope."],
       ["calculateCommission(employee)", "employee: M_Employee", "int", pri, "Applies the role policy to the employee's results."],
       ["calculateBranchBonus(branch)", "branch: M_Branch", "int", pri, "Applies the branch policy to the branch's results."],
     ],

@@ -13,7 +13,7 @@ export default function () {
       { id: "del", kind: "entity", name: "Delivery" },
       { id: "aud", kind: "entity", name: "AuditLog" },
     ],
-    gaps: [140, 160, 120, 100, 100, 90],
+    gaps: 60,
   });
   s.call("st", "ui", "openOrderStatus()");
   s.call("ui", "ctl", "listOrders()");
@@ -23,6 +23,7 @@ export default function () {
   s.call("st", "ui", "changeStatus(order, newStatus)");
   s.call("ui", "ctl", "updateStatus(orderId, newStatus)");
   s.callRet("ctl", "ord", "find(orderId)", "order");
+  s.self("ctl", "checkTransition(from, to)");
   s.alt(
     ["order of another branch", () => {
       s.ret("ctl", "ui", "error: access denied", { end: false });
@@ -33,23 +34,25 @@ export default function () {
       s.ret("ui", "st", "show error", { end: false });
     }],
     ["transition allowed", () => {
+      // step 5: status, history and audit entry
+      s.alt(
+        ["newStatus = ready", () => s.callRet("ctl", "ord", "setStatus(ready)", "updated")],
+        ["newStatus = completed", () => s.callRet("ctl", "ord", "complete()", "completed, paid")],
+        ["newStatus = cancelled", () => s.callRet("ctl", "ord", "cancel()", "cancelled")],
+      );
+      s.callRet("ctl", "ord", "addStatusHistory(change)", "history");
+      s.callRet("ctl", "aud", "record(statusChange)", "entry");
+      // step 6 (ready) and A2 (completed pickup order); a cancellation has no effect
       s.alt(
         ["newStatus = ready", () => {
-          s.callRet("ctl", "ord", "setStatus(ready)", "updated");
           s.opt("order has a member", () => s.callRet("ctl", "ntf", "createOrderReady(order)", "notification"));
           s.opt("delivery order", () => {
             s.callRet("ctl", "del", "create(order, pending)", "delivery");
             s.callRet("ctl", "aud", "record(deliveryCreated)", "entry");
           });
         }],
-        ["newStatus = completed (pickup)", () => {
-          s.callRet("ctl", "ord", "complete()", "completed, paid");
-          s.ref("Award Loyalty Points\n(order)", ["ctl"]);
-        }],
-        ["newStatus = cancelled", () => s.callRet("ctl", "ord", "cancel()", "cancelled")],
+        ["newStatus = completed", () => s.refCall("ctl", "Award Loyalty\nPoints", ["ord", "ntf"], "awardPoints(order)", "done")],
       );
-      s.callRet("ctl", "ord", "addStatusHistory(change)", "history");
-      s.callRet("ctl", "aud", "record(statusChange)", "entry");
       s.ret("ctl", "ui", "updated order");
       s.ret("ui", "st", "updated order");
     }],

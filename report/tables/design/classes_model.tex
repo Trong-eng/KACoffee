@@ -5,7 +5,7 @@
 
 \textbf{Description:} A registered customer (member) with membership rank, loyalty points and default address.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -19,21 +19,22 @@
   phone & string & private & Unique phone number, used to sign in and to look up the member. \\ \hline
   password\_\allowbreak{}hash & string & private & Salted one-way hash of the password. \\ \hline
   full\_\allowbreak{}name & string & private & Full name of the customer. \\ \hline
-  email & string & private & Optional email address. \\ \hline
+  email & string \textbar{}\allowbreak{} null & private & Optional email address. \\ \hline
   membership\_\allowbreak{}rank\_\allowbreak{}id & int & private & Current membership rank. \\ \hline
   total\_\allowbreak{}points & int & private & Current loyalty point balance. \\ \hline
-  default\_\allowbreak{}address\_\allowbreak{}line & string & private & Default delivery street address. \\ \hline
-  default\_\allowbreak{}ward & string & private & Default delivery ward. \\ \hline
-  default\_\allowbreak{}district & string & private & Default delivery district. \\ \hline
-  default\_\allowbreak{}city & string & private & Default delivery city. \\ \hline
+  default\_\allowbreak{}address\_\allowbreak{}line & string \textbar{}\allowbreak{} null & private & Default delivery street address. \\ \hline
+  default\_\allowbreak{}ward & string \textbar{}\allowbreak{} null & private & Default delivery ward. \\ \hline
+  default\_\allowbreak{}district & string \textbar{}\allowbreak{} null & private & Default delivery district. \\ \hline
+  default\_\allowbreak{}city & string \textbar{}\allowbreak{} null & private & Default delivery city. \\ \hline
   is\_\allowbreak{}active & boolean & private & Inactive customers cannot sign in or be looked up. \\ \hline
   created\_\allowbreak{}at & datetime & private & Registration time. \\ \hline
   rank & M\_\allowbreak{}Membership\allowbreak{}Rank & private & Current membership rank. \\ \hline
   point\allowbreak{}Entries & List\textless{}\allowbreak{}M\_\allowbreak{}Customer\allowbreak{}Point\allowbreak{}Ledger\textgreater{} & private & Point awards of the customer. \\ \hline
+  notifications & List\textless{}\allowbreak{}M\_\allowbreak{}Customer\allowbreak{}Notification\textgreater{} & private & Notifications of the customer. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -45,7 +46,7 @@
   \endhead
   findByPhone(\allowbreak{}phone) & phone: string & M\_\allowbreak{}Customer \textbar{}\allowbreak{} null & public & Finds a customer by phone number, active or not (used to reject a duplicate registration). \\ \hline
   findActive\allowbreak{}By\allowbreak{}Phone(\allowbreak{}phone) & phone: string & M\_\allowbreak{}Customer \textbar{}\allowbreak{} null & public & Finds an active customer by phone number (sign-in, member lookup, staff orders, bottle exchange). \\ \hline
-  find(\allowbreak{}customerId) & customerId: int & M\_\allowbreak{}Customer & public & Loads a customer by identifier. \\ \hline
+  find(\allowbreak{}customerId) & customerId: int & M\_\allowbreak{}Customer \textbar{}\allowbreak{} null & public & Loads a customer by identifier. \\ \hline
   create(\allowbreak{}data,\allowbreak{} rank,\allowbreak{} points) & data: Registration\allowbreak{}Data,\allowbreak{} rank: M\_\allowbreak{}Membership\allowbreak{}Rank,\allowbreak{} points: int & M\_\allowbreak{}Customer & public & Creates an active customer with the hashed password, the default rank and zero points. \\ \hline
   update\allowbreak{}Profile(\allowbreak{}changes) & changes: ProfileData & M\_\allowbreak{}Customer & public & Updates name, email and default delivery address. \\ \hline
   addPoints(\allowbreak{}points) & points: int & int & public & Adds points to the balance and returns the new balance. \\ \hline
@@ -58,7 +59,7 @@
 
 \textbf{Description:} A membership rank (New, Silver, Gold, Diamond) and the points it requires.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -77,7 +78,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -87,8 +88,8 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getDefault\allowbreak{}Rank(\allowbreak{}) & None & M\_\allowbreak{}Membership\allowbreak{}Rank & public & Returns the New rank given to every new customer. \\ \hline
-  findAll(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & public & Lists active ranks ordered by priority. \\ \hline
+  getDefault\allowbreak{}Rank() & None & M\_\allowbreak{}Membership\allowbreak{}Rank & public & Returns the New rank given to every new customer. \\ \hline
+  findAll() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & public & Lists active ranks ordered by priority. \\ \hline
   findHighest\allowbreak{}For(\allowbreak{}totalPoints) & totalPoints: int & M\_\allowbreak{}Membership\allowbreak{}Rank & public & Returns the highest rank whose minimum points is not above the balance. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -98,7 +99,7 @@
 
 \textbf{Description:} One award of loyalty points for one completed order.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -115,10 +116,11 @@
   reason & string & private & Reason for the entry: completed\_\allowbreak{}order. \\ \hline
   created\_\allowbreak{}at & datetime & private & Time the points were awarded. \\ \hline
   customer & M\_\allowbreak{}Customer & private & Customer who received the points. \\ \hline
+  order & M\_\allowbreak{}Order & private & Completed order that earned the points. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -138,7 +140,7 @@
 
 \textbf{Description:} A message shown to a customer in the member area.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -159,7 +161,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -183,7 +185,7 @@
 
 \textbf{Description:} A refresh token issued at sign-in, stored as a hash.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -198,12 +200,12 @@
   actor\_\allowbreak{}id & int & private & Identifier of the customer or employee. \\ \hline
   token\_\allowbreak{}hash & string & private & Unique hash of the refresh token. \\ \hline
   expires\_\allowbreak{}at & datetime & private & Expiry time (14 days after issue). \\ \hline
-  revoked\_\allowbreak{}at & datetime & private & Time the token was revoked; empty while it is valid. \\ \hline
+  revoked\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time the token was revoked; empty while it is valid. \\ \hline
   created\_\allowbreak{}at & datetime & private & Issue time. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -213,9 +215,9 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  store(\allowbreak{}refresh\allowbreak{}Token\allowbreak{}Hash) & refresh\allowbreak{}Token\allowbreak{}Hash: string,\allowbreak{} actor,\allowbreak{} expiresAt: datetime & M\_\allowbreak{}Refresh\allowbreak{}Token & public & Stores the hash of a new refresh token. \\ \hline
+  store(\allowbreak{}refresh\allowbreak{}Token\allowbreak{}Hash,\allowbreak{} actor) & refresh\allowbreak{}Token\allowbreak{}Hash: string,\allowbreak{} actor: M\_\allowbreak{}Customer \textbar{}\allowbreak{} M\_\allowbreak{}Employee & M\_\allowbreak{}Refresh\allowbreak{}Token & public & Stores the hash of a new refresh token of the customer or employee, valid for 14 days. \\ \hline
   findValid(\allowbreak{}tokenHash) & tokenHash: string & M\_\allowbreak{}Refresh\allowbreak{}Token \textbar{}\allowbreak{} null & public & Finds a token that is neither expired nor revoked. \\ \hline
-  revoke(\allowbreak{}) & None & boolean & public & Marks the token as revoked. \\ \hline
+  revoke() & None & boolean & public & Marks the token as revoked at log-out, so that it can no longer renew the session. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -224,7 +226,7 @@
 
 \textbf{Description:} A branch of the coffee chain.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -235,20 +237,20 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   id & int & private & Branch identifier. \\ \hline
-  code & string & private & Short unique branch code, e.g. HN01. \\ \hline
+  code & string & private & Short unique branch code, e.g. hoan-kiem. \\ \hline
   name & string & private & Branch name shown to customers. \\ \hline
-  address & string & private & Street address of the branch. \\ \hline
-  city & string & private & City of the branch; delivery orders must be in this city. \\ \hline
-  phone & string & private & Contact phone number of the branch. \\ \hline
-  opening\_\allowbreak{}hours & string & private & Opening hours shown on the website. \\ \hline
-  map\_\allowbreak{}url & string & private & Link to the branch location on a map. \\ \hline
-  image\_\allowbreak{}url & string & private & Photo of the branch. \\ \hline
-  amenities\_\allowbreak{}text & string & private & Amenities of the branch, such as parking or Wi-Fi. \\ \hline
+  address & string \textbar{}\allowbreak{} null & private & Street address of the branch. \\ \hline
+  city & string \textbar{}\allowbreak{} null & private & City where the branch is located. \\ \hline
+  phone & string \textbar{}\allowbreak{} null & private & Contact phone number of the branch. \\ \hline
+  opening\_\allowbreak{}hours & string \textbar{}\allowbreak{} null & private & Opening hours shown on the website. \\ \hline
+  map\_\allowbreak{}url & string \textbar{}\allowbreak{} null & private & Link to the branch location on a map. \\ \hline
+  image\_\allowbreak{}url & string \textbar{}\allowbreak{} null & private & Photo of the branch. \\ \hline
+  amenities\_\allowbreak{}text & string \textbar{}\allowbreak{} null & private & Amenities of the branch, such as parking or Wi-Fi. \\ \hline
   is\_\allowbreak{}active & boolean & private & Whether the branch accepts orders and appears in lists. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -258,7 +260,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  findActive(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Branch\textgreater{} & public & Lists the branches that accept orders. \\ \hline
+  findActive() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Branch\textgreater{} & public & Lists the branches that accept orders. \\ \hline
   find(\allowbreak{}branchId) & branchId: int & M\_\allowbreak{}Branch \textbar{}\allowbreak{} null & public & Loads a branch by identifier. \\ \hline
   create(\allowbreak{}branchData) & branchData: BranchData & M\_\allowbreak{}Branch & public & Creates a branch with a unique code. \\ \hline
   update(\allowbreak{}changes) & changes: BranchData & M\_\allowbreak{}Branch & public & Updates branch details or deactivates it. \\ \hline
@@ -270,7 +272,7 @@
 
 \textbf{Description:} An employee role (employee, shipper, manager, admin).
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -283,12 +285,12 @@
   id & int & private & Role identifier. \\ \hline
   code & string & private & Unique role code: employee, shipper, manager or admin. \\ \hline
   name & string & private & Display name of the role. \\ \hline
-  description & string & private & What the role is allowed to do. \\ \hline
+  description & string \textbar{}\allowbreak{} null & private & What the role is allowed to do. \\ \hline
   is\_\allowbreak{}active & boolean & private & Whether the role can be assigned to employees. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -298,8 +300,8 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  findByCode(\allowbreak{}code) & code: string & M\_\allowbreak{}Role & public & Returns the role with the given code. \\ \hline
-  findAll(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Role\textgreater{} & public & Lists the active roles. \\ \hline
+  findByCode(\allowbreak{}code) & code: string & M\_\allowbreak{}Role \textbar{}\allowbreak{} null & public & Returns the role with the given code. \\ \hline
+  findAll() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Role\textgreater{} & public & Lists the active roles. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -308,7 +310,7 @@
 
 \textbf{Description:} An internal account of a Staff member, Shipper, Manager or Admin.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -324,7 +326,7 @@
   username & string & private & Unique username used to sign in. \\ \hline
   password\_\allowbreak{}hash & string & private & Salted one-way hash of the password. \\ \hline
   full\_\allowbreak{}name & string & private & Full name of the employee. \\ \hline
-  phone & string & private & Contact phone number. \\ \hline
+  phone & string \textbar{}\allowbreak{} null & private & Contact phone number. \\ \hline
   is\_\allowbreak{}active & boolean & private & Inactive employees cannot sign in. \\ \hline
   created\_\allowbreak{}at & datetime & private & Time the account was created. \\ \hline
   branch & M\_\allowbreak{}Branch & private & Branch where the employee works. \\ \hline
@@ -332,7 +334,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -343,7 +345,7 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   findActive\allowbreak{}By\allowbreak{}Username(\allowbreak{}name) & name: string & M\_\allowbreak{}Employee \textbar{}\allowbreak{} null & public & Finds an active employee for sign-in. \\ \hline
-  find(\allowbreak{}employeeId) & employeeId: int & M\_\allowbreak{}Employee & public & Loads an employee, e.g. the shipper chosen in UC009. \\ \hline
+  find(\allowbreak{}employeeId) & employeeId: int & M\_\allowbreak{}Employee \textbar{}\allowbreak{} null & public & Loads an employee, e.g. the shipper chosen in UC009. \\ \hline
   findBy\allowbreak{}Branch(\allowbreak{}branchId,\allowbreak{} role) & branchId: int,\allowbreak{} role: string & List\textless{}\allowbreak{}M\_\allowbreak{}Employee\textgreater{} & public & Lists employees of a branch, optionally of one role. \\ \hline
   create(\allowbreak{}employee\allowbreak{}Data) & employee\allowbreak{}Data: Employee\allowbreak{}Data & M\_\allowbreak{}Employee & public & Creates an account with a unique username and a hashed password. \\ \hline
   update(\allowbreak{}changes) & changes: Employee\allowbreak{}Data & M\_\allowbreak{}Employee & public & Updates details, role, branch, password or active state. \\ \hline
@@ -356,7 +358,7 @@
 
 \textbf{Description:} A menu category.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -369,13 +371,13 @@
   id & int & private & Category identifier. \\ \hline
   name & string & private & Category name. \\ \hline
   slug & string & private & Unique URL-friendly name. \\ \hline
-  description & string & private & Short description of the category. \\ \hline
+  description & string \textbar{}\allowbreak{} null & private & Short description of the category. \\ \hline
   display\_\allowbreak{}order & int & private & Position of the category in the menu. \\ \hline
   is\_\allowbreak{}active & boolean & private & Whether the category is shown in the menu. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -385,10 +387,10 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  findActive(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Category\textgreater{} & public & Lists active categories in display order. \\ \hline
+  findActive() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Category\textgreater{} & public & Lists active categories in display order. \\ \hline
   create(\allowbreak{}category\allowbreak{}Data) & category\allowbreak{}Data: Category\allowbreak{}Data & M\_\allowbreak{}Category & public & Creates a category with a unique slug. \\ \hline
   update(\allowbreak{}changes) & changes: Category\allowbreak{}Data & M\_\allowbreak{}Category & public & Updates a category. \\ \hline
-  delete(\allowbreak{}) & None & boolean & public & Deletes a category that no longer has products. \\ \hline
+  delete() & None & boolean & public & Deletes a category that no longer has products. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -397,7 +399,7 @@
 
 \textbf{Description:} A drink or bottled product with size prices and availability per channel.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -411,14 +413,14 @@
   category\_\allowbreak{}id & int & private & Category of the product. \\ \hline
   name & string & private & Product name. \\ \hline
   slug & string & private & Unique URL-friendly name. \\ \hline
-  description & string & private & Description shown in the menu. \\ \hline
+  description & string \textbar{}\allowbreak{} null & private & Description shown in the menu. \\ \hline
   product\_\allowbreak{}type & string & private & in\_\allowbreak{}shop (signature drink), takeaway (cup drink) or bottled. \\ \hline
   price\_\allowbreak{}vnd & int & private & Price of the medium (default) size in VND. \\ \hline
-  small\_\allowbreak{}price\_\allowbreak{}vnd & int & private & Price of the small size; empty means the default price. \\ \hline
-  large\_\allowbreak{}price\_\allowbreak{}vnd & int & private & Price of the large size; empty means the default price. \\ \hline
-  image\_\allowbreak{}url & string & private & Product photo. \\ \hline
-  badge\_\allowbreak{}text & string & private & Optional badge, e.g. Best seller. \\ \hline
-  flavor\_\allowbreak{}note & string & private & Short flavour description. \\ \hline
+  small\_\allowbreak{}price\_\allowbreak{}vnd & int \textbar{}\allowbreak{} null & private & Price of the small size; empty means the default price. \\ \hline
+  large\_\allowbreak{}price\_\allowbreak{}vnd & int \textbar{}\allowbreak{} null & private & Price of the large size; empty means the default price. \\ \hline
+  image\_\allowbreak{}url & string \textbar{}\allowbreak{} null & private & Product photo. \\ \hline
+  badge\_\allowbreak{}text & string \textbar{}\allowbreak{} null & private & Optional badge, e.g. Best seller. \\ \hline
+  flavor\_\allowbreak{}note & string \textbar{}\allowbreak{} null & private & Short flavour description. \\ \hline
   is\_\allowbreak{}featured & boolean & private & Whether the product is featured on the home page. \\ \hline
   is\_\allowbreak{}active & boolean & private & Inactive products cannot be ordered. \\ \hline
   track\_\allowbreak{}inventory & boolean & private & Whether stock is counted (bottled products). \\ \hline
@@ -430,7 +432,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -442,13 +444,13 @@
   \endhead
   findForMenu(\allowbreak{}categoryId,\allowbreak{} keyword) & categoryId: int,\allowbreak{} keyword: string & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Lists active products for the public menu. \\ \hline
   findOnline(\allowbreak{}productIds) & productIds: List\textless{}\allowbreak{}int\textgreater{} & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Loads products that are active and available online. \\ \hline
-  findInStore(\allowbreak{}productIds) & productIds: List\textless{}\allowbreak{}int\textgreater{} (\allowbreak{}optional) & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Loads products that are active and available at the counter. \\ \hline
-  findActive\allowbreak{}Bottled(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Lists active bottled products that can be given as a reward. \\ \hline
+  findInStore(\allowbreak{}productIds) & productIds: List\textless{}\allowbreak{}int\textgreater{} \textbar{}\allowbreak{} null & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Loads products that are active and available at the counter (all of them when no identifiers are given). \\ \hline
+  findActive\allowbreak{}Bottled() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Lists active bottled products that can be given as a reward. \\ \hline
   find(\allowbreak{}productId) & productId: int & M\_\allowbreak{}Product \textbar{}\allowbreak{} null & public & Loads a product by identifier. \\ \hline
   getPrice(\allowbreak{}size) & size: string & int & public & Returns the small or large price if set, otherwise the default price. \\ \hline
   create(\allowbreak{}productData) & productData: ProductData & M\_\allowbreak{}Product & public & Creates a product with a unique slug. \\ \hline
   update(\allowbreak{}changes) & changes: ProductData & M\_\allowbreak{}Product & public & Updates a product. \\ \hline
-  delete(\allowbreak{}) & None & boolean & public & Deletes a product. \\ \hline
+  delete() & None & boolean & public & Deletes a product. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -457,7 +459,7 @@
 
 \textbf{Description:} An order from any channel, with its items, totals, recipient and status.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -468,40 +470,42 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   id & int & private & Order identifier. \\ \hline
-  order\_\allowbreak{}no & string & private & Unique order number shown to the customer. \\ \hline
+  order\_\allowbreak{}no & string \textbar{}\allowbreak{} null & private & Unique order number shown to the customer. \\ \hline
   branch\_\allowbreak{}id & int & private & Branch that prepares the order. \\ \hline
-  customer\_\allowbreak{}id & int & private & Member who placed or owns the order; empty for a walk-in customer. \\ \hline
-  created\_\allowbreak{}by\_\allowbreak{}employee\_\allowbreak{}id & int & private & Staff member who created a staff-assisted order. \\ \hline
+  customer\_\allowbreak{}id & int \textbar{}\allowbreak{} null & private & Member who placed or owns the order; empty for a walk-in customer. \\ \hline
+  created\_\allowbreak{}by\_\allowbreak{}employee\_\allowbreak{}id & int \textbar{}\allowbreak{} null & private & Staff member who created a staff-assisted order. \\ \hline
   source & string & private & Channel: online, in\_\allowbreak{}store or phone. \\ \hline
   fulfillment\_\allowbreak{}method & string & private & pickup or delivery. \\ \hline
   status & string & private & preparing, ready, completed or cancelled. \\ \hline
   payment\_\allowbreak{}method & string & private & Payment method; offline (paid on pickup or delivery) in this release. \\ \hline
   payment\_\allowbreak{}status & string & private & unpaid, paid or cancelled. \\ \hline
   subtotal\_\allowbreak{}vnd & int & private & Sum of the item line totals. \\ \hline
-  discount\_\allowbreak{}id & int & private & Discount code applied, if any. \\ \hline
-  discount\_\allowbreak{}code\_\allowbreak{}snapshot & string & private & Code text at the time of ordering. \\ \hline
+  discount\_\allowbreak{}id & int \textbar{}\allowbreak{} null & private & Discount code applied, if any. \\ \hline
+  discount\_\allowbreak{}code\_\allowbreak{}snapshot & string \textbar{}\allowbreak{} null & private & Code text at the time of ordering. \\ \hline
   discount\_\allowbreak{}amount\_\allowbreak{}vnd & int & private & Discount amount deducted. \\ \hline
   delivery\_\allowbreak{}fee\_\allowbreak{}vnd & int & private & Delivery fee added for delivery orders. \\ \hline
   total\_\allowbreak{}vnd & int & private & Amount to pay: subtotal $-$ discount $+$ delivery fee. \\ \hline
   recipient\_\allowbreak{}name & string & private & Name of the person who receives the order. \\ \hline
   recipient\_\allowbreak{}phone & string & private & Phone number of the recipient. \\ \hline
-  address\_\allowbreak{}line & string & private & Delivery street address. \\ \hline
-  ward & string & private & Delivery ward. \\ \hline
-  district & string & private & Delivery district. \\ \hline
-  city & string & private & Delivery city. \\ \hline
-  note & string & private & Note from the customer or staff. \\ \hline
-  points\_\allowbreak{}awarded\_\allowbreak{}at & datetime & private & Time loyalty points were awarded; prevents a second award. \\ \hline
-  completed\_\allowbreak{}at & datetime & private & Completion time. \\ \hline
-  cancelled\_\allowbreak{}at & datetime & private & Cancellation time. \\ \hline
+  address\_\allowbreak{}line & string \textbar{}\allowbreak{} null & private & Delivery street address. \\ \hline
+  ward & string \textbar{}\allowbreak{} null & private & Delivery ward. \\ \hline
+  district & string \textbar{}\allowbreak{} null & private & Delivery district. \\ \hline
+  city & string \textbar{}\allowbreak{} null & private & Delivery city. \\ \hline
+  note & string \textbar{}\allowbreak{} null & private & Note from the customer or staff. \\ \hline
+  points\_\allowbreak{}awarded\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time loyalty points were awarded; prevents a second award. \\ \hline
+  completed\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Completion time. \\ \hline
+  cancelled\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Cancellation time. \\ \hline
   created\_\allowbreak{}at & datetime & private & Creation time. \\ \hline
   branch & M\_\allowbreak{}Branch & private & Branch that prepares the order. \\ \hline
-  customer & M\_\allowbreak{}Customer & private & Member who owns the order, if any. \\ \hline
+  customer & M\_\allowbreak{}Customer \textbar{}\allowbreak{} null & private & Member who owns the order; null for a walk-in customer. \\ \hline
+  createdBy & M\_\allowbreak{}Employee \textbar{}\allowbreak{} null & private & Staff member who created a staff-assisted order. \\ \hline
+  discount & M\_\allowbreak{}Discount \textbar{}\allowbreak{} null & private & Discount code applied, if any. \\ \hline
   items & List\textless{}\allowbreak{}M\_\allowbreak{}OrderItem\textgreater{} & private & Lines of the order. \\ \hline
   history & List\textless{}\allowbreak{}M\_\allowbreak{}Order\allowbreak{}Status\allowbreak{}History\textgreater{} & private & Status changes. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -512,14 +516,14 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   create(\allowbreak{}orderData,\allowbreak{} items) & orderData: OrderData,\allowbreak{} items: List\textless{}\allowbreak{}M\_\allowbreak{}OrderItem\textgreater{} & M\_\allowbreak{}Order & public & Creates an order with status preparing and payment unpaid, and generates its order number. \\ \hline
-  find(\allowbreak{}orderId) & orderId: int & M\_\allowbreak{}Order & public & Loads an order with its items. \\ \hline
+  find(\allowbreak{}orderId) & orderId: int & M\_\allowbreak{}Order \textbar{}\allowbreak{} null & public & Loads an order with its items. \\ \hline
   findBy\allowbreak{}Branch(\allowbreak{}branchId) & branchId: int & List\textless{}\allowbreak{}M\_\allowbreak{}Order\textgreater{} & public & Lists the orders of a branch for the status screen. \\ \hline
   findBy\allowbreak{}Customer(\allowbreak{}customerId) & customerId: int & List\textless{}\allowbreak{}M\_\allowbreak{}Order\textgreater{} & public & Lists the orders of a customer, newest first. \\ \hline
   setStatus(\allowbreak{}status) & status: string & boolean & public & Changes the status; cancelling also cancels the payment. \\ \hline
-  complete(\allowbreak{}) & None & boolean & public & Sets status completed, payment paid and the completion time. \\ \hline
-  cancel(\allowbreak{}) & None & boolean & public & Sets status and payment cancelled; allowed only while preparing. \\ \hline
+  complete() & None & boolean & public & Sets status completed, payment paid and the completion time. \\ \hline
+  cancel() & None & boolean & public & Sets status and payment cancelled; allowed only while preparing. \\ \hline
   addStatus\allowbreak{}History(\allowbreak{}change) & change: Status\allowbreak{}Change & M\_\allowbreak{}Order\allowbreak{}Status\allowbreak{}History & public & Records a status change. \\ \hline
-  markPoints\allowbreak{}Awarded(\allowbreak{}) & None & boolean & public & Sets the time points were awarded, so that they are not awarded twice. \\ \hline
+  markPoints\allowbreak{}Awarded() & None & boolean & public & Sets the time points were awarded, so that they are not awarded twice. \\ \hline
   isOwnedBy(\allowbreak{}customerId) & customerId: int & boolean & public & Checks that the order belongs to the customer. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -529,7 +533,7 @@
 
 \textbf{Description:} One line of an order.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -551,13 +555,14 @@
   unit\_\allowbreak{}price\_\allowbreak{}vnd & int & private & Price of one unit for the chosen size. \\ \hline
   quantity & int & private & Number of units. \\ \hline
   line\_\allowbreak{}total\_\allowbreak{}vnd & int & private & Unit price $\times$ quantity. \\ \hline
-  is\_\allowbreak{}free\_\allowbreak{}item & boolean & private & Whether the line is a free item. \\ \hline
-  note & string & private & Note for the line. \\ \hline
+  is\_\allowbreak{}free\_\allowbreak{}item & boolean & private & Free line (e.g. a promotional gift); excluded from loyalty points. \\ \hline
+  note & string \textbar{}\allowbreak{} null & private & Note for the line. \\ \hline
+  order & M\_\allowbreak{}Order & private & Order that contains the line. \\ \hline
   product & M\_\allowbreak{}Product & private & Product ordered. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -568,7 +573,7 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   create(\allowbreak{}product,\allowbreak{} options,\allowbreak{} quantity) & product: M\_\allowbreak{}Product,\allowbreak{} options: ItemOptions,\allowbreak{} quantity: int & M\_\allowbreak{}OrderItem & public & Creates a line with snapshots of the product name, type and the unit price of the chosen size. \\ \hline
-  getLine\allowbreak{}Total(\allowbreak{}) & None & int & public & Returns unit price $\times$ quantity. \\ \hline
+  getLine\allowbreak{}Total() & None & int & public & Returns unit price $\times$ quantity. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -577,7 +582,7 @@
 
 \textbf{Description:} One status change of an order.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -589,16 +594,17 @@
   \endhead
   id & int & private & History entry identifier. \\ \hline
   order\_\allowbreak{}id & int & private & Order whose status changed. \\ \hline
-  from\_\allowbreak{}status & string & private & Previous status; empty when the order is created. \\ \hline
+  from\_\allowbreak{}status & string \textbar{}\allowbreak{} null & private & Previous status; empty when the order is created. \\ \hline
   to\_\allowbreak{}status & string & private & New status. \\ \hline
   changed\_\allowbreak{}by\_\allowbreak{}actor\_\allowbreak{}type & string & private & customer or employee. \\ \hline
   changed\_\allowbreak{}by\_\allowbreak{}actor\_\allowbreak{}id & int & private & Identifier of the customer or employee who made the change. \\ \hline
-  note & string & private & Note about the change. \\ \hline
+  note & string \textbar{}\allowbreak{} null & private & Note about the change. \\ \hline
   changed\_\allowbreak{}at & datetime & private & Time of the change. \\ \hline
+  order & M\_\allowbreak{}Order & private & Order whose status changed. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -608,7 +614,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  create(\allowbreak{}order,\allowbreak{} from,\allowbreak{} to,\allowbreak{} actor,\allowbreak{} note) & order: M\_\allowbreak{}Order,\allowbreak{} from: string,\allowbreak{} to: string,\allowbreak{} actor,\allowbreak{} note: string & M\_\allowbreak{}Order\allowbreak{}Status\allowbreak{}History & public & Records who changed the status, from what to what, and when. \\ \hline
+  create(\allowbreak{}order,\allowbreak{} from,\allowbreak{} to,\allowbreak{} actor,\allowbreak{} note) & order: M\_\allowbreak{}Order,\allowbreak{} from: string \textbar{}\allowbreak{} null,\allowbreak{} to: string,\allowbreak{} actor: M\_\allowbreak{}Customer \textbar{}\allowbreak{} M\_\allowbreak{}Employee,\allowbreak{} note: string \textbar{}\allowbreak{} null & M\_\allowbreak{}Order\allowbreak{}Status\allowbreak{}History & public & Records who changed the status, from what to what, and when. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -617,7 +623,7 @@
 
 \textbf{Description:} The delivery record of a delivery order.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -630,24 +636,25 @@
   id & int & private & Delivery identifier. \\ \hline
   order\_\allowbreak{}id & int & private & Delivery order (unique: one delivery per order). \\ \hline
   branch\_\allowbreak{}id & int & private & Branch that ships the order. \\ \hline
-  shipper\_\allowbreak{}employee\_\allowbreak{}id & int & private & Assigned shipper; empty until assignment. \\ \hline
-  status & string & private & pending\_\allowbreak{}assignment, assigned, picked\_\allowbreak{}up, delivering, delivered, failed or cancelled. \\ \hline
-  delivery\_\allowbreak{}note & string & private & Note for the shipper. \\ \hline
-  failure\_\allowbreak{}reason & string & private & Reason recorded when the delivery fails. \\ \hline
-  assigned\_\allowbreak{}at & datetime & private & Time the shipper was assigned. \\ \hline
-  picked\_\allowbreak{}up\_\allowbreak{}at & datetime & private & Time the shipper picked up the order. \\ \hline
-  delivering\_\allowbreak{}at & datetime & private & Time the delivery started. \\ \hline
-  delivered\_\allowbreak{}at & datetime & private & Time the order was delivered. \\ \hline
-  failed\_\allowbreak{}at & datetime & private & Time the delivery failed. \\ \hline
+  shipper\_\allowbreak{}employee\_\allowbreak{}id & int \textbar{}\allowbreak{} null & private & Assigned shipper; empty until assignment. \\ \hline
+  status & string & private & pending\_\allowbreak{}assignment, assigned, picked\_\allowbreak{}up, delivering, delivered or failed. \\ \hline
+  delivery\_\allowbreak{}note & string \textbar{}\allowbreak{} null & private & Note for the shipper. \\ \hline
+  failure\_\allowbreak{}reason & string \textbar{}\allowbreak{} null & private & Reason recorded when the delivery fails. \\ \hline
+  assigned\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time the shipper was assigned. \\ \hline
+  picked\_\allowbreak{}up\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time the shipper picked up the order. \\ \hline
+  delivering\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time the delivery started. \\ \hline
+  delivered\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time the order was delivered. \\ \hline
+  failed\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Time the delivery failed. \\ \hline
   created\_\allowbreak{}at & datetime & private & Time the record was created (order ready). \\ \hline
   updated\_\allowbreak{}at & datetime & private & Time of the last change. \\ \hline
   order & M\_\allowbreak{}Order & private & Order being delivered. \\ \hline
-  shipper & M\_\allowbreak{}Employee & private & Assigned shipper. \\ \hline
+  branch & M\_\allowbreak{}Branch & private & Branch that ships the order. \\ \hline
+  shipper & M\_\allowbreak{}Employee \textbar{}\allowbreak{} null & private & Assigned shipper; null until assignment. \\ \hline
   history & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\allowbreak{}Status\allowbreak{}History\textgreater{} & private & Status changes. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -658,7 +665,7 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   create(\allowbreak{}order,\allowbreak{} status) & order: M\_\allowbreak{}Order,\allowbreak{} status: string & M\_\allowbreak{}Delivery & public & Creates the delivery with status pending\_\allowbreak{}assignment when a delivery order becomes ready. \\ \hline
-  find(\allowbreak{}deliveryId) & deliveryId: int & M\_\allowbreak{}Delivery & public & Loads a delivery with its order. \\ \hline
+  find(\allowbreak{}deliveryId) & deliveryId: int & M\_\allowbreak{}Delivery \textbar{}\allowbreak{} null & public & Loads a delivery with its order. \\ \hline
   findInScope(\allowbreak{}branchId) & branchId: int \textbar{}\allowbreak{} null & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\textgreater{} & public & Lists deliveries of one branch, or of all branches for Admin. \\ \hline
   findBy\allowbreak{}Shipper(\allowbreak{}shipperId) & shipperId: int & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\textgreater{} & public & Lists the deliveries assigned to a shipper. \\ \hline
   assign(\allowbreak{}shipper) & shipper: M\_\allowbreak{}Employee & boolean & public & Assigns or reassigns the shipper and sets status assigned. \\ \hline
@@ -674,7 +681,7 @@
 
 \textbf{Description:} One status change of a delivery.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -686,15 +693,17 @@
   \endhead
   id & int & private & History entry identifier. \\ \hline
   delivery\_\allowbreak{}id & int & private & Delivery whose status changed. \\ \hline
-  from\_\allowbreak{}status & string & private & Previous status; empty when the delivery is created. \\ \hline
+  from\_\allowbreak{}status & string \textbar{}\allowbreak{} null & private & Previous status; empty when the delivery is created. \\ \hline
   to\_\allowbreak{}status & string & private & New status. \\ \hline
-  changed\_\allowbreak{}by\_\allowbreak{}employee\_\allowbreak{}id & int & private & Shipper or manager who made the change. \\ \hline
-  note & string & private & Note, e.g. the failure reason. \\ \hline
+  changed\_\allowbreak{}by\_\allowbreak{}employee\_\allowbreak{}id & int & private & Employee who made the change: the staff member who marked the order ready, the manager or admin who assigned it, or the shipper. \\ \hline
+  note & string \textbar{}\allowbreak{} null & private & Note, e.g. the failure reason. \\ \hline
   created\_\allowbreak{}at & datetime & private & Time of the change. \\ \hline
+  delivery & M\_\allowbreak{}Delivery & private & Delivery whose status changed. \\ \hline
+  changedBy & M\_\allowbreak{}Employee & private & Employee who made the change. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -704,7 +713,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  create(\allowbreak{}delivery,\allowbreak{} from,\allowbreak{} to,\allowbreak{} employee,\allowbreak{} note) & delivery: M\_\allowbreak{}Delivery,\allowbreak{} from: string,\allowbreak{} to: string,\allowbreak{} employee: M\_\allowbreak{}Employee,\allowbreak{} note: string & M\_\allowbreak{}Delivery\allowbreak{}Status\allowbreak{}History & public & Records who changed the delivery status and when. \\ \hline
+  create(\allowbreak{}delivery,\allowbreak{} from,\allowbreak{} to,\allowbreak{} employee,\allowbreak{} note) & delivery: M\_\allowbreak{}Delivery,\allowbreak{} from: string \textbar{}\allowbreak{} null,\allowbreak{} to: string,\allowbreak{} employee: M\_\allowbreak{}Employee,\allowbreak{} note: string \textbar{}\allowbreak{} null & M\_\allowbreak{}Delivery\allowbreak{}Status\allowbreak{}History & public & Records who changed the delivery status and when. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -713,7 +722,7 @@
 
 \textbf{Description:} A discount code and its conditions.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -725,18 +734,18 @@
   \endhead
   id & int & private & Discount identifier. \\ \hline
   code & string & private & Unique code entered by the customer or staff (stored in upper case). \\ \hline
-  description & string & private & Description of the offer. \\ \hline
+  description & string \textbar{}\allowbreak{} null & private & Description of the offer. \\ \hline
   discount\_\allowbreak{}type & string & private & percentage or fixed. \\ \hline
-  value & int & private & Percentage (1--100) or fixed amount in VND. \\ \hline
-  min\_\allowbreak{}order\_\allowbreak{}value\_\allowbreak{}vnd & int & private & Minimum subtotal needed to use the code. \\ \hline
-  start\_\allowbreak{}at & datetime & private & Start of the validity period. \\ \hline
-  end\_\allowbreak{}at & datetime & private & End of the validity period. \\ \hline
+  value & int & private & Percentage (at least 1) or fixed amount in VND (at least 1), depending on the discount type. \\ \hline
+  min\_\allowbreak{}order\_\allowbreak{}value\_\allowbreak{}vnd & int \textbar{}\allowbreak{} null & private & Minimum subtotal needed to use the code. \\ \hline
+  start\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & Start of the validity period. \\ \hline
+  end\_\allowbreak{}at & datetime \textbar{}\allowbreak{} null & private & End of the validity period. \\ \hline
   is\_\allowbreak{}active & boolean & private & Whether the code can be used. \\ \hline
-  eligible\allowbreak{}Ranks & List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & private & Ranks allowed to use the code. \\ \hline
+  rankEligibilities & List\textless{}\allowbreak{}M\_\allowbreak{}Discount\allowbreak{}Rank\allowbreak{}Eligibility\textgreater{} & private & Links to the ranks allowed to use the code; empty means every rank. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -746,12 +755,12 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  findAll(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Discount\textgreater{} & public & Lists all codes for the administration page. \\ \hline
+  findAll() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Discount\textgreater{} & public & Lists all codes for the administration page. \\ \hline
   findByCode(\allowbreak{}code) & code: string & M\_\allowbreak{}Discount \textbar{}\allowbreak{} null & public & Finds a code, ignoring case and spaces. \\ \hline
   create(\allowbreak{}codeData,\allowbreak{} active) & codeData: Discount\allowbreak{}Data,\allowbreak{} active: boolean & M\_\allowbreak{}Discount & public & Creates a code stored in upper case. \\ \hline
   update(\allowbreak{}changes) & changes: Discount\allowbreak{}Data & M\_\allowbreak{}Discount & public & Updates a code and its conditions. \\ \hline
   addEligible\allowbreak{}Ranks(\allowbreak{}ranks) & ranks: List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & List\textless{}\allowbreak{}M\_\allowbreak{}Discount\allowbreak{}Rank\allowbreak{}Eligibility\textgreater{} & public & Links the code to the ranks that may use it. \\ \hline
-  getEligible\allowbreak{}Ranks(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & public & Returns the linked ranks. \\ \hline
+  getEligible\allowbreak{}Ranks() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & public & Returns the linked ranks; an empty list means that every rank may use the code. \\ \hline
   isValidAt(\allowbreak{}time) & time: datetime & boolean & public & Checks that the code is active and inside its validity period. \\ \hline
   recordUsage(\allowbreak{}customer,\allowbreak{} order) & customer: M\_\allowbreak{}Customer,\allowbreak{} order: M\_\allowbreak{}Order & M\_\allowbreak{}Customer\allowbreak{}Discount\allowbreak{}Usage & public & Records that a member used the code on an order. \\ \hline
 \end{longtable}}
@@ -762,7 +771,7 @@
 
 \textbf{Description:} Link between a discount code and a membership rank that may use it.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -775,10 +784,12 @@
   id & int & private & Entry identifier. \\ \hline
   discount\_\allowbreak{}id & int & private & Discount code. \\ \hline
   membership\_\allowbreak{}rank\_\allowbreak{}id & int & private & Rank allowed to use the code. \\ \hline
+  discount & M\_\allowbreak{}Discount & private & Discount code. \\ \hline
+  rank & M\_\allowbreak{}Membership\allowbreak{}Rank & private & Rank allowed to use the code. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -797,7 +808,7 @@
 
 \textbf{Description:} Use of a discount code by a member on one order.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -812,10 +823,13 @@
   discount\_\allowbreak{}id & int & private & Discount code used. \\ \hline
   order\_\allowbreak{}id & int & private & Order on which it was used (unique). \\ \hline
   used\_\allowbreak{}at & datetime & private & Time of use. \\ \hline
+  customer & M\_\allowbreak{}Customer & private & Member who used the code. \\ \hline
+  discount & M\_\allowbreak{}Discount & private & Discount code used. \\ \hline
+  order & M\_\allowbreak{}Order & private & Order on which the code was used. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -834,7 +848,7 @@
 
 \textbf{Description:} A bottle exchange processed at a branch.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -846,22 +860,23 @@
   \endhead
   id & int & private & Exchange identifier. \\ \hline
   branch\_\allowbreak{}id & int & private & Branch where the exchange took place. \\ \hline
-  customer\_\allowbreak{}id & int & private & Member who exchanged; empty for an unregistered customer. \\ \hline
+  customer\_\allowbreak{}id & int \textbar{}\allowbreak{} null & private & Member who exchanged; empty for an unregistered customer. \\ \hline
   processed\_\allowbreak{}by\_\allowbreak{}employee\_\allowbreak{}id & int & private & Staff member who processed the exchange. \\ \hline
   returned\_\allowbreak{}bottle\_\allowbreak{}qty & int & private & Number of empty bottles returned (a multiple of five). \\ \hline
   reward\_\allowbreak{}product\_\allowbreak{}id & int & private & Bottled product given as the reward. \\ \hline
   reward\_\allowbreak{}quantity & int & private & Number of reward bottles (returned bottles / 5). \\ \hline
-  customer\_\allowbreak{}phone\_\allowbreak{}snapshot & string & private & Phone number given at the time of exchange. \\ \hline
+  customer\_\allowbreak{}phone\_\allowbreak{}snapshot & string \textbar{}\allowbreak{} null & private & Phone number given at the time of exchange. \\ \hline
   reward\_\allowbreak{}product\_\allowbreak{}name\_\allowbreak{}snapshot & string & private & Reward product name at the time of exchange. \\ \hline
-  note & string & private & Note from staff. \\ \hline
+  note & string \textbar{}\allowbreak{} null & private & Note from staff. \\ \hline
   created\_\allowbreak{}at & datetime & private & Time of the exchange. \\ \hline
-  customer & M\_\allowbreak{}Customer & private & Member, if the customer is registered. \\ \hline
+  branch & M\_\allowbreak{}Branch & private & Branch where the exchange took place. \\ \hline
+  customer & M\_\allowbreak{}Customer \textbar{}\allowbreak{} null & private & Member; null for an unregistered customer. \\ \hline
   reward\allowbreak{}Product & M\_\allowbreak{}Product & private & Bottled product given. \\ \hline
   processor & M\_\allowbreak{}Employee & private & Staff member who processed it. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -872,7 +887,7 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   create(\allowbreak{}branch,\allowbreak{} staff,\allowbreak{} member,\allowbreak{} reward) & branch: M\_\allowbreak{}Branch,\allowbreak{} staff: M\_\allowbreak{}Employee,\allowbreak{} member: M\_\allowbreak{}Customer \textbar{}\allowbreak{} null,\allowbreak{} reward: Reward & M\_\allowbreak{}Bottle\allowbreak{}Exchange\allowbreak{}Record & public & Records the exchange with the returned bottles, the reward product and quantity. \\ \hline
-  findAll(\allowbreak{}filter) & filter: Exchange\allowbreak{}Filter & List\textless{}\allowbreak{}M\_\allowbreak{}Bottle\allowbreak{}Exchange\allowbreak{}Record\textgreater{} & public & Lists exchanges by branch, date or phone for the history page. \\ \hline
+  findAll() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Bottle\allowbreak{}Exchange\allowbreak{}Record\textgreater{} & public & Lists the exchanges of all branches, newest first, for the history page. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -881,7 +896,7 @@
 
 \textbf{Description:} An entry of the audit trail.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -894,18 +909,18 @@
   id & int & private & Log entry identifier. \\ \hline
   actor\_\allowbreak{}type & string & private & customer or employee. \\ \hline
   actor\_\allowbreak{}id & int & private & Identifier of the acting user. \\ \hline
-  actor\_\allowbreak{}name & string & private & Name of the acting user at the time. \\ \hline
-  branch\_\allowbreak{}id & int & private & Branch concerned, used to limit a manager's view. \\ \hline
+  actor\_\allowbreak{}name & string \textbar{}\allowbreak{} null & private & Name of the acting user at the time. \\ \hline
+  branch\_\allowbreak{}id & int \textbar{}\allowbreak{} null & private & Branch concerned, used to limit a manager's view. \\ \hline
   action & string & private & Action code, e.g. online\_\allowbreak{}order\_\allowbreak{}created or delivery\_\allowbreak{}completed. \\ \hline
   entity\_\allowbreak{}type & string & private & Type of the affected record, e.g. order. \\ \hline
   entity\_\allowbreak{}id & int & private & Identifier of the affected record. \\ \hline
-  description & string & private & Readable description of the action. \\ \hline
-  payload\_\allowbreak{}json & string & private & Extra details in JSON. \\ \hline
+  description & string \textbar{}\allowbreak{} null & private & Readable description of the action. \\ \hline
+  payload\_\allowbreak{}json & string \textbar{}\allowbreak{} null & private & Extra details in JSON. \\ \hline
   created\_\allowbreak{}at & datetime & private & Time of the action. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -915,7 +930,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  record(\allowbreak{}action,\allowbreak{} entity,\allowbreak{} actor) & action: string,\allowbreak{} entity,\allowbreak{} actor & M\_\allowbreak{}AuditLog & public & Writes an entry with the actor, branch, affected record and description. \\ \hline
+  record(\allowbreak{}entry) & entry: AuditData & M\_\allowbreak{}AuditLog & public & Writes an entry with the action, actor, branch, affected record and description. \\ \hline
   findInScope(\allowbreak{}branchId,\allowbreak{} filter) & branchId: int \textbar{}\allowbreak{} null,\allowbreak{} filter: LogFilter & List\textless{}\allowbreak{}M\_\allowbreak{}AuditLog\textgreater{} & public & Lists entries of one branch, or of all branches for Admin. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -925,7 +940,7 @@
 
 \textbf{Description:} Monthly targets and bonus rules of an employee role.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -949,7 +964,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -959,7 +974,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  findAll(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}RoleTarget\allowbreak{}Policy\textgreater{} & public & Lists the role policies. \\ \hline
+  findAll() & None & List\textless{}\allowbreak{}M\_\allowbreak{}RoleTarget\allowbreak{}Policy\textgreater{} & public & Lists the role policies. \\ \hline
   create(\allowbreak{}policyData) & policyData: RoleTarget\allowbreak{}Data & M\_\allowbreak{}RoleTarget\allowbreak{}Policy & public & Creates the policy of a role (one per role). \\ \hline
   update(\allowbreak{}changes) & changes: RoleTarget\allowbreak{}Data & M\_\allowbreak{}RoleTarget\allowbreak{}Policy & public & Updates targets and bonus rules. \\ \hline
 \end{longtable}}
@@ -970,7 +985,7 @@
 
 \textbf{Description:} Monthly targets and bonus rules of a branch.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -992,7 +1007,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -1002,7 +1017,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  findAll(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy\textgreater{} & public & Lists the branch policies. \\ \hline
+  findAll() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy\textgreater{} & public & Lists the branch policies. \\ \hline
   create(\allowbreak{}policyData) & policyData: Branch\allowbreak{}Target\allowbreak{}Data & M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy & public & Creates the policy of a branch (one per branch). \\ \hline
   update(\allowbreak{}changes) & changes: Branch\allowbreak{}Target\allowbreak{}Data & M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy & public & Updates targets and bonus rules. \\ \hline
 \end{longtable}}
@@ -1013,7 +1028,7 @@
 
 \textbf{Description:} The system-wide settings (a single row).
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -1027,16 +1042,16 @@
   site\_\allowbreak{}title & string & private & Title of the website. \\ \hline
   brand\_\allowbreak{}headline & string & private & Headline on the home page. \\ \hline
   brand\_\allowbreak{}subheadline & string & private & Text under the headline. \\ \hline
-  support\_\allowbreak{}phone & string & private & Support phone number. \\ \hline
-  support\_\allowbreak{}email & string & private & Support email address. \\ \hline
+  support\_\allowbreak{}phone & string \textbar{}\allowbreak{} null & private & Support phone number. \\ \hline
+  support\_\allowbreak{}email & string \textbar{}\allowbreak{} null & private & Support email address. \\ \hline
   delivery\_\allowbreak{}fee\_\allowbreak{}vnd & int & private & Delivery fee added to delivery orders. \\ \hline
-  public\_\allowbreak{}notice & string & private & Notice shown on the public pages. \\ \hline
+  public\_\allowbreak{}notice & string \textbar{}\allowbreak{} null & private & Notice shown on the public pages. \\ \hline
   created\_\allowbreak{}at & datetime & private & Creation time. \\ \hline
   updated\_\allowbreak{}at & datetime & private & Time of the last change. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -1046,7 +1061,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  get(\allowbreak{}) & None & M\_\allowbreak{}System\allowbreak{}Setting & public & Returns the settings, creating the default row if it does not exist. \\ \hline
+  get() & None & M\_\allowbreak{}System\allowbreak{}Setting & public & Returns the settings, creating the default row if it does not exist. \\ \hline
   update(\allowbreak{}changes) & changes: Settings\allowbreak{}Data & M\_\allowbreak{}System\allowbreak{}Setting & public & Updates texts, contacts and the delivery fee. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}

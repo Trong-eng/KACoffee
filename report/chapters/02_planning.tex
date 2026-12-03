@@ -17,29 +17,29 @@ KACoffee will support coffee chain operations through shared order and membershi
 The proposed system must fulfil the following key requirements:
 
 \begin{itemize}
-  \item \textbf{Manage user accounts for different roles:} Customer, Staff, Shipper, Manager and Admin users each have their own login credentials, and Guest describes a visitor who has not signed in (Table~\ref{tab:user-groups}). Staff, Shipper and Admin have role-specific sign-in pages and work areas, supported by a shared employee authentication service.
+  \item \textbf{Separate accounts for each user group:} Customer, Staff, Shipper, Manager and Admin users each have their own login credentials, and Guest is a visitor who has no account yet (Table~\ref{tab:user-groups}). Staff, Shipper and Admin have role-specific sign-in pages and work areas, supported by a shared employee authentication service.
   \item \textbf{Register and authenticate users:} A customer registers with a unique phone number, full name and password; email is optional. A new account starts at the New membership rank with zero points. Customers sign in with their phone number and employees sign in with an assigned username. Passwords are stored as hashes, and authenticated sessions use access and refresh tokens. Inactive accounts and invalid credentials are rejected, and signed-in users can log out.
-  \item \textbf{Provision internal accounts:} The initial Admin account is provisioned during system setup. Admin can create employee accounts and assign their roles and branches; a Manager can create and manage Staff and Shipper accounts within the permitted branch scope. Internal users do not use the public customer registration form.
+  \item \textbf{Provision internal accounts:} The initial Admin account is provisioned during system setup. Admin can create employee accounts and assign their roles and branches; a Manager can create and update Staff and Shipper accounts of their own branch. Internal users do not use the public customer registration form.
   \item \textbf{Support online ordering:} A signed-in customer chooses active products available online, sets supported size, ice and sugar options, manages the cart, selects a branch and either store pickup or delivery (providing recipient and address information for delivery), and may apply a discount code. The system validates the code, calculates the final amount including any delivery fee and records the order with its items and initial status.
-  \item \textbf{Support staff-assisted ordering:} Staff create orders for walk-in customers and telephone callers, with product selection, drink customisation, optional member lookup by phone number and eligible discounts. Customers without an account can also be served. The order belongs to the employee's branch and records the employee who created it, and authorised staff update its preparation and completion states.
-  \item \textbf{Manage discount codes:} Admin views and creates discount codes using a percentage reduction or a fixed amount in VND, with an optional minimum order value, eligible membership ranks, an active state and optional validity dates. Order processing checks these conditions before applying a code and records its use with the transaction.
+  \item \textbf{Support staff-assisted ordering:} Staff create orders for walk-in customers and telephone callers, with product selection, drink customisation, optional member lookup by phone number and eligible discounts. Customers without an account can also be served. The order belongs to the employee's branch and records the employee who created it. Staff of that branch then mark the order as ready, complete a pickup order or cancel an order that is still being prepared.
+  \item \textbf{Support discount codes:} Admin views the existing discount codes and creates new ones using a percentage reduction or a fixed amount in VND, with an optional minimum order value and optional eligible membership ranks. A new code is always active and has no validity dates; Admin sets validity dates, deactivates a code or changes its other fields later when updating it. Order processing checks these conditions before applying a code and records its use with the transaction.
   \item \textbf{Track deliveries:} An assigned shipper updates progress through pickup, delivery in progress and a successful or failed outcome, and the system retains a status history. A successful delivery completes the related order, marks its offline payment as paid and triggers eligible loyalty points; a failed delivery remains available for management follow-up and reassignment.
-  \item \textbf{Provide supporting functions:} Product and category management, branch and employee management, customer profiles, loyalty notifications, bottle exchanges, configurable delivery fees, revenue and performance reports, branch targets and an audit trail for important actions.
+  \item \textbf{Provide supporting functions:} Product and category management, branch and employee management, customer profiles, loyalty notifications, bottle exchanges, configurable delivery fees, revenue and performance reports, performance targets and an audit trail for important actions.
 \end{itemize}
 
 \begin{table}[H]
   \centering
   \caption{User groups and access rights}
   \label{tab:user-groups}
-  \begin{tabularx}{\textwidth}{|L{2.0cm}|L{4.6cm}|Y|}
+  \begin{tabularx}{\textwidth}{|L{2.5cm}|L{4.2cm}|Y|}
     \hline
     \textbf{User group} & \textbf{Account access} & \textbf{Main permissions} \\ \hline
-    Guest & No account required for public pages & Browse the public menu and register as a Customer. \\ \hline
-    Customer & Self-registration; phone number and password & Place online orders; view own profile, orders, membership points and notifications. \\ \hline
-    Staff & Provisioned account; username and password & Create assisted orders, look up members, update store orders and process bottle exchanges within the assigned branch. \\ \hline
+    Guest & No account required for public pages & Browse the public menu, prepare a cart and register as a Customer. \\ \hline
+    Customer & Self-registration; phone number and password & Place online orders; update own profile; view own orders and cancel one that is still being prepared; view membership points and notifications. \\ \hline
+    Staff & Provisioned account; username and password & Create assisted orders, look up members, update store order status and process bottle exchanges within the assigned branch. \\ \hline
     Shipper & Provisioned account; username and password & View deliveries assigned to that shipper and record delivery progress or failure. \\ \hline
-    Manager & Provisioned account; username and password & Supervise orders, deliveries, reports and permitted employee records within the assigned branch. \\ \hline
-    Admin & Provisioned account; username and password & Manage system-wide products, branches, employee accounts, discounts, settings and reports. \\ \hline
+    Manager & Provisioned account; username and password & All Staff functions, plus assign and reassign shippers, create and update Staff and Shipper accounts, and view the business dashboard and audit log within the assigned branch. \\ \hline
+    Admin & Provisioned account; username and password & All Manager functions for every branch, plus maintain products, categories, discount codes, branches, performance targets and system settings, and view the bottle exchange history. \\ \hline
   \end{tabularx}
 \end{table}
 
@@ -48,7 +48,7 @@ The following business rules apply across the requirements above:
 \begin{itemize}
   \item \textbf{Order and payment rules:}
   \begin{itemize}
-    \item Orders identify their source as online, in-store or phone. New orders start as preparing and unpaid. Staff mark prepared orders as ready; authorised completion or successful delivery completes the transaction.
+    \item Orders identify their source as online, in-store or phone. New orders start as preparing and unpaid. Staff of the branch mark a preparing order as ready, complete a ready pickup order or cancel an order that is still being prepared (UC008); a delivery order is completed only by a successful delivery (UC005). A customer can also cancel their own order while it is still being prepared (UC018).
     \item The initial release supports offline payment at the store or on receipt. When a transaction is completed, the system records it as paid. Revenue reports use completed orders.
     \item Delivery is initially restricted to eligible addresses in Hanoi. The default fee is VND 20,000 and is configurable. Store pickup does not incur the delivery fee.
   \end{itemize}
@@ -76,13 +76,16 @@ The system brings value to the coffee chain and its users by:
 
 \begin{itemize}
   \item \textbf{Scope:} The initial release is a browser-based application with role and branch access controls. External payment gateways, SMS verification, live GPS tracking and ingredient-level stock management are outside this release.
-  \item \textbf{Security and access control:} Protected screens and backend operations must check access rights. Customers access only their own records, shippers update only their own assigned deliveries, and branch restrictions apply to Staff and Manager operations.
+  \item \textbf{Security and access control:} Protected screens and backend operations must check access rights. Customers access only their own records, shippers update only their own assigned deliveries, and branch restrictions apply to Staff, Shipper and Manager operations.
   \item \textbf{Data consistency:} Item choices and totals must be preserved across the order lifecycle, and order and delivery states must remain consistent with each other.
   \item \textbf{System usability:} Interfaces should provide clear validation messages so that customers and staff can correct invalid input.
   \item \textbf{Schedule:} The team will prioritise the five core use cases when making schedule trade-offs.
 \end{itemize}
 
+\Needspace{8\baselineskip}
 \subsection{Feasibility Analysis}
+
+This section examines whether KACoffee can be built and used successfully from five points of view: technical, operational, economic, legal and market feasibility.
 
 \subsubsection{Technical Feasibility}
 
@@ -90,15 +93,16 @@ The system brings value to the coffee chain and its users by:
   \item \textbf{Current technology availability:} The proposed architecture separates the browser interface, the application API and the relational database. This division lets members work on their assigned flows while sharing API contracts and a common data model. The selected stack (Table~\ref{tab:tech-stack}) is suitable for the planned web features.
   \item \textbf{Developer expertise:}
   \begin{itemize}
-    \item \textbf{Familiarity with the application:} The business domain of ordering, counter sales and delivery has been organised into five core use cases, each with a named owner.
-    \item \textbf{Familiarity with the technology:} The main challenge is integrating authentication, pricing and order state changes, so these parts will be integrated early.
+    \item \textbf{Familiarity with the application:} Moderate. The team has studied the ordering, counter sales and delivery workflows of a coffee chain and organised them into five core use cases, each with a named owner.
+    \item \textbf{Familiarity with the technology:} Moderate. React, FastAPI and MySQL have been used in earlier coursework, so the risk is mainly in combining them. Token-based authentication, schema migrations, container-based deployment and diagrams generated from scripts are newer to the team and need some additional learning. The main integration challenge is authentication, pricing and order state changes, so these parts will be integrated early.
   \end{itemize}
   \item \textbf{Infrastructure needs:} Docker Compose provides a consistent setup of the application and database for integration and demonstration. Local execution provides the baseline demonstration environment, so no dedicated server is required for the course project.
   \item \textbf{Project size and schedule:} The working estimate is eight weeks for a five-member team. This is a planning assumption to be aligned with the course timetable. Each member owns a core use case, while account handling, the data model and shared API contracts are coordinated across the team. A connected order flow will be integrated before the final phase so that defects are found while there is time to resolve them.
   \item \textbf{Technical risks:} The main risks are inconsistent API expectations, incorrect access checks and conflicting updates to orders or points. The team will agree request and response formats during design, centralise pricing and membership logic, and review state transitions before connecting the interfaces. Table~\ref{tab:risks} lists the initial risks and the planned responses.
+  \item \textbf{Compatibility:} The interface runs in current versions of the major browsers (Chrome, Edge, Firefox and Safari) on desktop computers, counter tablets and mobile phones, without installing an application. The data layer targets MySQL 8, and Docker is used to package the application and the database for deployment.
 \end{itemize}
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Proposed technology stack}
   \label{tab:tech-stack}
@@ -109,12 +113,12 @@ The system brings value to the coffee chain and its users by:
     Client data & TanStack Query, Zustand and Axios & API data fetching, local interface state and HTTP requests. \\ \hline
     Backend & Python and FastAPI & REST endpoints, request validation and business rules. \\ \hline
     Data layer & MySQL 8.4, SQLAlchemy and Alembic & Relational storage, object mapping and schema migrations. \\ \hline
-    Identity & Password hashing and JWT tokens & User identity, sessions and role-based access checks. \\ \hline
+    Identity & Password hashing and JWT & User identity, sessions and role-based access checks. \\ \hline
     Runtime & Docker Compose & A consistent application and database setup for integration and demonstration. \\ \hline
   \end{tabularx}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Initial risks and mitigation}
   \label{tab:risks}
@@ -124,7 +128,7 @@ The system brings value to the coffee chain and its users by:
     Features exceed the available time & Prioritise UC001 to UC005; review added scope against the remaining schedule. & Trọng \\ \hline
     Modules use inconsistent data or API formats & Agree shared contracts and migrations early; integrate small changes regularly. & Trọng with all members \\ \hline
     Prices, discounts or points are calculated incorrectly & Keep calculations in shared backend services and check boundary-value scenarios. & Linh and Mạnh \\ \hline
-    A user accesses another role or branch's records & Enforce backend access checks and review both permitted and rejected requests. & Trọng with feature owners \\ \hline
+    A user accesses another role's or branch's records & Enforce backend access checks and review both permitted and rejected requests. & Trọng with feature owners \\ \hline
     Order and delivery states become inconsistent & Define valid transitions, retain status history and check success and failure flows. & Thành and Nhân \\ \hline
     A member is delayed or unavailable & Record progress and handover notes; reassign a bounded task during the weekly review. & Trọng \\ \hline
   \end{tabularx}
@@ -158,6 +162,8 @@ The system brings value to the coffee chain and its users by:
 \subsubsection{Market Feasibility}
 
 \begin{itemize}
+  \item \textbf{Demand:} Coffee chains increasingly take orders online and by telephone as well as at the counter, and they use membership programmes to keep regular customers. A chain with several branches therefore needs one place where orders from every channel, deliveries and member points are kept together.
+  \item \textbf{Competitive landscape:} Coffee chains already use ordering applications, food delivery platforms and point-of-sale products, but these usually cover only one channel or one part of the work, so their records must be combined by hand. KACoffee combines online ordering, counter sales, delivery, membership and bottle exchange in one system with shared rules for pricing, discounts and points.
   \item \textbf{Target and value proposition:} The project targets a coffee chain that needs shared membership policies and coordinated sales across several branches. Its value proposition is the combination of customer ordering, assisted sales and internal delivery in one application.
   \item \textbf{User fit:} The team will assess user fit through scenario walkthroughs and feedback on the proposed screens. Adoption levels and competitive advantage remain hypotheses until evaluated with actual operators and customers.
 \end{itemize}
@@ -177,21 +183,21 @@ Key reasons for choosing this approach are:
 
 \subsubsection{Project Scope Estimation}
 
-\paragraph{Scope Size:} The project focuses on the transaction flow from account registration and order creation to preparation, collection or delivery, and completion. Development is organised around five selected use cases, with authentication, product data and branch data as the shared foundation. Each use case is listed with its acceptance focus:
+\paragraph{Scope Size:} The project focuses on the transaction flow from account registration and order creation to preparation, collection or delivery, and completion. The analysis covers 38 use cases grouped into eight packages; ten of them (UC001 to UC010) are specified in detail in Section~\ref{sec:uc-details}. Development is organised around the first five, the five core use cases, each owned by one member, with authentication, product data and branch data as the shared foundation. Each core use case is listed with its acceptance focus:
 
 \begin{itemize}
   \item \textbf{UC001 Register as Customer:} Valid registration creates one account; invalid or duplicate input produces an understandable error without creating another account.
   \item \textbf{UC002 Place Online Order:} The order retains the chosen options, branch and fulfilment method, and its total reflects valid discounts and any delivery fee.
   \item \textbf{UC003 Create Staff-Assisted Order:} Both member and non-member purchases can be recorded, while invalid member information, unavailable products and ineligible discounts are handled clearly.
-  \item \textbf{UC004 Create Discount Code:} A valid code reduces the item subtotal correctly; an inactive, expired or otherwise ineligible code is rejected.
+  \item \textbf{UC004 Create Discount Code:} Required fields and value ranges are validated and a duplicate code is rejected without creating another record; a valid code is saved in the active state and can then be applied in UC002 and UC003.
   \item \textbf{UC005 Update Delivery Status:} Only the assigned shipper can update a delivery, invalid transitions are rejected, and the delivery outcome stays consistent with the related order.
 \end{itemize}
 
-Supporting functions (product, branch and employee management, bottle exchanges, delivery fees, reports, branch targets and the audit trail) are included to complete the order lifecycle, while external payment gateways, SMS verification, live GPS tracking and ingredient-level stock management are outside this release.
+Supporting functions (product, branch and employee management, bottle exchanges, delivery fees, reports, performance targets and the audit trail) are included to complete the order lifecycle, while external payment gateways, SMS verification, live GPS tracking and ingredient-level stock management are outside this release.
 
 \paragraph{Time Estimate:} The project will span eight weeks, organised as short iterations and expressed in relative project weeks (Table~\ref{tab:schedule}). The team will confirm calendar dates against the course deadline and adjust task sizes while protecting time for integration and final review.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Proposed schedule and milestones}
   \label{tab:schedule}
@@ -209,16 +215,16 @@ Supporting functions (product, branch and employee management, bottle exchanges,
 
 \subsubsection{Staffing Plan}
 
-The five members will own the five selected use cases. Ownership covers requirement analysis, interface and API design, implementation, tests and documentation for the assigned flow. Supporting functions are grouped with the nearest business area (Table~\ref{tab:staffing}).
+The five members will own the five core use cases. Ownership covers requirement analysis, interface and API design, implementation, tests and documentation for the assigned flow. Supporting functions are grouped with the nearest business area (Table~\ref{tab:staffing}).
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \caption{Team structure and responsibilities}
   \label{tab:staffing}
   \begin{tabularx}{\textwidth}{|L{1.6cm}|L{4.0cm}|Y|}
     \hline
     \textbf{Member} & \textbf{Role / use case} & \textbf{Planned responsibilities} \\ \hline
-    Trọng & Team coordinator; Guest and UC001 & Coordinate scope and progress; build registration and shared authentication; maintain role checks; coordinate integration and the final report. \\ \hline
+    Trọng & Team coordinator; UC001, with sign-in and sign-out (UC006, UC007) & Coordinate scope and progress; build registration and shared authentication; maintain role checks; coordinate integration and the final report. \\ \hline
     Linh & Customer flow owner; UC002 & Build menu selection, cart, online checkout and customer order views; coordinate product options, totals and customer membership information. \\ \hline
     Thành & Staff flow owner; UC003 & Build assisted ordering, member lookup and store order handling; support preparation updates and bottle exchange. \\ \hline
     Mạnh & Administration owner; UC004 & Build discount administration and eligibility rules; coordinate products, branches, employee management and operational reports. \\ \hline
@@ -242,8 +248,8 @@ Shared work will be coordinated as follows:
 The project makes use of the following CASE (Computer-Aided Software Engineering) and supporting tools:
 
 \begin{itemize}
-  \item \textbf{UML diagram creation:} draw.io (diagrams.net) is used to draw the use case diagram and the swimlane activity diagrams; later design diagrams will use the same tool. Diagram sources are kept with the report so that they can be edited.
-  \item \textbf{Database design:} Alembic migrations keep the relational schema under version control; a database client such as MySQL Workbench is planned for inspecting and documenting the schema.
+  \item \textbf{UML diagram creation:} draw.io (diagrams.net) was used for every diagram in this report: the use case package diagram and the use case diagram of each package, the swimlane activity diagrams, the sequence diagrams, the package and class diagrams, the entity--relationship diagrams, the wireframes and the screen flows. The diagrams are described by small scripts from which the draw.io files are generated, and the sources are kept with the report so that every diagram can be edited and regenerated.
+  \item \textbf{Database design:} The entity--relationship diagrams and the table descriptions are derived from the data model of the application, and Alembic migrations keep the relational schema under version control.
   \item \textbf{API documentation:} The FastAPI interactive documentation is used to agree and check request and response formats.
   \item \textbf{Project management:} A GitHub task board records each task's owner, acceptance criteria, status and target week; Git branches and pull requests support peer review.
   \item \textbf{Documentation:} The report is written in \LaTeX{} so that sections, tables and figures are numbered and cross-referenced consistently.

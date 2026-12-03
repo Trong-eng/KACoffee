@@ -14,10 +14,10 @@ export default function () {
   s.gateCall("v", "validate(code, customer, subtotal)");
   s.callRet("v", "dc", "findByCode(code)", "code | null");
   s.alt(
-    ["code missing, inactive or outside its dates", () => s.gateRet("v", "error: invalid code", { end: false })],
+    ["code missing, inactive\nor outside its dates", () => s.gateRet("v", "error: invalid code", { end: false })],
     ["code usable", () => {
       s.alt(
-        ["subtotal below the minimum order value", () => s.gateRet("v", "error: minimum not met", { end: false })],
+        ["subtotal below the\nminimum order value", () => s.gateRet("v", "error: minimum not met", { end: false })],
         ["minimum met", () => {
           s.callRet("v", "dc", "getEligibleRanks()", "ranks");
           s.alt(

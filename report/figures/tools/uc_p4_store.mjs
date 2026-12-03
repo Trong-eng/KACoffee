@@ -8,7 +8,7 @@ export default () => ucDiagram({
   ucs: [
     ["UC016", "UC016: Apply Discount Code", 140, 85],
     ["UC021", "UC021: Look Up Member", 140, 185],
-    ["UC003", "UC003: Create Staff-Assisted Order", 480, 135],
+    ["UC003", "UC003: Create Staff-Assisted Order", 480, 135, { ep: ["Look Up Member", "Apply Discount Code"] }],
     ["UC008", "UC008: Update Store Order Status", 480, 230],
     ["UC010", "UC010: Process Bottle Exchange", 480, 315],
   ],

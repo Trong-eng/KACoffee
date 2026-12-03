@@ -146,12 +146,12 @@ export class Wireframe extends Diagram {
   // (the active link is underlined); returns y below the bar
   navbar(y, brand, links, right = [], active = -1) {
     this.box(0, y, this.W, 40, "", { fill: "#f7f7f7", stroke: LINE, kind: "container" });
-    this.text(14, y + 10, 150, brand, { bold: true, size: 15, h: 20 });
-    let x = 170;
+    this.text(14, y + 10, 110, brand, { bold: true, size: 15, h: 20 });
+    let x = 130;
     links.forEach((l, i) => {
       const w = 12 + l.length * 7.2;
       this.text(x, y + 11, w, l, { h: 18, underline: i === active, bold: i === active });
-      x += w + 14;
+      x += w + 10;
     });
     let rx = this.W - 12;
     for (const r of [...right].reverse()) {
@@ -178,9 +178,10 @@ export class Wireframe extends Diagram {
 }
 
 // shared headers ---------------------------------------------------------------
-export const PUBLIC_LINKS = ["Home", "Menu", "Promotions", "About", "Contact"];
+// visitors and customers see the same links; the brand returns to the homepage
+export const PUBLIC_LINKS = ["Menu", "Promotions", "About", "Contact"];
 export function guestBar(wf, active = -1) { return wf.navbar(26, "KACoffee", PUBLIC_LINKS, ["Cart (4)", "Log In", "Register"], active); }
-export function customerBar(wf, active = -1) { return wf.navbar(26, "KACoffee", ["Home", "Menu", "Promotions"], ["Cart (4)", "Alerts (3)", "Account", "Log Out"], active); }
+export function customerBar(wf, active = -1) { return wf.navbar(26, "KACoffee", PUBLIC_LINKS, ["Cart (4)", "Alerts (3)", "Account", "Log Out"], active); }
 export const STAFF_MENU = ["Order Status", "New Order (POS)", "Bottle Exchange"];
 export const MANAGER_MENU = ["Dashboard", "Deliveries", "Employees", "Audit Log"];
 export const ADMIN_MENU = ["Dashboard", "Deliveries", "Employees", "Audit Log", "Branches", "Targets",

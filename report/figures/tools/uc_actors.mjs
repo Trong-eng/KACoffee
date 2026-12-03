@@ -14,15 +14,15 @@ export default function () {
     fig[id] = { cx, cy };
   };
   actor("Visitor", "Visitor", 200, 50, true);
-  actor("Guest", "Guest", 80, 180);
-  actor("User", "User", 320, 180, true);
-  actor("Customer", "Customer", 200, 310);
-  actor("Employee", "Employee", 440, 310, true);
-  actor("Staff", "Staff", 370, 440);
-  actor("Shipper", "Shipper", 510, 440);
-  actor("Manager", "Manager", 370, 570);
-  actor("Admin", "Admin", 370, 700);
-  const gen = (c, p) => d.edge(c, p, [[fig[c].cx, fig[c].cy - 32], [fig[p].cx, fig[p].cy + 52]],
+  actor("Guest", "Guest", 80, 170);
+  actor("User", "User", 320, 170, true);
+  actor("Customer", "Customer", 200, 290);
+  actor("Employee", "Employee", 440, 290, true);
+  actor("Staff", "Staff", 370, 410);
+  actor("Shipper", "Shipper", 510, 410);
+  actor("Manager", "Manager", 370, 530);
+  actor("Admin", "Admin", 370, 650);
+  const gen = (c, p) => d.edge(c, p, [[fig[c].cx, fig[c].cy - 32], [fig[p].cx, fig[p].cy + 57]],
     { endArrow: "block", endFill: 0, endSize: 14, kind: "gen" });
   gen("Guest", "Visitor");
   gen("User", "Visitor");

@@ -13,7 +13,7 @@ function staffFrame(name, title, active, h) {
 }
 
 function pos() {
-  const wf = staffFrame("WF-POSOrderScreen", "KACoffee Staff – New Order (POS)", 1, 712);
+  const wf = staffFrame("WF-POSOrderScreen", "KACoffee Staff – New Order (POS)", 1, 750);
   wf.heading(X, 78, 300, "New Order (POS)", 18);
   wf.text(X + 300, 82, 60, "Source:", { h: 18, bold: true });
   wf.radio(X + 368, 82, ["In-store", "Phone"], 0, 16);
@@ -58,6 +58,8 @@ function pos() {
   wf.button(X + 366, 610, 80, "Cancel");
   wf.button(X + 454, 610, 88, "Confirm", { primary: true });
   wf.text(X + 366, 652, 176, "Total is calculated by the system", { h: 18, size: 11, color: "#555555" });
+  // result after Confirm (UC003 step 12)
+  wf.box(X, 702, CW, 30, "Order KA-0016 created (Preparing, unpaid): subtotal 115,000 · GOLD15 –17,250 · Total VND 97,750", { fill: "#f7f7f7", align: "left" });
   return wf;
 }
 
@@ -67,14 +69,14 @@ function orderStatus() {
   wf.input(X, 112, 300, "", "Search by order no., name or phone");
   wf.select(X + 316, 112, 242, "", "All statuses");
   wf.table(X, 152, [["Order no.", 76], ["Source", 70], ["Method", 70], ["Customer", 106], ["Status", 80], ["Action", 156]], [
-    ["KA-0015", "In-store", "Pickup", "Walk-in", "Preparing", "[Ready] [Cancel]"],
+    ["KA-0015", "In-store", "Pickup", "Walk-in", "Ready", "[Complete]"],
     ["KA-0014", "Phone", "Delivery", "Tran Thi B", "Preparing", "[Ready] [Cancel]"],
     ["KA-0013", "Online", "Pickup", "Nguyen Van A", "Ready", "[Complete]"],
     ["KA-0012", "Online", "Delivery", "Nguyen Van A", "Ready", "Awaiting shipper"],
     ["KA-0010", "In-store", "Pickup", "Walk-in", "Completed", "–"],
   ]);
   wf.text(X, 320, CW, "Allowed actions: Preparing → Ready or Cancelled; Ready → Completed for pickup orders only. Delivery orders are completed by the shipper.", { h: 36, size: 11, color: "#555555" });
-  wf.box(X, 370, CW, 30, "Order KA-0015 is now Ready. The member has been notified.", { fill: "#f7f7f7", align: "left" });
+  wf.box(X, 370, CW, 30, "Order KA-0015 is now Ready. The walk-in customer is informed at the counter.", { fill: "#f7f7f7", align: "left" });
   return wf;
 }
 

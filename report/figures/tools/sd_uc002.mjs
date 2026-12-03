@@ -14,7 +14,7 @@ export default function () {
       { id: "dc", kind: "entity", name: "DiscountCode" },
       { id: "aud", kind: "entity", name: "AuditLog" },
     ],
-    gaps: [140, 160, 120, 100, 100, 100, 100],
+    gaps: 60,
   });
   s.call("c", "ui", "selectCheckout()");
   s.call("ui", "ctl", "getCheckoutOptions()");
@@ -25,7 +25,7 @@ export default function () {
   s.opt("discount code entered", () => {
     s.call("c", "ui", "previewDiscount(code)");
     s.call("ui", "ctl", "previewDiscount(code, subtotal)");
-    s.ref("Apply Discount Code (UC016)\n(code, customer, subtotal)", ["ctl"]);
+    s.refCall("ctl", "Apply Discount\nCode (UC016)", ["dc"], "validate(code, customer, subtotal)", "discount or reason");
     s.ret("ctl", "ui", "discount or reason");
     s.ret("ui", "c", "updated summary or reason");
   });
@@ -35,8 +35,8 @@ export default function () {
   s.callRet("ctl", "pr", "findOnline(productIds)", "products");
   s.self("ctl", "checkItemsAndCity()");
   s.self("ctl", "calculatePrices()");
-  s.opt("discount code kept", () => s.ref("Apply Discount Code (UC016)\n(code, customer, subtotal)", ["ctl"]));
-  s.self("ctl", "addDeliveryFee()");
+  s.opt("discount code kept", () => s.refCall("ctl", "Apply Discount\nCode (UC016)", ["dc"], "validate(code, customer, subtotal)", "discount or reason"));
+  s.opt("delivery", () => s.self("ctl", "addDeliveryFee()"));
   s.alt(
     ["a check failed", () => {
       s.ret("ctl", "ui", "error: reason", { end: false });

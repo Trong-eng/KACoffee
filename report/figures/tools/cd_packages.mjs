@@ -12,7 +12,7 @@ const umlClass = (name, c) => ({
   methods: c.methods.map(([sig, , out, acc]) => `${acc === "public" ? "+" : "-"} ${sig}${out === "None" ? "" : ": " + strip(out)}`),
 });
 
-function packageDiagram(name, classes, groups, groupKeys) {
+function packageDiagram(name, classes, groups, groupKeys, maxW = MAXW) {
   const d = new Diagram(name);
   let y = 10;
   for (const g of groupKeys) {
@@ -22,7 +22,7 @@ function packageDiagram(name, classes, groups, groupKeys) {
     const placed = [];
     for (const c of members) {
       const s = classSize(c);
-      if (x + s.w > MAXW - PAD && x > PAD) { x = PAD; rowY += rowH + GAP; rowH = 0; }
+      if (x + s.w > maxW - PAD && x > PAD) { x = PAD; rowY += rowH + GAP; rowH = 0; }
       placed.push([c, x, rowY, s]);
       x += s.w + GAP; rowH = Math.max(rowH, s.h); maxX = Math.max(maxX, x);
     }
@@ -38,7 +38,8 @@ function packageDiagram(name, classes, groups, groupKeys) {
 }
 
 export default () => [
-  packageDiagram("CD-View-1", VIEW, VIEW_GROUPS, ["public", "customer"]),
+  // a narrower shelf makes CD-View-1 taller, so its text is larger at full text width
+  packageDiagram("CD-View-1", VIEW, VIEW_GROUPS, ["public", "customer"], 700),
   packageDiagram("CD-View-2", VIEW, VIEW_GROUPS, ["staff", "shipper", "admin"]),
   packageDiagram("CD-Control-1", CONTROL, CONTROL_GROUPS, ["account", "ordering", "membership"]),
   packageDiagram("CD-Control-2", CONTROL, CONTROL_GROUPS, ["store", "delivery", "admin"]),

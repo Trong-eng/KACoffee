@@ -21,14 +21,15 @@ export default function () {
     ["customer portal", () => s.callRet("ctl", "cus", "findActiveByPhone(phone)", "customer | null")],
     ["employee portal", () => s.callRet("ctl", "emp", "findActiveByUsername(name)", "employee | null")],
   );
-  s.self("ctl", "verifyPassword(password)");
+  s.self("ctl", "verifyPassword(password, hash)");
   s.alt(
-    ["no active account or wrong password", () => {
+    ["no active account\nor wrong password", () => {
       s.ret("ctl", "ui", "error: invalid credentials", { end: false });
       s.ret("ui", "u", "\"Invalid credentials\"", { end: false });
     }],
     ["credentials valid", () => {
-      s.callRet("ctl", "tok", "store(refreshTokenHash)", "stored");
+      s.self("ctl", "issueTokens(actor)");
+      s.callRet("ctl", "tok", "store(refreshTokenHash, actor)", "stored");
       s.ret("ctl", "ui", "tokens, profile, role");
       s.self("ui", "saveSession(tokens, profile)");
       s.ret("ui", "u", "work area of the role");

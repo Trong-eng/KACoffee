@@ -23,12 +23,12 @@ export default function () {
   s.call("ui", "ctl", "assignShipper(deliveryId, shipperId)");
   s.callRet("ctl", "del", "find(deliveryId)", "delivery, order");
   s.alt(
-    ["other branch or order not a ready delivery", () => {
+    ["other branch or order\nnot a ready delivery", () => {
       s.ret("ctl", "ui", "error: reason", { end: false });
       s.ret("ui", "m", "show error", { end: false });
     }],
     ["delivery can be assigned", () => {
-      s.callRet("ctl", "emp", "find(shipperId)", "employee");
+      s.callRet("ctl", "emp", "find(shipperId)", "employee | null");
       s.alt(
         ["not an active shipper of the branch", () => {
           s.ret("ctl", "ui", "error: invalid shipper", { end: false });

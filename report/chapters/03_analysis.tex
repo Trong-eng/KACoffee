@@ -11,31 +11,31 @@ The system boundary contains the browser interface, the application API and the 
 The system has six concrete actors and three abstract actors:
 
 \begin{itemize}
-  \item \textbf{Visitor} (abstract): any person who uses the KACoffee website, signed in or not. A Visitor can browse the menu and prepare a cart.
-  \item \textbf{Guest:} Represents a visitor who has no account yet. A Guest can register as a Customer; upon successful registration, the visitor becomes a Customer.
-  \item \textbf{User} (abstract): a visitor who has an account, either a customer account or an employee account. A User signs in and signs out.
-  \item \textbf{Customer:} Represents a registered member who signs in with a phone number. Customers place online orders for pickup or delivery, update their profile, review and cancel their own orders while they are still being prepared, and view their membership rank, points and notifications.
-  \item \textbf{Staff:} Represents a store employee working at the counter of one branch. Staff create staff-assisted orders for walk-in customers and telephone callers, look up members by phone number, update the status of the branch's orders and process bottle exchanges.
-  \item \textbf{Shipper:} Represents a delivery employee of a branch. Shippers view the deliveries assigned to them and record pickup, delivery progress and a successful or failed outcome.
-  \item \textbf{Manager:} Represents the supervisor of one branch. Managers assign and reassign shippers, create and update Staff and Shipper accounts of their branch and view the branch's dashboard and audit log.
-  \item \textbf{Admin:} Represents the system administrator. Admin maintains the products, categories, discount codes, branches, performance targets and system settings, and can see the data of all branches.
-  \item \textbf{Employee} (abstract): groups the internal accounts that sign in through the shared employee authentication service; it is not a separate user group.
+  \item \textbf{Visitor} (abstract): represents any person who uses the KACoffee website, signed in or not. A Visitor can browse the menu and prepare a cart.
+  \item \textbf{Guest}: represents a visitor who has no account yet. A Guest can register as a Customer; upon successful registration, the visitor becomes a Customer.
+  \item \textbf{User} (abstract): represents a visitor who has an account, either a customer account or an employee account. A User signs in and signs out.
+  \item \textbf{Customer}: represents a registered member who signs in with a phone number. Customers place online orders for pickup or delivery, update their profile, review and cancel their own orders while they are still being prepared, and view their membership rank, points and notifications.
+  \item \textbf{Employee} (abstract): represents the internal accounts that sign in with a username through the shared employee sign-in; it groups Staff and Shipper and is not a separate user group.
+  \item \textbf{Staff}: represents a store employee working at the counter of one branch. Staff create staff-assisted orders for walk-in customers and telephone callers, look up members by phone number, update the status of the branch's orders and process bottle exchanges.
+  \item \textbf{Shipper}: represents a delivery employee of a branch. Shippers view the deliveries assigned to them and record pickup, delivery progress and a successful or failed outcome.
+  \item \textbf{Manager}: represents the supervisor of one branch. Managers assign and reassign shippers, create and update Staff and Shipper accounts of their branch and view the branch's dashboard and audit log.
+  \item \textbf{Admin}: represents the system administrator. The Admin maintains the products, categories, discount codes, branches, performance targets and system settings, and can see the data of all branches.
 \end{itemize}
 
 Each use case is started by exactly one primary actor, so no use case is linked to two actors. When several actors can perform the same use case, they inherit it from a common parent instead (Figure~\ref{fig:uc-actors}): a specialised actor takes part in every use case of its parent with the same role. Guest and User specialise Visitor, so both can browse the menu and use the cart; Customer and Employee specialise User, so both sign in and sign out through UC006 and UC007; Manager specialises Staff and Admin specialises Manager, so a Manager or an Admin can also perform the Staff use cases, and the Staff use cases are drawn only once.
 
-\diagram[0.4]{UC-Actors}{Actors of the KACoffee system and their generalisation}{fig:uc-actors}{0.62}
+\diagram[0.5]{UC-Actors}{Actors of the KACoffee system and their generalisation}{fig:uc-actors}{0.62}
 
-The use case diagrams of the eight packages follow. A use case that belongs to one package but extends a use case of another package, such as UC016 Apply Discount Code, is drawn again in the diagram of the package that uses it.
+The use case diagrams of the eight packages follow. A use case that belongs to one package but extends a use case of another package, such as UC016 Apply Discount Code, is drawn again in the diagram of the package that uses it; in the package diagram this appears as the dependency of P2 Online Ordering on P4 Store Operations.
 
 \diagram[0.42]{UC-P1-Account}{Use case diagram of package P1 Account}{fig:uc-p1}{0.62}
-\diagram[0.5]{UC-P2-OnlineOrdering}{Use case diagram of package P2 Online Ordering}{fig:uc-p2}{0.9}
+\diagram[0.55]{UC-P2-OnlineOrdering}{Use case diagram of package P2 Online Ordering}{fig:uc-p2}{1.0}
 \diagram[0.25]{UC-P3-Membership}{Use case diagram of package P3 Membership}{fig:uc-p3}{0.55}
 \diagram[0.36]{UC-P4-StoreOperations}{Use case diagram of package P4 Store Operations}{fig:uc-p4}{0.8}
 \diagram[0.25]{UC-P5-Delivery}{Use case diagram of package P5 Delivery}{fig:uc-p5}{0.62}
-\diagram[0.55]{UC-P6-Catalogue}{Use case diagram of package P6 Catalogue and Promotions}{fig:uc-p6}{0.55}
+\diagram[0.6]{UC-P6-Catalogue}{Use case diagram of package P6 Catalogue and Promotions}{fig:uc-p6}{0.62}
 \diagram[0.55]{UC-P7-Administration}{Use case diagram of package P7 Branch and Staff Administration}{fig:uc-p7}{0.6}
-\diagram[0.32]{UC-P8-Reporting}{Use case diagram of package P8 Reporting and Monitoring}{fig:uc-p8}{0.62}
+\diagram[0.32]{UC-P8-Reporting}{Use case diagram of package P8 Reporting and Monitoring}{fig:uc-p8}{0.7}
 
 Table~\ref{tab:uc-catalogue} lists all use cases. UC001 to UC005 are the five core use cases of the project; UC006 to UC010 are supporting use cases that complete the order lifecycle. These ten use cases are specified in Section~\ref{sec:uc-details} and modelled in Sections~\ref{sec:activity} and~\ref{sec:sequence}. The remaining use cases complete the scope of the system.
 
@@ -52,8 +52,8 @@ Table~\ref{tab:uc-catalogue} lists all use cases. UC001 to UC005 are the five co
   UC003 & Create Staff-Assisted Order & P4 Store Operations & Staff (also Manager, Admin) \\ \hline
   UC004 & Create Discount Code & P6 Catalogue and Promotions & Admin \\ \hline
   UC005 & Update Delivery Status & P5 Delivery & Shipper \\ \hline
-  UC006 & Log In & P1 Account & User (Customer, Employee and their children) \\ \hline
-  UC007 & Log Out & P1 Account & User (Customer, Employee and their children) \\ \hline
+  UC006 & Log In & P1 Account & User (Customer, Employee and their specialisations) \\ \hline
+  UC007 & Log Out & P1 Account & User (Customer, Employee and their specialisations) \\ \hline
   UC008 & Update Store Order Status & P4 Store Operations & Staff (also Manager, Admin) \\ \hline
   UC009 & Assign Delivery & P5 Delivery & Manager (also Admin) \\ \hline
   UC010 & Process Bottle Exchange & P4 Store Operations & Staff (also Manager, Admin) \\ \hline
@@ -95,7 +95,7 @@ Three use cases are optional actions that the actor of a base use case chooses t
   \item \textbf{UC021 Look Up Member} «extend» UC003: performed only when the customer is a member and Staff enters the phone number to identify them.
 \end{itemize}
 
-Each extension is inserted at the named extension point of the base use case, and the arrow points from the extending use case to the base use case. Signing in (UC006) is a precondition of the protected use cases rather than an included use case, and a failed delivery is described as an alternative flow of UC005 instead of a separate use case. Awarding loyalty points is not a use case either: no actor starts it and it gives no actor a goal of its own. The system performs it automatically as a step of UC005 and UC008 when an order linked to a member is completed; points are not awarded when an order is created in UC002 or UC003.
+Each base use case lists its extension points in a compartment below its name, and each extension is inserted at the extension point of the same name: Look Up Member and Apply Discount Code in UC003, Apply Discount Code in UC002 and Cancel Own Order in UC017. The arrow points from the extending use case to the base use case. Signing in (UC006) is a precondition of the protected use cases rather than an included use case, and a failed delivery is described as an alternative flow of UC005 instead of a separate use case. Awarding loyalty points is not a use case either: no actor starts it and it gives no actor a goal of its own. The system performs it automatically as a step of UC005 and UC008 when an order linked to a member is completed; points are not awarded when an order is created in UC002 or UC003.
 
 \subsection{Use Case Details}\label{sec:uc-details}
 
@@ -105,6 +105,7 @@ Each use case is specified with the fields of the template, extended with Altern
 
 \input{tables/uc001}
 \input{tables/uc006}
+\Needspace{30\baselineskip}
 \input{tables/uc007}
 
 \subsubsection{Customer's Use Cases}
@@ -114,9 +115,12 @@ Each use case is specified with the fields of the template, extended with Altern
 \subsubsection{Staff's Use Cases}
 
 \input{tables/uc003}
+\Needspace{12\baselineskip}
 \input{tables/uc008}
+\Needspace{12\baselineskip}
 \input{tables/uc010}
 
+\Needspace{12\baselineskip}
 \subsubsection{Shipper's Use Cases}
 
 \input{tables/uc005}
@@ -124,21 +128,23 @@ Each use case is specified with the fields of the template, extended with Altern
 \subsubsection{Manager's and Admin's Use Cases}
 
 \input{tables/uc009}
+\Needspace{12\baselineskip}
 \input{tables/uc004}
 
-\clearpage
+\Needspace{12\baselineskip}
 \subsection{Activity Diagram}\label{sec:activity}
 
-Each activity diagram uses swimlanes to show who performs each action. The left lane is the actor that starts the use case and the right lane is the KACoffee System; UC003 adds a ``Store Customer / Caller'' lane and UC010 a ``Store Customer'' lane. Decision nodes carry guard conditions in brackets, and error branches return to the step where the user corrects the input or end the activity.
+Each activity diagram uses swimlanes to show who performs each action. The left lane is the primary actor of the use case and the right lane is the KACoffee System; UC003 adds a ``Store Customer / Caller'' lane and UC010 a ``Store Customer'' lane between them for the person served at the counter, who starts the interaction but does not use the system. Decision nodes carry guard conditions in brackets, and a merge node joins the flows before every action that can be reached in more than one way. Error branches return to the step named in the use case table, where the user corrects the input, or end the activity. Alternative flows that would only repeat a branch already drawn are named in a note.
 
+\clearpage
 \subsubsection{Guest's and Common Use Cases}
 
 \paragraph{UC001: Register as Customer}
-\diagram[0.62]{AD-UC001}{Activity diagram of UC001 Register as Customer}{fig:ad-uc001}{0.9}
+\diagram[0.84]{AD-UC001}{Activity diagram of UC001 Register as Customer}{fig:ad-uc001}{0.9}
 
 \clearpage
 \paragraph{UC006: Log In}
-\diagram{AD-UC006}{Activity diagram of UC006 Log In}{fig:ad-uc006}{0.9}
+\diagram[0.86]{AD-UC006}{Activity diagram of UC006 Log In}{fig:ad-uc006}{0.95}
 
 \clearpage
 \paragraph{UC007: Log Out}
@@ -148,65 +154,64 @@ Each activity diagram uses swimlanes to show who performs each action. The left 
 \subsubsection{Customer's Use Cases}
 
 \paragraph{UC002: Place Online Order}
-\diagram{AD-UC002}{Activity diagram of UC002 Place Online Order}{fig:ad-uc002}{1.0}
+\diagram[0.84]{AD-UC002}{Activity diagram of UC002 Place Online Order}{fig:ad-uc002}{1.0}
 
 \clearpage
 \subsubsection{Staff's Use Cases}
 
 \paragraph{UC003: Create Staff-Assisted Order}
-\diagram{AD-UC003}{Activity diagram of UC003 Create Staff-Assisted Order}{fig:ad-uc003}{1.0}
+\diagram[0.84]{AD-UC003}{Activity diagram of UC003 Create Staff-Assisted Order}{fig:ad-uc003}{1.0}
 
 \clearpage
 \paragraph{UC008: Update Store Order Status}
-\diagram{AD-UC008}{Activity diagram of UC008 Update Store Order Status}{fig:ad-uc008}{1.0}
+\diagram[0.86]{AD-UC008}{Activity diagram of UC008 Update Store Order Status}{fig:ad-uc008}{1.0}
 
 \clearpage
 \paragraph{UC010: Process Bottle Exchange}
-\diagram{AD-UC010}{Activity diagram of UC010 Process Bottle Exchange}{fig:ad-uc010}{1.0}
+\diagram[0.86]{AD-UC010}{Activity diagram of UC010 Process Bottle Exchange}{fig:ad-uc010}{1.0}
 
 \clearpage
 \subsubsection{Shipper's Use Cases}
 
 \paragraph{UC005: Update Delivery Status}
-\diagram{AD-UC005}{Activity diagram of UC005 Update Delivery Status}{fig:ad-uc005}{1.0}
+\diagram[0.84]{AD-UC005}{Activity diagram of UC005 Update Delivery Status}{fig:ad-uc005}{1.0}
 
 \clearpage
 \subsubsection{Manager's and Admin's Use Cases}
 
 \paragraph{UC009: Assign Delivery}
-\diagram{AD-UC009}{Activity diagram of UC009 Assign Delivery}{fig:ad-uc009}{0.9}
+\diagram[0.84]{AD-UC009}{Activity diagram of UC009 Assign Delivery}{fig:ad-uc009}{1.0}
 
 \clearpage
 \paragraph{UC004: Create Discount Code}
-\diagram{AD-UC004}{Activity diagram of UC004 Create Discount Code}{fig:ad-uc004}{0.9}
+\diagram[0.86]{AD-UC004}{Activity diagram of UC004 Create Discount Code}{fig:ad-uc004}{1.0}
 
 \clearpage
 \subsection{Sequence Diagram}\label{sec:sequence}
 
-The sequence diagrams show, for each use case specified in Section~\ref{sec:uc-details}, which objects take part and in which order they exchange messages. They are analysis-level diagrams: the participants are analysis classes rather than concrete source files, and each class carries one of the three stereotypes of the robustness model.
+The sequence diagrams show, for each use case specified in Section~\ref{sec:uc-details}, for the two extending use cases Apply Discount Code (UC016) and Look Up Member (UC021) of the catalogue, and for the shared Award Loyalty Points interaction, which objects take part and in which order they exchange messages. They are analysis-level diagrams: the participants are analysis classes rather than concrete source files, and each class carries one of the three stereotypes of the robustness model.
 
 \begin{itemize}
   \item \textbf{Boundary} objects are the screens through which an actor works with the system, such as the checkout page or the POS order screen.
-  \item \textbf{Control} objects carry the logic of one use case. Each use case has its own controller, which checks the request, coordinates the entity objects and returns the result to the boundary.
+  \item \textbf{Control} objects carry the logic of a use case: they check the request, coordinate the entity objects and return the result to the boundary. Most use cases have their own controller; the rules shared by several use cases sit in one control object that the others call, such as the discount validator of UC016 and the loyalty controller of the Award Loyalty Points interaction.
   \item \textbf{Entity} objects hold the data that the system keeps, such as customers, orders, deliveries and discount codes.
 \end{itemize}
 
-The actor only talks to a boundary object, and a boundary object only talks to its controller; entities are reached through the controller. Each diagram is framed and tagged with the code of its use case. Solid arrows with a filled head are calls and dashed arrows are replies, read from top to bottom. Activation bars show when an object is working; the actor stays active for the whole interaction. In UC006 and UC007 the actor is \emph{User}, the abstract actor of Section~3.1 that generalises Customer and Employee, as in their activity diagrams. Combined fragments model the alternative and exception flows of the use case tables: \texttt{alt} for mutually exclusive branches, \texttt{opt} for an optional step and \texttt{loop} for repeated actions. A \texttt{ref} fragment points to another interaction that is drawn once and reused: the extending use cases Apply Discount Code (UC016) and Look Up Member (UC021), and the Award Loyalty Points interaction, which the system performs inside UC005 and UC008 and which is therefore not a use case. Participants who never use the system directly, such as the store customer in UC003 and UC010, are left out because they exchange no messages with it.
+The actor only talks to a boundary object, and a boundary object talks to its controller; entities are reached through the controller. The only message between two boundary objects is in UC007, where the header tells the open protected page that the session has ended. Each diagram is framed and tagged with the code of its use case; the shared interaction, which is not a use case, is tagged with its name. Solid arrows with a filled head are calls and dashed arrows are replies, read from top to bottom. Activation bars show when an object is working; the actor stays active for the whole interaction. In UC006 and UC007 the actor is \emph{User}, the abstract actor of Section~3.1 that generalises Customer and Employee, as in their activity diagrams. Combined fragments model the alternative and exception flows of the use case tables: \texttt{alt} for mutually exclusive branches, \texttt{opt} for an optional step and \texttt{loop} for repeated actions. A \texttt{ref} fragment points to another interaction that is drawn once and reused: the extending use cases Apply Discount Code (UC016) and Look Up Member (UC021), and the Award Loyalty Points interaction, which the system performs inside UC005 and UC008 and which is therefore not a use case. The controller of the base use case sends the first message of the referenced interaction to a gate on the border of the \texttt{ref} frame and receives the reply from it; the frame covers the lifelines of the base diagram that also take part in the referenced interaction. Participants who never use the system directly, such as the store customer in UC003 and UC010, are left out because they exchange no messages with it.
 
 Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams.
 
-\begin{longtable}{|L{2.4cm}|L{12.2cm}|}
-  \caption{Analysis classes in the sequence diagrams}\label{tab:analysis-classes}\\
+\begin{table}[H]
+  \centering
+  \caption{Analysis classes in the sequence diagrams}\label{tab:analysis-classes}
+  \begin{tabular}{|L{2.4cm}|L{12.2cm}|}
   \hline
   \textbf{Stereotype} & \textbf{Classes} \\ \hline
-  \endfirsthead
-  \hline
-  \textbf{Stereotype} & \textbf{Classes} \\ \hline
-  \endhead
   Boundary & RegistrationPage, LoginPage, AppHeader, ProtectedPage, CheckoutPage, POSOrderScreen, OrderStatusScreen, BottleExchangeScreen, ShipperDeliveryScreen, DeliveryBoard, DiscountCodePage \\ \hline
   Control & RegisterController, LoginController, SessionController, PlaceOrderController, StaffOrderController, OrderStatusController, BottleExchangeController, DeliveryStatusController, AssignDeliveryController, DiscountCodeController, DiscountValidator, MemberLookupController, LoyaltyController \\ \hline
   Entity & Customer, Employee, MembershipRank, RefreshToken, Notification, Branch, Product, Order, Delivery, DiscountCode, PointLedger, BottleExchange, AuditLog \\ \hline
-\end{longtable}
+  \end{tabular}
+\end{table}
 
 \subsubsection{Guest's and Common Use Cases}
 
@@ -235,7 +240,7 @@ Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams
 
 \clearpage
 \paragraph{UC008: Update Store Order Status}
-\diagram[0.85]{SD-UC008}{Sequence diagram of UC008 Update Store Order Status}{fig:sd-uc008}{1.0}
+\diagram[0.88]{SD-UC008}{Sequence diagram of UC008 Update Store Order Status}{fig:sd-uc008}{1.0}
 
 \clearpage
 \paragraph{UC010: Process Bottle Exchange}
@@ -267,10 +272,10 @@ These three diagrams are referenced by the \texttt{ref} fragments above. The inc
 
 \clearpage
 \paragraph{UC021: Look Up Member}
-\diagram[0.4]{SD-UC021}{Sequence diagram of UC021 Look Up Member}{fig:sd-uc021}{0.55}
+\diagram[0.4]{SD-UC021}{Sequence diagram of UC021 Look Up Member}{fig:sd-uc021}{0.5}
 
 \paragraph{Award Loyalty Points (shared interaction)}
-\diagram[0.6]{SD-AwardLoyaltyPoints}{Sequence diagram of the Award Loyalty Points interaction used in UC005 and UC008}{fig:sd-award-points}{0.92}
+\diagram[0.5]{SD-AwardLoyaltyPoints}{Sequence diagram of the Award Loyalty Points interaction used in UC005 and UC008}{fig:sd-award-points}{1.0}
 
 \clearpage
 \subsection{Non-functional Requirements}\label{sec:nfr}
@@ -279,9 +284,8 @@ Besides the functional requirements described by the use cases, the system must 
 
 \textbf{Performance Requirements:}
 \begin{itemize}
-  \item The system should serve at least 300 concurrent users (customers, staff, shippers and managers of all branches) without noticeable slowdown.
-  \item For 95\% of requests under normal load, a screen should load, and an order or status change should be confirmed, within 2 seconds.
-  \item Lookups that staff perform while serving a customer, such as finding a member by phone number or listing the orders and deliveries of a branch, should use indexed searches so that they remain fast as the data grows.
+  \item With 300 concurrent users (customers, staff, shippers and managers of all branches), 95\% of requests must be answered within 2 seconds: a screen loads, or an order or status change is confirmed.
+  \item With 100,000 customer records, looking up a member by phone number must return its result within 1 second, and listing the orders or deliveries of one branch for one day must return within 2 seconds.
 \end{itemize}
 
 \textbf{Operational Requirements:}
@@ -305,5 +309,5 @@ Besides the functional requirements described by the use cases, the system must 
 \begin{itemize}
   \item The user interface is presented in Vietnamese, the language of the customers and employees; prices are shown in Vietnamese đồng (VND) and phone numbers follow the Vietnamese format.
   \item The collection and processing of customers' personal data (name, phone number, email and address) must comply with Vietnam's regulations on personal data protection (Decree 13/2023/ND-CP); customers can view and update their own profile.
-  \item Screens should follow common accessibility practice, such as readable font sizes, sufficient colour contrast and clear validation messages, so that customers of all ages can order without help.
+  \item The customer-facing screens must conform to WCAG 2.1 level AA, which covers, for example, colour contrast, text resizing, keyboard operation and clear validation messages, so that customers of all ages can order without help.
 \end{itemize}

@@ -71,18 +71,19 @@ function profile() {
 }
 
 function orderHistory() {
-  const wf = new Wireframe("WF-OrderHistoryPage", { title: "KACoffee – My Orders", h: 400 });
+  const wf = new Wireframe("WF-OrderHistoryPage", { title: "KACoffee – My Orders", h: 426 });
   customerBar(wf, -1);
-  accountMenu(wf, 2, 290);
+  accountMenu(wf, 2, 316);
   wf.heading(220, 86, 400, "My Orders", 18);
   wf.table(220, 122, [["Order no.", 104], ["Date", 82], ["Method", 70], ["Status", 86], ["Total", 72], ["", 102]], [
+    ["KA-0013", "03/12/2026", "Pickup", "Ready", "70,000", "[View]"],
     ["KA-0012", "03/12/2026", "Delivery", "Preparing", "167,600", "[View]"],
-    ["KA-0009", "28/11/2026", "Pickup", "Ready", "70,000", "[View]"],
+    ["KA-0009", "28/11/2026", "Pickup", "Cancelled", "70,000", "[View]"],
     ["KA-0007", "20/11/2026", "Delivery", "Completed", "134,000", "[View]"],
     ["KA-0004", "15/11/2026", "Pickup", "Cancelled", "45,000", "[View]"],
     ["KA-0002", "02/11/2026", "Pickup", "Completed", "98,000", "[View]"],
   ]);
-  wf.text(220, 290, 516, "Newest orders first. Select View to open the order details.", { h: 18, size: 11, color: "#555555" });
+  wf.text(220, 316, 516, "Newest orders first. Select View to open the order details.", { h: 18, size: 11, color: "#555555" });
   return wf;
 }
 
@@ -134,7 +135,7 @@ function membership() {
   wf.text(230, 258, 300, "Notifications (3 unread)", { bold: true, size: 13, h: 20 });
   y += 22;
   wf.button(586, 258, 140, "Mark all as read", { h: 24 });
-  wf.text(236, y + 4, 484, "• Your order KA-0009 is ready for pickup.", { h: 18, bold: true });
+  wf.text(236, y + 4, 484, "• Your order KA-0013 is ready for pickup.", { h: 18, bold: true });
   wf.text(236, y + 28, 484, "• Congratulations, you reached the Silver rank.", { h: 18, bold: true });
   wf.text(236, y + 52, 484, "• Welcome to KACoffee membership.", { h: 18, bold: true });
   wf.text(236, y + 80, 484, "Earlier notifications are shown in normal weight once read.", { h: 18, size: 11, color: "#555555" });
@@ -145,7 +146,7 @@ function membership() {
   ]);
   y = wf.panel(220, 538, 516, 128, "Available offers for your rank");
   wf.text(236, y, 484, "KA10 – 10% off orders from VND 100,000", { h: 18 });
-  wf.text(236, y + 22, 484, "SILVER20 – VND 20,000 off for Silver members and above", { h: 18 });
+  wf.text(236, y + 22, 484, "SILVER20 – VND 20,000 off orders from VND 150,000 (Silver and above)", { h: 18 });
   wf.text(236, y + 50, 484, "Enter the code at checkout.", { h: 18, size: 11, color: "#555555" });
   return wf;
 }

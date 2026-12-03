@@ -12,12 +12,12 @@ export default function () {
       { id: "ntf", kind: "entity", name: "Notification" },
       { id: "ord", kind: "entity", name: "Order" },
     ],
-    gaps: [170, 120, 120, 110, 100],
-    left: 190, gate: 160,
+    gaps: 60,
+    left: 150, gate: 125,
   });
   s.gateCall("lc", "awardPoints(order)");
   s.opt("order has a member and no points awarded yet", () => {
-    s.self("lc", "points = floor(eligible / 1,000)");
+    s.self("lc", "calculatePoints(order)");
     s.callRet("lc", "led", "create(customer, order, points)", "entry");
     s.callRet("lc", "cus", "addPoints(points)", "total points");
     s.callRet("lc", "rank", "findHighestFor(totalPoints)", "rank");

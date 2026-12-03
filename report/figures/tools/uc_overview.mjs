@@ -7,7 +7,7 @@ const P = [
     "UC002 Place Online Order", "UC016 Apply Discount Code", "UC017 View Order History", "UC018 Cancel Own Order"]],
   ["P3", "Membership", ["UC019 View Membership and Points", "UC020 View Notifications"]],
   ["P4", "Store Operations", ["UC003 Create Staff-Assisted Order", "UC021 Look Up Member", "UC008 Update Store Order Status",
-    "UC010 Process Bottle Exchange", "(UC016 Apply Discount Code)"]],
+    "UC010 Process Bottle Exchange"]],
   ["P5", "Delivery", ["UC009 Assign Delivery", "UC005 Update Delivery Status"]],
   ["P6", "Catalogue and Promotions", ["UC004 Create Discount Code", "UC022 Update Discount Code", "UC023 Create Product",
     "UC024 Update Product", "UC025 Delete Product", "UC026 Create Category", "UC027 Update Category", "UC028 Delete Category"]],
@@ -15,11 +15,14 @@ const P = [
     "UC032 Update Employee Account", "UC033 Create Performance Target", "UC034 Update Performance Target", "UC035 Update System Settings"]],
   ["P8", "Reporting and Monitoring", ["UC036 View Business Dashboard", "UC037 View Audit Log", "UC038 View Bottle Exchange History"]],
 ];
-const W = 250, H = 180, GX = 20, GY = 25;
+const W = 290, H = 160, GX = 30, GY = 44, X0 = 20, Y0 = 20;
+// UC016 Apply Discount Code (P2) extends UC003 (P4): the extending package depends on the base.
+const dx = X0 + W + GX + 0.7 * W;
 export default () => pkgDiagram({
   name: "UC-Packages",
   packages: P.map(([id, title, items], i) => ({
-    id, title, items, w: W, h: H,
-    x: 20 + (i % 2) * (W + GX), y: 20 + Math.floor(i / 2) * (H + GY),
+    id, title: `${id} ${title}`, items, w: W, h: H,
+    x: X0 + (i % 2) * (W + GX), y: Y0 + Math.floor(i / 2) * (H + GY),
   })),
+  deps: [["P2", "P4", [[dx, Y0 + H], [dx, Y0 + H + GY + 24]], "UC016 «extend» UC003", 0, -78, -12]],
 });

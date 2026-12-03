@@ -1,11 +1,11 @@
 \clearpage
 \subsection{Class Specification Design}\label{sec:class-spec}
 
-This section specifies every design class: its purpose, its attributes and its methods. All attributes are private and are read or changed only through the methods of the class. Public methods are called by other classes; private methods are internal steps of a public method. Datatypes are written as in the implementation: \texttt{int}, \texttt{string}, \texttt{boolean}, \texttt{datetime}, \texttt{List<T>} for a list of objects of type \texttt{T}, and \texttt{T | null} for a value that may be missing. Types such as \texttt{OrderRequest} or \texttt{ProfileData} are the data structures sent between the View and the Controller.
+This section specifies every design class: its purpose, its attributes and its methods. All attributes are private and are read or changed only through the methods of the class. Public methods are called by other classes; private methods are internal steps of a public method. Datatypes are written as in the implementation: \texttt{int}, \texttt{string}, \texttt{boolean}, \texttt{datetime}, \texttt{List<T>} for a list of objects of type \texttt{T}, and \texttt{T | null} for a value that may be missing. Types such as \texttt{OrderRequest} or \texttt{ProfileData} are the data structures sent between the View and the Controller; for example, \texttt{LoginResult} holds the tokens and the profile returned at sign-in, \texttt{AppliedDiscount} holds the discount amount or the reason a code is refused, \texttt{DiscountPageData} holds the discount codes and the ranks to choose from, and \texttt{TargetPolicies} holds the role and the branch target policies.
 
 \subsubsection{Model Package}
 
-The attributes of a Model class are the columns of its table (Section~\ref{sec:data-storage}), followed by the association attributes that give access to the related objects. The method names follow the messages that the controllers send to the entities in the sequence diagrams of Section~\ref{sec:sequence}.
+The attributes of a Model class are the columns of its table (Section~\ref{sec:data-storage}), followed by the association attributes that give access to the related objects. Every association can be navigated from the class that holds the foreign key, so that class has an attribute for the related object (typed \texttt{X | null} when the link is optional); a composition can also be navigated from the whole, which has a list of its parts. The method names follow the messages that the controllers send to the entities in the sequence diagrams of Section~\ref{sec:sequence}.
 
 \input{tables/design/classes_model}
 

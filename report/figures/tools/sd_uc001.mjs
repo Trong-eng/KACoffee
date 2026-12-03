@@ -41,7 +41,7 @@ export default function () {
               s.callRet("ctl", "rank", "getDefaultRank()", "New rank");
               s.callRet("ctl", "cus", "create(data, rank, 0 points)", "customer");
               s.callRet("ctl", "ntf", "createWelcome(customer)", "notification");
-              s.callRet("ctl", "tok", "store(refreshTokenHash)", "stored");
+              s.callRet("ctl", "tok", "store(refreshTokenHash, actor)", "stored");
               s.ret("ctl", "ui", "access + refresh tokens");
               s.self("ui", "saveSession(tokens)");
               s.ret("ui", "g", "member area");

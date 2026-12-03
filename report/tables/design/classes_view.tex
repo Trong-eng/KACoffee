@@ -3,11 +3,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class V\_HomePage}
 
-\textbf{Description:} Public landing page with the brand headline, featured products and links to the menu, sign-in and registration.
+\textbf{Description:} Public landing page with the brand headline, the public notice, the best-selling products and links to the menu and registration.
 
 \textbf{Use cases:} UC012.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -18,11 +18,11 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   headline & string & private & Headline and notice from the system settings. \\ \hline
-  featured\allowbreak{}Products & List\textless{}\allowbreak{}Product\textgreater{} & private & Featured products. \\ \hline
+  bestSellers & List\textless{}\allowbreak{}Product\textgreater{} & private & Best-selling products. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -32,8 +32,8 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  displayPage(\allowbreak{}) & None & None & public & Loads the settings and featured products and shows the page. \\ \hline
-  openMenu(\allowbreak{}) & None & None & public & Navigates to the menu page. \\ \hline
+  displayPage() & None & None & public & Loads the settings and the best-selling products and shows the page. \\ \hline
+  openMenu() & None & None & public & Navigates to the menu page. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -44,7 +44,7 @@
 
 \textbf{Use cases:} UC012.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -60,7 +60,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -78,11 +78,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class V\_ProductOptionsForm}
 
-\textbf{Description:} Form for the options of one product: size, ice, sugar, serving option, quantity and note.
+\textbf{Description:} Form for the options of one product ordered online: size, ice level, sugar level, quantity and a note, with the line total. The serving option (dine-in or takeaway) is not offered here; it is chosen only on the POS screen.
 
 \textbf{Use cases:} UC013, UC014.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -93,12 +93,12 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   product & Product & private & Product being added. \\ \hline
-  options & ItemOptions & private & Chosen size, ice, sugar, serving option and note. \\ \hline
-  quantity & int & private & Quantity (at least 1). \\ \hline
+  options & ItemOptions & private & Chosen size, ice level, sugar level and note. \\ \hline
+  quantity & int & private & Quantity (1--50). \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -109,7 +109,7 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   showOptions(\allowbreak{}product) & product: Product & None & public & Shows the options with the price of each size. \\ \hline
-  addToCart(\allowbreak{}) & None & None & public & Adds the configured product to the cart. \\ \hline
+  addToCart() & None & None & public & Adds the configured product to the cart. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -120,7 +120,7 @@
 
 \textbf{Use cases:} UC014, UC015.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -135,7 +135,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -145,10 +145,10 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  displayCart(\allowbreak{}) & None & None & public & Shows the cart or an empty-cart message. \\ \hline
+  displayCart() & None & None & public & Shows the cart or an empty-cart message. \\ \hline
   changeLine(\allowbreak{}lineId,\allowbreak{} changes) & lineId: string,\allowbreak{} changes: ItemOptions & None & public & Changes the options or quantity of a line. \\ \hline
   removeLine(\allowbreak{}lineId) & lineId: string & None & public & Removes a line. \\ \hline
-  select\allowbreak{}Checkout(\allowbreak{}) & None & None & public & Goes to checkout, asking a guest to sign in first. \\ \hline
+  select\allowbreak{}Checkout() & None & None & public & Goes to checkout, asking a guest to sign in first. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -159,7 +159,7 @@
 
 \textbf{Use cases:} UC001.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -177,7 +177,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -187,9 +187,9 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  openRegistration(\allowbreak{}) & None & None & public & Shows the empty form. \\ \hline
+  openRegistration() & None & None & public & Shows the empty form. \\ \hline
   submit(\allowbreak{}registration\allowbreak{}Data) & registration\allowbreak{}Data: Registration\allowbreak{}Data & None & public & Sends the form to the controller. \\ \hline
-  check\allowbreak{}Required\allowbreak{}Fields(\allowbreak{}) & None & boolean & private & Checks that the required fields are filled before sending. \\ \hline
+  check\allowbreak{}Required\allowbreak{}Fields() & None & boolean & private & Checks that the required fields are filled before sending. \\ \hline
   saveSession(\allowbreak{}tokens) & tokens: Tokens & None & private & Stores the tokens and opens the member area. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -197,11 +197,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class V\_LoginForm}
 
-\textbf{Description:} Sign-in form, shown for one portal: customer (phone number) or Staff, Shipper and Admin (username).
+\textbf{Description:} Sign-in form of one portal. Each portal has its own form: the customer portal asks for the phone number, the Staff, Shipper and Admin portals ask for the username (a Manager signs in at the Staff or Admin portal).
 
 \textbf{Use cases:} UC006.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -212,13 +212,13 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   portal & string & private & customer, staff, shipper or admin. \\ \hline
-  identifier\allowbreak{}Field & string & private & Phone number or username. \\ \hline
+  identifier\allowbreak{}Field & string & private & Phone number (customer portal) or username (employee portals). \\ \hline
   password\allowbreak{}Field & string & private & Password. \\ \hline
   error\allowbreak{}Message & string & private & Invalid credentials message. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -241,7 +241,7 @@
 
 \textbf{Use cases:} UC007.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -256,7 +256,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -266,8 +266,8 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  select\allowbreak{}Log\allowbreak{}Out(\allowbreak{}) & None & None & public & Asks the session controller to end the session. \\ \hline
-  showSigned\allowbreak{}Out(\allowbreak{}) & None & None & public & Shows the header of a visitor who is not signed in. \\ \hline
+  select\allowbreak{}Log\allowbreak{}Out() & None & None & public & Asks the session controller to end the session, then tells the protected route that the session has ended. \\ \hline
+  showSigned\allowbreak{}Out() & None & None & public & Shows the header of a visitor who is not signed in. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -278,7 +278,7 @@
 
 \textbf{Use cases:} UC006, UC007.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -294,7 +294,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -304,9 +304,9 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  checkAccess(\allowbreak{}) & None & boolean & public & Checks the stored session against the allowed actor type and roles. \\ \hline
-  session\allowbreak{}Ended(\allowbreak{}) & None & None & public & Reacts to the end of the session. \\ \hline
-  redirect\allowbreak{}To\allowbreak{}Sign\allowbreak{}In(\allowbreak{}) & None & None & private & Redirects to the sign-in page of the portal. \\ \hline
+  checkAccess() & None & boolean & public & Checks the stored session against the allowed actor type and roles. \\ \hline
+  session\allowbreak{}Ended() & None & None & public & Called by the header after log-out; if the current page is protected, redirects to the sign-in page. \\ \hline
+  redirect\allowbreak{}To\allowbreak{}Sign\allowbreak{}In() & None & None & private & Redirects to the sign-in page of the portal. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -317,7 +317,7 @@
 
 \textbf{Use cases:} UC020.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -332,7 +332,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -342,8 +342,8 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Notifications(\allowbreak{}) & None & None & public & Loads and shows the notifications. \\ \hline
-  markAllRead(\allowbreak{}) & None & None & public & Marks all notifications as read. \\ \hline
+  display\allowbreak{}Notifications() & None & None & public & Loads and shows the notifications. \\ \hline
+  markAllRead() & None & None & public & Marks all notifications as read. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -354,7 +354,7 @@
 
 \textbf{Use cases:} UC002, UC016.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -372,7 +372,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -382,11 +382,11 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  select\allowbreak{}Checkout(\allowbreak{}) & None & None & public & Loads the checkout options and shows the form. \\ \hline
+  select\allowbreak{}Checkout() & None & None & public & Loads the checkout options and shows the form. \\ \hline
   fillCheckout\allowbreak{}Form(\allowbreak{}details) & details: Checkout\allowbreak{}Details & None & public & Updates the form and the summary. \\ \hline
   preview\allowbreak{}Discount(\allowbreak{}code) & code: string & None & public & Shows the discount or the reason the code is refused. \\ \hline
-  confirm\allowbreak{}Order(\allowbreak{}) & None & None & public & Sends the order request. \\ \hline
-  clearCart(\allowbreak{}) & None & None & private & Empties the cart after the order is created. \\ \hline
+  confirm\allowbreak{}Order() & None & None & public & Sends the order request. \\ \hline
+  clearCart() & None & None & private & Empties the cart after the order is created. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -397,7 +397,7 @@
 
 \textbf{Use cases:} UC011.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -412,7 +412,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -422,7 +422,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Profile(\allowbreak{}) & None & None & public & Loads and shows the profile. \\ \hline
+  display\allowbreak{}Profile() & None & None & public & Loads and shows the profile. \\ \hline
   saveProfile(\allowbreak{}changes) & changes: ProfileData & None & public & Sends the changes and shows the result. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -434,7 +434,7 @@
 
 \textbf{Use cases:} UC017.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -448,7 +448,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -458,7 +458,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Orders(\allowbreak{}) & None & None & public & Loads and shows the orders. \\ \hline
+  display\allowbreak{}Orders() & None & None & public & Loads and shows the orders. \\ \hline
   openOrder(\allowbreak{}orderId) & orderId: int & None & public & Opens the details of an order. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -470,7 +470,7 @@
 
 \textbf{Use cases:} UC017, UC018.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -485,7 +485,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -496,18 +496,18 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   display\allowbreak{}Order(\allowbreak{}orderId) & orderId: int & None & public & Loads and shows the order. \\ \hline
-  cancelOrder(\allowbreak{}) & None & None & public & Asks for confirmation and cancels the order. \\ \hline
+  cancelOrder() & None & None & public & Asks for confirmation and cancels the order. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
 \Needspace{10\baselineskip}
 \paragraph{Class V\_MembershipPage}
 
-\textbf{Description:} Membership summary: rank, points, progress to the next rank and point history.
+\textbf{Description:} Membership page: current rank, point balance, progress to the next rank and the points each rank needs, the notification panel, the point history and the discount offers available to the rank.
 
 \textbf{Use cases:} UC019.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -517,12 +517,14 @@
   \hline
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  summary & Membership\allowbreak{}Summary & private & Rank, points and next rank. \\ \hline
+  summary & Membership\allowbreak{}Summary & private & Rank, points, next rank and the rank thresholds. \\ \hline
+  notification\allowbreak{}Panel & V\_\allowbreak{}Notification\allowbreak{}Panel & private & Notifications shown on the page. \\ \hline
   point\allowbreak{}History & List\textless{}\allowbreak{}PointEntry\textgreater{} & private & Point awards. \\ \hline
+  offers & List\textless{}\allowbreak{}Discount\textgreater{} & private & Discount codes the rank may use. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -532,7 +534,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Membership(\allowbreak{}) & None & None & public & Loads and shows the summary and the history. \\ \hline
+  display\allowbreak{}Membership() & None & None & public & Loads and shows the summary, the notifications, the history and the offers. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -543,7 +545,7 @@
 
 \textbf{Use cases:} UC003, UC021, UC016.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -561,7 +563,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -575,7 +577,7 @@
   addItem(\allowbreak{}product,\allowbreak{} options) & product: Product,\allowbreak{} options: ItemOptions & None & public & Adds an item and updates the subtotal. \\ \hline
   lookUp\allowbreak{}Member(\allowbreak{}phone) & phone: string & None & public & Shows the member or ``not found''. \\ \hline
   enter\allowbreak{}Recipient\allowbreak{}And\allowbreak{}Code(\allowbreak{}details) & details: Recipient\allowbreak{}Data & None & public & Updates recipient, fulfilment method and code. \\ \hline
-  confirm\allowbreak{}Order(\allowbreak{}) & None & None & public & Sends the order and shows the created order, discount and total. \\ \hline
+  confirm\allowbreak{}Order() & None & None & public & Sends the order and shows the created order, discount and total. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -586,7 +588,7 @@
 
 \textbf{Use cases:} UC008.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -601,7 +603,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -611,7 +613,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  openOrder\allowbreak{}Status(\allowbreak{}) & None & None & public & Loads and shows the orders. \\ \hline
+  openOrder\allowbreak{}Status() & None & None & public & Loads and shows the orders. \\ \hline
   change\allowbreak{}Status(\allowbreak{}order,\allowbreak{} newStatus) & order: Order,\allowbreak{} newStatus: string & None & public & Sends the new status and refreshes the order. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -623,7 +625,7 @@
 
 \textbf{Use cases:} UC010.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -640,7 +642,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -650,7 +652,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  openBottle\allowbreak{}Exchange(\allowbreak{}) & None & None & public & Loads the reward products and shows the form. \\ \hline
+  openBottle\allowbreak{}Exchange() & None & None & public & Loads the reward products and shows the form. \\ \hline
   submit(\allowbreak{}exchange\allowbreak{}Data) & exchange\allowbreak{}Data: Exchange\allowbreak{}Data & None & public & Sends the exchange and shows the reward quantity. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -662,7 +664,7 @@
 
 \textbf{Use cases:} UC005.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -677,7 +679,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -687,7 +689,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  openDeliveries(\allowbreak{}) & None & None & public & Loads and shows the assigned deliveries. \\ \hline
+  openDeliveries() & None & None & public & Loads and shows the assigned deliveries. \\ \hline
   act(\allowbreak{}delivery,\allowbreak{} action,\allowbreak{} reason) & delivery: Delivery,\allowbreak{} action: string,\allowbreak{} reason: string & None & public & Records pick up, start, delivered or failed; asks for a reason when failing. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -699,7 +701,7 @@
 
 \textbf{Use cases:} UC009.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -714,7 +716,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -724,7 +726,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  openDeliveries(\allowbreak{}) & None & None & public & Loads and shows the deliveries. \\ \hline
+  openDeliveries() & None & None & public & Loads and shows the deliveries. \\ \hline
   assign(\allowbreak{}delivery,\allowbreak{} shipper) & delivery: Delivery,\allowbreak{} shipper: Employee & None & public & Assigns or reassigns the shipper. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -732,11 +734,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class V\_DashboardPage}
 
-\textbf{Description:} Business dashboard: revenue, orders, delivery performance, employee performance and target progress.
+\textbf{Description:} Business dashboard: order and revenue figures, revenue by day, delivery performance, staff performance of the month and branch target progress.
 
 \textbf{Use cases:} UC036.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -747,12 +749,11 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   branch\allowbreak{}Filter & int \textbar{}\allowbreak{} null & private & Branch shown (fixed for a manager). \\ \hline
-  period & DateRange & private & Reporting period. \\ \hline
   reports & Dashboard\allowbreak{}Data & private & Figures shown. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -762,7 +763,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Dashboard(\allowbreak{}branchId,\allowbreak{} period) & branchId: int \textbar{}\allowbreak{} null,\allowbreak{} period: DateRange & None & public & Loads and shows the figures. \\ \hline
+  display\allowbreak{}Dashboard(\allowbreak{}branchId) & branchId: int \textbar{}\allowbreak{} null & None & public & Loads and shows the figures of the branch, or of all branches for Admin. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -773,7 +774,7 @@
 
 \textbf{Use cases:} UC031, UC032.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -788,7 +789,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -798,7 +799,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Employees(\allowbreak{}) & None & None & public & Loads and shows the employees. \\ \hline
+  display\allowbreak{}Employees() & None & None & public & Loads and shows the employees. \\ \hline
   submit\allowbreak{}Create(\allowbreak{}employee\allowbreak{}Data) & employee\allowbreak{}Data: Employee\allowbreak{}Data & None & public & Creates an account. \\ \hline
   submit\allowbreak{}Update(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: Employee\allowbreak{}Data & None & public & Updates an account. \\ \hline
 \end{longtable}}
@@ -807,11 +808,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class V\_AuditLogPage}
 
-\textbf{Description:} Audit log with filters by action, type and date.
+\textbf{Description:} Read-only audit log, newest entries first, with filters by branch, action and free text (description or actor).
 
 \textbf{Use cases:} UC037.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -822,11 +823,11 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   entries & List\textless{}\allowbreak{}AuditEntry\textgreater{} & private & Log entries. \\ \hline
-  filter & LogFilter & private & Filter values. \\ \hline
+  filter & LogFilter & private & Branch, action and search text. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -847,7 +848,7 @@
 
 \textbf{Use cases:} UC029, UC030.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -862,7 +863,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -872,7 +873,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Branches(\allowbreak{}) & None & None & public & Loads and shows the branches. \\ \hline
+  display\allowbreak{}Branches() & None & None & public & Loads and shows the branches. \\ \hline
   submit\allowbreak{}Create(\allowbreak{}branchData) & branchData: BranchData & None & public & Creates a branch. \\ \hline
   submit\allowbreak{}Update(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: BranchData & None & public & Updates a branch. \\ \hline
 \end{longtable}}
@@ -885,7 +886,7 @@
 
 \textbf{Use cases:} UC035.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -899,7 +900,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -909,7 +910,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Settings(\allowbreak{}) & None & None & public & Loads and shows the settings. \\ \hline
+  display\allowbreak{}Settings() & None & None & public & Loads and shows the settings. \\ \hline
   saveSettings(\allowbreak{}changes) & changes: Settings\allowbreak{}Data & None & public & Saves the settings. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -921,7 +922,7 @@
 
 \textbf{Use cases:} UC033, UC034.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -937,7 +938,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -947,7 +948,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Targets(\allowbreak{}) & None & None & public & Loads and shows the policies. \\ \hline
+  display\allowbreak{}Targets() & None & None & public & Loads and shows the policies. \\ \hline
   submit\allowbreak{}Create(\allowbreak{}kind,\allowbreak{} targetData) & kind: string,\allowbreak{} targetData: TargetData & None & public & Creates a role or branch policy. \\ \hline
   submit\allowbreak{}Update(\allowbreak{}kind,\allowbreak{} id,\allowbreak{} changes) & kind: string,\allowbreak{} id: int,\allowbreak{} changes: TargetData & None & public & Updates a policy. \\ \hline
 \end{longtable}}
@@ -960,7 +961,7 @@
 
 \textbf{Use cases:} UC026, UC027, UC028.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -975,7 +976,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -985,7 +986,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Categories(\allowbreak{}) & None & None & public & Loads and shows the categories. \\ \hline
+  display\allowbreak{}Categories() & None & None & public & Loads and shows the categories. \\ \hline
   submit\allowbreak{}Create(\allowbreak{}category\allowbreak{}Data) & category\allowbreak{}Data: Category\allowbreak{}Data & None & public & Creates a category. \\ \hline
   submit\allowbreak{}Update(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: Category\allowbreak{}Data & None & public & Updates a category. \\ \hline
   delete(\allowbreak{}id) & id: int & None & public & Asks for confirmation and deletes a category. \\ \hline
@@ -999,7 +1000,7 @@
 
 \textbf{Use cases:} UC023, UC024, UC025.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -1010,11 +1011,11 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   products & List\textless{}\allowbreak{}Product\textgreater{} & private & Products. \\ \hline
-  productForm & ProductData & private & Category, name, type, prices, availability, stock. \\ \hline
+  productForm & ProductData & private & Category, name, slug, type, size prices, image, badge, flavour note, description, featured, active and channel availability. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -1024,7 +1025,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Products(\allowbreak{}) & None & None & public & Loads and shows the products. \\ \hline
+  display\allowbreak{}Products() & None & None & public & Loads and shows the products. \\ \hline
   submit\allowbreak{}Create(\allowbreak{}productData) & productData: ProductData & None & public & Creates a product. \\ \hline
   submit\allowbreak{}Update(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: ProductData & None & public & Updates a product. \\ \hline
   delete(\allowbreak{}id) & id: int & None & public & Asks for confirmation and deletes a product. \\ \hline
@@ -1038,7 +1039,7 @@
 
 \textbf{Use cases:} UC004, UC022.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -1054,7 +1055,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -1064,20 +1065,20 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  openDiscount\allowbreak{}Codes(\allowbreak{}) & None & None & public & Loads the codes and ranks and shows the page. \\ \hline
+  openDiscount\allowbreak{}Codes() & None & None & public & Loads the codes and ranks and shows the page. \\ \hline
   submit(\allowbreak{}codeData) & codeData: Discount\allowbreak{}Data & None & public & Creates or updates a code. \\ \hline
-  refresh\allowbreak{}List\allowbreak{}And\allowbreak{}Reset\allowbreak{}Form(\allowbreak{}) & None & None & private & Reloads the list and clears the form after success. \\ \hline
+  refresh\allowbreak{}List\allowbreak{}And\allowbreak{}Reset\allowbreak{}Form() & None & None & private & Reloads the list and clears the form after success. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
 \Needspace{10\baselineskip}
 \paragraph{Class V\_BottleExchangeHistoryPage}
 
-\textbf{Description:} History of bottle exchanges of all branches with filters.
+\textbf{Description:} Read-only list of the bottle exchanges of all branches, newest first: time, branch, staff member, member, returned bottles and reward.
 
 \textbf{Use cases:} UC038.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -1088,11 +1089,10 @@
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   exchanges & List\textless{}\allowbreak{}Exchange\textgreater{} & private & Exchanges. \\ \hline
-  filter & Exchange\allowbreak{}Filter & private & Branch, date and phone filter. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -1102,7 +1102,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  display\allowbreak{}Exchanges(\allowbreak{}filter) & filter: Exchange\allowbreak{}Filter & None & public & Loads and shows the exchanges. \\ \hline
+  display\allowbreak{}Exchanges() & None & None & public & Loads and shows the exchanges. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 

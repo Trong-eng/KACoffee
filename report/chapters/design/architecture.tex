@@ -4,23 +4,25 @@
 
 Our project is constructed based on the MVC (Model -- View -- Controller) architecture. MVC divides the application into a front-end and a back-end, so that the two parts can be developed, tested and updated independently, as long as they keep the same interface between them. Figure~\ref{fig:pk-architecture} shows the three packages, the part of the system in which each one runs and the dependencies between them.
 
-\diagram[0.55]{PK-Architecture}{Package diagram of the KACoffee architecture}{fig:pk-architecture}{0.5}
+\diagram[0.32]{PK-Architecture}{Package diagram of the KACoffee architecture}{fig:pk-architecture}{0.95}
 
 \begin{itemize}
-  \item \textbf{View} is the presentation layer that runs in the web browser. It contains the screens and forms through which visitors, customers and employees work with the system: it displays data, captures user input, performs simple checks such as required fields, and keeps the session and the shopping cart in the browser. A View object never reads the database; it sends requests to the Controller package and shows the result.
-  \item \textbf{Controller} runs on the application server and receives the requests of the View over HTTP, with data in JSON format. Each controller carries the logic of one use case or of a small group of closely related use cases: it checks the access rights of the user, validates the request, applies the business rules, coordinates the Model objects and returns the result. Cross-cutting rules, such as role and branch checks, are placed in one shared controller so that every protected request is checked in the same way.
+  \item \textbf{View} is the presentation layer that runs in the web browser. It contains the screens and forms through which visitors, customers and employees work with the system: it displays data, captures user input and performs simple checks such as required fields. A View object never reads the database; it calls a controller and shows the result.
+  \item \textbf{Controller} carries the logic of the use cases. Most of it runs on the application server and receives requests over HTTP, with data in JSON format. Each server-side controller carries the logic of one use case or of a small group of closely related use cases: it checks the access rights of the user, validates the request, applies the business rules, coordinates the Model objects and returns the result. Cross-cutting rules, such as the token, role and branch checks, are placed in one shared controller so that every protected request is checked in the same way. Two controllers run in the browser instead, because the state they keep belongs to one user's visit: the session controller keeps the tokens and profile of the signed-in user, renews the access token and ends the session, and the cart controller keeps the cart lines until checkout. They are still part of the Controller package and, like the View, reach the server only through HTTP requests; the server prices the cart again when an order is placed.
   \item \textbf{Model} represents the data of the application and the operations on it. Each Model class corresponds to one table of the database (Section~\ref{sec:data-storage}); it loads, creates and updates its records and keeps the rules that belong to the data itself, such as computing the price of a size or recording a status change.
 \end{itemize}
 
-The dependencies point in one direction only: View depends on Controller, Controller depends on Model, and Model depends on the database. There is no dependency from a lower layer to a higher one, and View never skips the Controller to reach the Model. This follows the layered-architecture rules of the course: reverse dependencies are not allowed and ``leapfrog'' dependencies are avoided.
+The dependencies point in one direction only: View depends on Controller (on the client-side controllers in the browser and on the server-side controllers over HTTP), the client-side controllers depend on the server-side controllers, Controller depends on Model, and Model depends on the database. There is no dependency from a lower layer to a higher one, and neither the View nor the client-side controllers skip the server-side Controller to reach the Model. This follows the layered-architecture rules of the course: reverse dependencies are not allowed and ``leapfrog'' dependencies are avoided.
 
-\paragraph{From analysis classes to design classes.} The analysis classes of the sequence diagrams (Table~\ref{tab:analysis-classes}) are mapped to design classes as follows: boundary classes become View classes (prefix \texttt{V\_}), control classes become Controller classes (prefix \texttt{C\_}) and entity classes become Model classes (prefix \texttt{M\_}). The mapping is not always one to one (Table~\ref{tab:analysis-map}). An entity such as Order is split into the order, its lines and its status history, because these are stored separately; the login controller is split so that the role and branch checks it performs at sign-in are reused by every protected request. The messages of the sequence diagrams are kept as the methods of the design classes, so that each step of an interaction has a method that performs it.
+\paragraph{From analysis classes to design classes.} The analysis classes of the sequence diagrams (Table~\ref{tab:analysis-classes}) are mapped to design classes as follows: boundary classes become View classes (prefix \texttt{V\_}), control classes become Controller classes (prefix \texttt{C\_}) and entity classes become Model classes (prefix \texttt{M\_}). The mapping is not always one to one (Table~\ref{tab:analysis-map}). An entity such as Order is split into the order, its lines and its status history, because these are stored separately; the login controller is split into the sign-in controller and an access guard, so that the token issued at sign-in is checked in the same way by every protected request, together with the role and branch scope of the user. The messages of the sequence diagrams are kept as the methods of the design classes, so that each step of an interaction has a method that performs it.
 
 \input{tables/design/analysis_map}
 
 The design covers all the use cases of the catalogue in Section~3.1, not only the ten use cases specified in detail. Table~\ref{tab:uc-trace} lists, for each use case, the View classes through which the actor performs it and the Controller classes that carry it out; the Model classes involved are shown in the class specifications of Section~\ref{sec:class-spec}.
 
 \input{tables/design/uc_trace}
+
+The access guard (\texttt{C\_AccessGuard}) is not repeated in Table~\ref{tab:uc-trace}: it serves every protected use case, that is, every use case except UC001, UC006, UC007 (log-out only presents the refresh token to be revoked) and UC012--UC015, and checks the token, role and branch of each request before the controller of the use case runs.
 
 \subsubsection{Detailed Package Diagram}
 
@@ -34,7 +36,7 @@ The Model package contains 23 classes, one for each table of the database. Figur
 
 The View package contains one class for each screen, plus the header and the route guard that are shared by all pages. Its classes are grouped by the user group that works with them (Figures~\ref{fig:cd-view-1} and~\ref{fig:cd-view-2}).
 
-\diagram[0.6]{CD-View-1}{Class diagram of the View package: public, common and customer screens}{fig:cd-view-1}{1.0}
+\diagram[0.85]{CD-View-1}{Class diagram of the View package: public, common and customer screens}{fig:cd-view-1}{1.0}
 
 \diagram[0.86]{CD-View-2}{Class diagram of the View package: Staff, Shipper, Manager and Admin screens}{fig:cd-view-2}{1.0}
 

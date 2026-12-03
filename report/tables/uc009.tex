@@ -1,8 +1,8 @@
 \begin{usecase}{UC009}{Assign Delivery}
-\ucrow{Actor}{Manager (within the assigned branch), Admin}
+\ucrow{Actor}{Manager (an Admin may also perform this use case, by generalisation)}
 \ucrow{Usage}{Assign a shipper of the same branch to a ready delivery order, or reassign the delivery to another shipper, for example after a failed attempt.}
 \ucrow{Activation Event}{The Manager opens the deliveries screen and chooses a shipper for a delivery.}
-\ucrow{Preconditions}{The Manager or Admin is signed in. The related order uses delivery and has status ready (UC008, or a failed delivery in UC005).}
+\ucrow{Preconditions}{The Manager is signed in and assigned to a branch.}
 \ucflowhead
 \ucstep{1}{Manager}{Open the deliveries screen.}
 \ucstep{2}{System}{Display the deliveries in scope (the Manager's branch, or all branches for Admin) with their status and shipper.}
@@ -17,5 +17,5 @@
 \ucalt{E3}{4}{The employee is not an active shipper or belongs to another branch.}{The system rejects the assignment; the Manager chooses another shipper (step 3).}
 \ucflowend
 \ucrow{Postconditions}{The delivery is assigned to one shipper of the order's branch, and the change is recorded in the delivery history and the audit log.}
-\ucrow{Business Rules}{A Manager acts only within the assigned branch. Reassignment uses the same checks and sets the delivery back to assigned.}
+\ucrow{Business Rules}{A Manager acts only within the assigned branch; an Admin may assign deliveries of every branch. Only a delivery order with status ready can be assigned: it becomes ready in UC008 and stays ready after a failed delivery in UC005. Reassignment uses the same checks and sets the delivery back to assigned.}
 \end{usecase}

@@ -19,5 +19,5 @@
 \ucalt{E2}{5}{The phone number is already registered.}{The system shows ``Phone already registered'' and creates no account. The Guest enters another phone number (step 3) or signs in instead (UC006).}
 \ucflowend
 \ucrow{Postconditions}{Success: exactly one new customer account exists at the New rank with zero points, a welcome notification is stored and the customer is signed in. Failure: no account is created.}
-\ucrow{Business Rules}{The phone number is unique and is the customer's login identifier. Full name is 1--100 characters, phone number 8--20 characters and password 6--100 characters; email is optional. Passwords are stored as hashes. This release has no OTP or email verification step.}
+\ucrow{Business Rules}{The phone number is unique and is the customer's sign-in identifier. Full name is 1--100 characters, phone number 8--20 characters and password 6--100 characters; email is optional. Passwords are stored as hashes. This release has no OTP or email verification step.}
 \end{usecase}

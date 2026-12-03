@@ -230,7 +230,9 @@ export class Sequence {
       const i = idx(l.self);
       if (i < g.length) g[i] = Math.max(g[i], 30 + BAR + NEST + l.w + 14);
     }
-    const spans = this.labels.filter((l) => !l.self).map((l) => {
+    // room that a ref frame needs next to the lifelines it covers
+    for (const l of this.labels.filter((l) => l.gapAt !== undefined)) g[l.gapAt] = Math.max(g[l.gapAt], l.need);
+    const spans = this.labels.filter((l) => !l.self && l.gapAt === undefined).map((l) => {
       const [a, b] = [idx(l.from), idx(l.to)].sort((p, q) => p - q);
       return { a, b, need: l.w + 2 * BAR + NEST + 16 };
     }).sort((p, q) => (p.b - p.a) - (q.b - q.a));
@@ -255,13 +257,15 @@ export class Sequence {
     const f = { op, x0: Infinity, x1: -Infinity, y0: this.y + 4, seps: [], guards: [], pad };
     this.fragStack.push(f);
     this.y = f.y0 + 21;
+    // a guard may be wrapped onto several lines ("\n"); the operand starts below it
+    const extra = (guard) => (guard ? String(guard).split("\n").length - 1 : 0) * LINE;
     operands.forEach(([guard, body], i) => {
       if (i > 0) {
         const sy = this.y + 4;
         f.seps.push(sy);
-        this.y = sy + 20;
+        this.y = sy + 20 + extra(guard);
         f.guards.push({ text: `[${guard}]`, y: sy + 2, sep: true });
-      } else if (guard) f.guards.push({ text: `[${guard}]`, y: f.y0 + 2, sep: false });
+      } else if (guard) { f.guards.push({ text: `[${guard}]`, y: f.y0 + 2, sep: false }); this.y += extra(guard); }
       body();
     });
     this.fragStack.pop();
@@ -288,10 +292,11 @@ export class Sequence {
     }
     // guards: start after the tag (or at the left for separators), skip past bars
     for (const g of f.guards) {
-      const w = textW(g.text) + 3;
+      const gl = g.text.split("\n");
+      const w = Math.max(...gl.map((l) => textW(l))) + 3;
       let x = g.sep ? f.x0 + 6 : f.x0 + tagW + 6;
       for (let n = 0; n < 10; n++) {
-        const b = barHit(x, x + w, g.y, g.y + LINE + 2);
+        const b = barHit(x, x + w, g.y, g.y + LINE * gl.length + 2);
         if (!b) break;
         x = b.c + BAR / 2 + 4;
       }
@@ -321,6 +326,38 @@ export class Sequence {
     this.touch(f.x0, f.x1);
     this.text("tag", "ref", x0 + 4, y0 + 1, "north west", f, { track: false, bold: true });
     this.text("refl", label, (f.x0 + f.x1) / 2, y0 + 21 + (LINE * lines.length) / 2, "center", f, { track: false });
+    this.y = y1 + 4;
+    return this;
+  }
+  // interaction use entered through a gate: `from` sends `msg` to the border of
+  // the ref frame and gets `reply` back from it. The frame covers the lifelines
+  // `ids` of this diagram that also take part in the referenced interaction.
+  refCall(from, label, ids, msg, reply) {
+    const xs = ids.map((i) => this.P(i).x);
+    const lines = String(label).split("\n");
+    const lo = Math.min(...xs), hi = Math.max(...xs);
+    const w = Math.max(hi - lo + 48, Math.max(...lines.map((l) => textW(l))) + 24, textW("ref") * 1.15 + 40);
+    const x0 = (lo + hi) / 2 - w / 2, x1 = x0 + w, over = lo - x0;
+    const y0 = this.y + 6, callY = y0 + 18;
+    const y1 = Math.max(y0 + 29 + LINE * lines.length, callY + LINE + 14);
+    const retY = y1 - 8;
+    const f = { op: "ref", ref: true, x0, x1, y0, y1, seps: [], guards: [], tagW: textW("ref") * 1.15 + 24 };
+    this.frames.push(f);
+    this.touch(x0, x1);
+    this.text("tag", "ref", x0 + 4, y0 + 1, "north west", f, { track: false, bold: true });
+    this.text("refl", label, (x0 + x1) / 2, y0 + 21 + (LINE * lines.length) / 2, "center", f, { track: false });
+    const dir = Math.sign(x0 - this.P(from).x) || 1;
+    const xf = this.edgeX(from, dir), xg = dir > 0 ? x0 : x1;
+    this.arrow("call", xf, xg, callY, this.num(msg), from, null, { at: (xf + xg) / 2 });
+    this.arrow("ret", xg, xf, retY, reply, null, from, { at: (xf + xg) / 2 });
+    // gap sizing: both labels fit between the caller's bar and the frame, and
+    // the frame stays clear of the neighbouring lifelines
+    const near = dir > 0 ? ids.reduce((a, b) => (this.P(a).x < this.P(b).x ? a : b)) : ids.reduce((a, b) => (this.P(a).x > this.P(b).x ? a : b));
+    this.labels.push({ from, to: near, w: Math.max(textW(msg), textW(reply)) + over - BAR + 4 });
+    const idx = (id) => this.order.indexOf(id);
+    const iLo = Math.min(...ids.map(idx)), iHi = Math.max(...ids.map(idx));
+    if (iHi < this.order.length - 1 && this.order[iHi + 1] !== from) this.labels.push({ gapAt: iHi, need: over + 16 });
+    if (iLo > 0 && this.order[iLo - 1] !== from) this.labels.push({ gapAt: iLo - 1, need: over + 16 });
     this.y = y1 + 4;
     return this;
   }

@@ -14,7 +14,7 @@ export default function () {
       { id: "dc", kind: "entity", name: "DiscountCode" },
       { id: "aud", kind: "entity", name: "AuditLog" },
     ],
-    gaps: [140, 160, 110, 100, 100, 100, 100],
+    gaps: 60,
   });
   s.call("st", "ui", "openPOS(source)");
   s.call("ui", "ctl", "getInStoreProducts()");
@@ -25,7 +25,7 @@ export default function () {
   s.opt("customer is a member", () => {
     s.call("st", "ui", "lookUpMember(phone)");
     s.call("ui", "ctl", "lookUpMember(phone)");
-    s.ref("Look Up Member (UC021)\n(phone)", ["ctl"]);
+    s.refCall("ctl", "Look Up Member\n(UC021)", ["cus"], "lookUp(phone)", "member or \"not found\"");
     s.ret("ctl", "ui", "member or \"not found\"");
     s.ret("ui", "st", "member details or \"not found\"");
   });
@@ -37,7 +37,7 @@ export default function () {
   s.self("ctl", "checkItemsAndDelivery()");
   s.opt("discount code entered", () => {
     s.self("ctl", "requireMember()");
-    s.ref("Apply Discount Code (UC016)\n(code, customer, subtotal)", ["ctl"]);
+    s.refCall("ctl", "Apply Discount\nCode (UC016)", ["dc"], "validate(code, customer, subtotal)", "discount or reason");
   });
   s.self("ctl", "calculateTotal()");
   s.alt(

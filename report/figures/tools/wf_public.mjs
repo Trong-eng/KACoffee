@@ -1,5 +1,5 @@
 // Wireframes of the public and shopping screens (Visitor, Guest, Customer)
-import { Wireframe, guestBar, FILL } from "./wflib.mjs";
+import { Wireframe, guestBar } from "./wflib.mjs";
 
 function productCard(wf, x, y, w, name, note, price, btn = "Choose options") {
   wf.box(x, y, w, 204, "", { stroke: "#999999", kind: "container" });
@@ -12,7 +12,7 @@ function productCard(wf, x, y, w, name, note, price, btn = "Choose options") {
 
 function home() {
   const wf = new Wireframe("WF-HomePage", { title: "KACoffee – Home", h: 610 });
-  guestBar(wf, 0);
+  guestBar(wf, -1);
   wf.text(24, 86, 420, "Fresh coffee, trusted service and one shared membership across every KACoffee branch", { bold: true, size: 18, h: 76 });
   wf.text(24, 166, 420, "Order online for pickup or delivery in Hanoi and collect points at every branch.", { h: 36, color: "#555555" });
   wf.button(24, 214, 130, "View Menu", { primary: true });
@@ -20,9 +20,11 @@ function home() {
   wf.image(470, 86, 266, 156, "hero image");
   wf.box(24, 262, 712, 30, "Notice: delivery is available within Hanoi; the delivery fee is shown at checkout.", { fill: "#f7f7f7", align: "left" });
   wf.heading(24, 306, 400, "Best sellers");
-  const names = [["Vietnamese Milk Coffee", "Robusta, condensed milk"], ["Salted Cream Coffee", "Rich, lightly salty"],
-    ["Peach Orange Tea", "Fresh, fruity"], ["Cold Brew Bottle", "Bottled, 330 ml"]];
-  names.forEach(([n, d], i) => productCard(wf, 24 + i * 182, 340, 166, n, d, i === 3 ? "VND 49,000" : "from VND 29,000"));
+  // lowest price of each product, as on the menu
+  const names = [["Vietnamese Milk Coffee", "Robusta, condensed milk", "from VND 29,000"],
+    ["Salted Cream Coffee", "Rich, lightly salty", "from VND 35,000"],
+    ["Peach Orange Tea", "Fresh, fruity", "from VND 35,000"], ["Cold Brew Bottle", "Bottled, 330 ml", "VND 49,000"]];
+  names.forEach(([n, d, p], i) => productCard(wf, 24 + i * 182, 340, 166, n, d, p));
   wf.box(0, 560, 760, 50, "", { fill: "#f7f7f7", kind: "container" });
   wf.text(24, 576, 712, "Hotline 1900 1234  ·  support@kacoffee.vn  ·  Branches in Hanoi  ·  Opening hours 07:00–22:30", { color: "#555555", h: 18 });
   return wf;
@@ -30,14 +32,14 @@ function home() {
 
 function menu() {
   const wf = new Wireframe("WF-MenuPage", { title: "KACoffee – Menu", h: 640 });
-  guestBar(wf, 1);
+  guestBar(wf, 0);
   wf.heading(24, 80, 300, "Menu", 18);
   wf.input(24, 114, 330, "", "Search by name, description or flavour");
   wf.select(370, 114, 190, "", "All product types");
   wf.button(576, 114, 160, "Search", { h: 26 });
   wf.panel(24, 156, 160, 460, "Categories");
-  ["All", "Coffee", "Tea", "Fruit Tea", "Bottled Drinks", "Signature"].forEach((c, i) =>
-    wf.text(40, 194 + i * 30, 130, c, { h: 18, bold: i === 1, underline: i === 1 }));
+  ["All", "Coffee", "Tea", "Fruit Tea", "Bottled Drinks"].forEach((c, i) =>
+    wf.text(40, 194 + i * 30, 130, c, { h: 18, bold: i === 0, underline: i === 0 }));
   const items = [["Vietnamese Milk Coffee", "Robusta, condensed milk", "VND 29,000 – 45,000"],
     ["Salted Cream Coffee", "Rich, lightly salty", "VND 35,000 – 49,000"], ["Black Coffee", "Strong, no milk", "VND 25,000 – 39,000"],
     ["Coconut Coffee", "Coconut cream, iced", "VND 39,000 – 55,000"], ["Bac Xiu", "Milk-forward, mild", "VND 29,000 – 45,000"],
@@ -89,7 +91,7 @@ function registration() {
   guestBar(wf, -1);
   let y = wf.panel(180, 86, 400, 332, "Create a customer account");
   y = wf.input(204, y + 4, 352, "Full name *", "1–100 characters") + 12;
-  y = wf.input(204, y, 352, "Phone number *", "Used to sign in, 8–20 digits") + 12;
+  y = wf.input(204, y, 352, "Phone number *", "Used to sign in, 8–20 characters") + 12;
   y = wf.input(204, y, 352, "Password *", "At least 6 characters") + 12;
   y = wf.input(204, y, 352, "Email (optional)", "name@example.com") + 18;
   wf.button(204, y, 352, "Register", { primary: true });
@@ -98,18 +100,17 @@ function registration() {
 }
 
 function login() {
-  const wf = new Wireframe("WF-LoginForm", { title: "KACoffee – Log In", h: 410 });
+  // customer sign-in page; the employee portals have their own sign-in pages
+  const wf = new Wireframe("WF-LoginForm", { title: "KACoffee – Log In", h: 380 });
   guestBar(wf, -1);
-  let y = wf.panel(180, 86, 400, 300, "Log In");
-  const tabs = ["Customer", "Staff", "Shipper", "Admin"];
-  tabs.forEach((t, i) => wf.box(204 + i * 88, y, 88, 28, t, { fill: i === 0 ? FILL : "#ffffff", bold: i === 0 }));
-  y += 44;
-  y = wf.input(204, y, 352, "Phone number (employees: username)", "0912 345 678") + 12;
+  let y = wf.panel(180, 86, 400, 240, "Customer Log In");
+  y = wf.input(204, y + 4, 352, "Phone number", "0912 345 678") + 12;
   y = wf.input(204, y, 352, "Password", "••••••") + 8;
   wf.text(204, y, 352, "Invalid credentials", { italic: true, h: 18, color: "#555555" });
   y += 28;
   wf.button(204, y, 352, "Log In", { primary: true });
   wf.text(204, y + 38, 352, "No account yet? Register", { underline: true, align: "center", h: 18 });
+  wf.text(180, 334, 400, "The Staff, Shipper and Admin portals have their own sign-in pages with the same form, asking for a Username instead of the phone number.", { h: 34, size: 11, color: "#555555", align: "center" });
   return wf;
 }
 

@@ -7,7 +7,7 @@
 
 \textbf{Use cases:} UC001.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -17,11 +17,11 @@
   \hline
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  validation\allowbreak{}Rules & object & private & Length rules of phone, password, name and email. \\ \hline
+  validation\allowbreak{}Rules & Validation\allowbreak{}Rules & private & Length rules of phone, password, name and email. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -43,7 +43,7 @@
 
 \textbf{Use cases:} UC006.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -57,7 +57,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -67,7 +67,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  logIn(\allowbreak{}portal,\allowbreak{} credentials) & portal: string,\allowbreak{} credentials: Credentials & Tokens,\allowbreak{} Profile & public & Finds the active account of the portal, verifies the password and issues tokens with the role. \\ \hline
+  logIn(\allowbreak{}portal,\allowbreak{} credentials) & portal: string,\allowbreak{} credentials: Credentials & LoginResult & public & Finds the active account of the portal, verifies the password and issues tokens with the role. \\ \hline
   verify\allowbreak{}Password(\allowbreak{}password,\allowbreak{} hash) & password: string,\allowbreak{} hash: string & boolean & private & Compares the password with the stored hash. \\ \hline
   issueTokens(\allowbreak{}actor) & actor: M\_\allowbreak{}Customer \textbar{}\allowbreak{} M\_\allowbreak{}Employee & Tokens & private & Creates an access token (1 hour) and stores a refresh token (14 days). \\ \hline
 \end{longtable}}
@@ -76,11 +76,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class C\_SessionController}
 
-\textbf{Description:} Keeps the session in the browser and ends it.
+\textbf{Description:} Runs in the browser: keeps the session (tokens and profile) of the signed-in user, renews the access token and ends the session.
 
 \textbf{Use cases:} UC007.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -95,7 +95,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -105,9 +105,9 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  logOut(\allowbreak{}) & None & None & public & Clears the session and notifies the protected pages. \\ \hline
+  logOut() & None & None & public & Asks the server to revoke the refresh token of the session, then clears the local session. \\ \hline
   refresh(\allowbreak{}refresh\allowbreak{}Token) & refresh\allowbreak{}Token: string & Tokens & public & Obtains a new access token with a valid refresh token. \\ \hline
-  clear\allowbreak{}Tokens\allowbreak{}And\allowbreak{}Profile(\allowbreak{}) & None & None & private & Removes the tokens and profile from the browser. \\ \hline
+  clear\allowbreak{}Tokens\allowbreak{}And\allowbreak{}Profile() & None & None & private & Removes the tokens and profile from the browser. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -118,7 +118,7 @@
 
 \textbf{Use cases:} all protected use cases.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -132,7 +132,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -156,7 +156,7 @@
 
 \textbf{Use cases:} UC011.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -170,7 +170,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -180,7 +180,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getProfile(\allowbreak{}) & None & Profile & public & Returns the profile. \\ \hline
+  getProfile() & None & Profile & public & Returns the profile. \\ \hline
   update\allowbreak{}Profile(\allowbreak{}changes) & changes: ProfileData & Profile & public & Validates and saves the changes. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -194,7 +194,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -204,7 +204,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listCategories(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Category\textgreater{} & public & Returns the active categories. \\ \hline
+  listCategories() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Category\textgreater{} & public & Returns the active categories. \\ \hline
   listProducts(\allowbreak{}categoryId,\allowbreak{} keyword) & categoryId: int,\allowbreak{} keyword: string & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns the active products to show. \\ \hline
   getProduct(\allowbreak{}productId) & productId: int & M\_\allowbreak{}Product & public & Returns one product with its size prices. \\ \hline
 \end{longtable}}
@@ -213,11 +213,11 @@
 \Needspace{10\baselineskip}
 \paragraph{Class C\_CartController}
 
-\textbf{Description:} Keeps the cart in the browser until checkout.
+\textbf{Description:} Runs in the browser: keeps the cart lines until checkout; the server prices them again when the order is placed.
 
 \textbf{Use cases:} UC013, UC014, UC015.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -231,7 +231,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -244,8 +244,8 @@
   addItem(\allowbreak{}product,\allowbreak{} options,\allowbreak{} quantity) & product: Product,\allowbreak{} options: ItemOptions,\allowbreak{} quantity: int & None & public & Adds a line, or increases the quantity of an identical line. \\ \hline
   updateItem(\allowbreak{}lineId,\allowbreak{} changes) & lineId: string,\allowbreak{} changes: ItemOptions & None & public & Changes the options or quantity of a line. \\ \hline
   removeItem(\allowbreak{}lineId) & lineId: string & None & public & Removes a line. \\ \hline
-  getSubtotal(\allowbreak{}) & None & int & public & Returns the sum of the line totals. \\ \hline
-  clear(\allowbreak{}) & None & None & public & Empties the cart. \\ \hline
+  getSubtotal() & None & int & public & Returns the sum of the line totals. \\ \hline
+  clear() & None & None & public & Empties the cart. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -256,7 +256,7 @@
 
 \textbf{Use cases:} UC002.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -271,7 +271,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -281,12 +281,12 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getCheckout\allowbreak{}Options(\allowbreak{}) & None & Checkout\allowbreak{}Options & public & Returns the active branches and the delivery fee. \\ \hline
-  preview\allowbreak{}Discount(\allowbreak{}code,\allowbreak{} subtotal) & code: string,\allowbreak{} subtotal: int & Discount \textbar{}\allowbreak{} reason & public & Checks a code before the order is confirmed. \\ \hline
+  getCheckout\allowbreak{}Options() & None & Checkout\allowbreak{}Options & public & Returns the active branches and the delivery fee. \\ \hline
+  preview\allowbreak{}Discount(\allowbreak{}code,\allowbreak{} subtotal) & code: string,\allowbreak{} subtotal: int & Applied\allowbreak{}Discount & public & Checks a code before the order is confirmed, through the discount validator. \\ \hline
   placeOrder(\allowbreak{}order\allowbreak{}Request) & order\allowbreak{}Request: Order\allowbreak{}Request & M\_\allowbreak{}Order & public & Validates branch, items and city, prices the items, applies the code and fee, creates the order with history, usage and audit entry. \\ \hline
-  check\allowbreak{}Items\allowbreak{}And\allowbreak{}City(\allowbreak{}) & None & boolean & private & Checks that every item is available online and the delivery city is the branch city. \\ \hline
-  calculate\allowbreak{}Prices(\allowbreak{}) & None & int & private & Computes line totals and the subtotal from the size prices. \\ \hline
-  addDelivery\allowbreak{}Fee(\allowbreak{}) & None & int & private & Adds the delivery fee for delivery orders. \\ \hline
+  check\allowbreak{}Items\allowbreak{}And\allowbreak{}City() & None & boolean & private & Checks that every item is active and available online and, for delivery, that the delivery city is recognised as Hanoi. \\ \hline
+  calculate\allowbreak{}Prices() & None & int & private & Computes line totals and the subtotal from the size prices. \\ \hline
+  addDelivery\allowbreak{}Fee() & None & int & private & Adds the delivery fee for delivery orders. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -299,7 +299,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -309,7 +309,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  validate(\allowbreak{}code,\allowbreak{} customer,\allowbreak{} subtotal) & code: string,\allowbreak{} customer: M\_\allowbreak{}Customer,\allowbreak{} subtotal: int & Applied\allowbreak{}Discount & public & Checks that the code exists, is active and in its period, the minimum is met and the rank is eligible; returns the discount or the reason. \\ \hline
+  validate(\allowbreak{}code,\allowbreak{} customer,\allowbreak{} subtotal) & code: string,\allowbreak{} customer: M\_\allowbreak{}Customer,\allowbreak{} subtotal: int & Applied\allowbreak{}Discount & public & Checks that the code exists, is active and in its period, the minimum is met and the rank is eligible; returns the discount amount or the reason the code is refused. \\ \hline
   compute\allowbreak{}Discount(\allowbreak{}subtotal) & subtotal: int & int & private & Computes a percentage or fixed discount, never above the subtotal. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -321,7 +321,7 @@
 
 \textbf{Use cases:} UC017, UC018.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -335,7 +335,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -345,7 +345,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listMy\allowbreak{}Orders(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Order\textgreater{} & public & Returns the customer's orders. \\ \hline
+  listMy\allowbreak{}Orders() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Order\textgreater{} & public & Returns the customer's orders. \\ \hline
   getMyOrder(\allowbreak{}orderId) & orderId: int & M\_\allowbreak{}Order & public & Returns one order of the customer. \\ \hline
   cancel\allowbreak{}My\allowbreak{}Order(\allowbreak{}orderId) & orderId: int & M\_\allowbreak{}Order & public & Cancels the order if it is the customer's and still preparing; records history and audit. \\ \hline
 \end{longtable}}
@@ -358,7 +358,7 @@
 
 \textbf{Use cases:} UC019.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -372,7 +372,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -382,8 +382,9 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getSummary(\allowbreak{}) & None & Membership\allowbreak{}Summary & public & Returns rank, points and the next rank. \\ \hline
-  getPoint\allowbreak{}History(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Customer\allowbreak{}Point\allowbreak{}Ledger\textgreater{} & public & Returns the point awards. \\ \hline
+  getSummary() & None & Membership\allowbreak{}Summary & public & Returns rank, points and the next rank. \\ \hline
+  getPoint\allowbreak{}History() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Customer\allowbreak{}Point\allowbreak{}Ledger\textgreater{} & public & Returns the point awards. \\ \hline
+  listAvailable\allowbreak{}Offers() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Discount\textgreater{} & public & Returns the active discount codes that the customer's rank may use. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -394,7 +395,7 @@
 
 \textbf{Use cases:} UC020.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -408,7 +409,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -418,8 +419,8 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listMy\allowbreak{}Notifications(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Customer\allowbreak{}Notification\textgreater{} & public & Returns the notifications. \\ \hline
-  markAllRead(\allowbreak{}) & None & int & public & Marks them as read. \\ \hline
+  listMy\allowbreak{}Notifications() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Customer\allowbreak{}Notification\textgreater{} & public & Returns the notifications. \\ \hline
+  markAllRead() & None & int & public & Marks them as read. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -430,7 +431,7 @@
 
 \textbf{Use cases:} UC005, UC008.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -440,11 +441,11 @@
   \hline
   \textbf{Attribute} & \textbf{Datatype} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  points\allowbreak{}Per\allowbreak{}Vnd & int & private & One point per 1,000 VND of the eligible amount. \\ \hline
+  vndPerPoint & int & private & VND of the eligible amount that earn one point (1,000). \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -455,6 +456,7 @@
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
   awardPoints(\allowbreak{}order) & order: M\_\allowbreak{}Order & None & public & Adds a ledger entry, updates the balance and rank, notifies a rank-up and marks the order as awarded; does nothing if already awarded. \\ \hline
+  calculate\allowbreak{}Points(\allowbreak{}order) & order: M\_\allowbreak{}Order & int & private & One point per full VND 1,000 of the eligible amount, excluding the delivery fee and free items. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -465,7 +467,7 @@
 
 \textbf{Use cases:} UC003.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -481,7 +483,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -491,12 +493,12 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getIn\allowbreak{}Store\allowbreak{}Products(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns the products sold at the counter. \\ \hline
+  getIn\allowbreak{}Store\allowbreak{}Products() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns the products sold at the counter. \\ \hline
   lookUp\allowbreak{}Member(\allowbreak{}phone) & phone: string & MemberInfo & public & Delegates to the member lookup. \\ \hline
   createOrder(\allowbreak{}order\allowbreak{}Request) & order\allowbreak{}Request: Order\allowbreak{}Request & M\_\allowbreak{}Order & public & Validates items and delivery, requires a member for a code, computes the total and creates the order with history, usage and audit entry. \\ \hline
-  check\allowbreak{}Items\allowbreak{}And\allowbreak{}Delivery(\allowbreak{}) & None & boolean & private & Checks in-store availability and the delivery details. \\ \hline
-  require\allowbreak{}Member(\allowbreak{}) & None & boolean & private & Refuses a discount code when no member is identified. \\ \hline
-  calculate\allowbreak{}Total(\allowbreak{}) & None & int & private & Computes subtotal, discount, delivery fee and total. \\ \hline
+  check\allowbreak{}Items\allowbreak{}And\allowbreak{}Delivery() & None & boolean & private & Checks in-store availability and the delivery details. \\ \hline
+  require\allowbreak{}Member() & None & boolean & private & Refuses a discount code when no member is identified. \\ \hline
+  calculate\allowbreak{}Total() & None & int & private & Computes subtotal, discount, delivery fee and total. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -509,7 +511,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -530,7 +532,7 @@
 
 \textbf{Use cases:} UC008.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -545,7 +547,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -555,7 +557,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listOrders(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Order\textgreater{} & public & Returns the orders of the employee's branch. \\ \hline
+  listOrders() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Order\textgreater{} & public & Returns the orders of the employee's branch. \\ \hline
   update\allowbreak{}Status(\allowbreak{}orderId,\allowbreak{} newStatus) & orderId: int,\allowbreak{} newStatus: string & M\_\allowbreak{}Order & public & Checks branch and transition, applies the change and its effects (notification, delivery record, completion, points) and records history and audit. \\ \hline
   check\allowbreak{}Transition(\allowbreak{}from,\allowbreak{} to) & from: string,\allowbreak{} to: string & boolean & private & Allows preparing $\rightarrow$ ready or cancelled, and ready $\rightarrow$ completed for pickup orders. \\ \hline
 \end{longtable}}
@@ -568,7 +570,7 @@
 
 \textbf{Use cases:} UC010, UC038.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -582,7 +584,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -592,10 +594,11 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getReward\allowbreak{}Products(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns the bottled reward products. \\ \hline
+  getReward\allowbreak{}Products() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns the bottled reward products. \\ \hline
   process\allowbreak{}Exchange(\allowbreak{}request) & request: Exchange\allowbreak{}Request & M\_\allowbreak{}Bottle\allowbreak{}Exchange\allowbreak{}Record & public & Checks the bottles and product, finds the member if a phone is given, computes the reward and records the exchange and audit entry. \\ \hline
   check\allowbreak{}Multiple\allowbreak{}Of\allowbreak{}Five(\allowbreak{}bottles) & bottles: int & boolean & private & Accepts only positive multiples of five. \\ \hline
-  listExchanges(\allowbreak{}filter) & filter: Exchange\allowbreak{}Filter & List\textless{}\allowbreak{}M\_\allowbreak{}Bottle\allowbreak{}Exchange\allowbreak{}Record\textgreater{} & public & Returns the exchange history (Admin). \\ \hline
+  calculate\allowbreak{}Reward(\allowbreak{}bottles) & bottles: int & int & private & One free bottled product per five returned bottles. \\ \hline
+  listExchanges() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Bottle\allowbreak{}Exchange\allowbreak{}Record\textgreater{} & public & Returns the exchanges of all branches, newest first (Admin). \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -606,7 +609,7 @@
 
 \textbf{Use cases:} UC005.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -621,7 +624,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -631,7 +634,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listAssigned(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\textgreater{} & public & Returns the deliveries assigned to the shipper. \\ \hline
+  listAssigned() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\textgreater{} & public & Returns the deliveries assigned to the shipper. \\ \hline
   update\allowbreak{}Delivery(\allowbreak{}id,\allowbreak{} action,\allowbreak{} reason) & id: int,\allowbreak{} action: string,\allowbreak{} reason: string & M\_\allowbreak{}Delivery & public & Checks ownership and the allowed step, applies pick up, start, delivered (completes the order and awards points) or failed (notifies the member) and records history and audit. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -643,7 +646,7 @@
 
 \textbf{Use cases:} UC009.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -657,7 +660,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -667,7 +670,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listDeliveries(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\textgreater{} & public & Returns the deliveries in the user's scope. \\ \hline
+  listDeliveries() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Delivery\textgreater{} & public & Returns the deliveries in the user's scope. \\ \hline
   assign\allowbreak{}Shipper(\allowbreak{}deliveryId,\allowbreak{} shipperId) & deliveryId: int,\allowbreak{} shipperId: int & M\_\allowbreak{}Delivery & public & Checks the delivery state and that the shipper is active in the branch, assigns, and records history and audit. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -681,7 +684,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -691,7 +694,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  loadPage(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Discount\textgreater{},\allowbreak{} List\textless{}\allowbreak{}M\_\allowbreak{}Membership\allowbreak{}Rank\textgreater{} & public & Returns the codes and ranks. \\ \hline
+  loadPage() & None & Discount\allowbreak{}Page\allowbreak{}Data & public & Returns the codes and the ranks to choose from. \\ \hline
   createCode(\allowbreak{}codeData) & codeData: Discount\allowbreak{}Data & M\_\allowbreak{}Discount & public & Validates, rejects a duplicate code and creates it with its eligible ranks. \\ \hline
   updateCode(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: Discount\allowbreak{}Data & M\_\allowbreak{}Discount & public & Validates and saves the changes. \\ \hline
   normalise\allowbreak{}And\allowbreak{}Validate(\allowbreak{}codeData) & codeData: Discount\allowbreak{}Data & List\textless{}\allowbreak{}string\textgreater{} & private & Upper-cases the code and checks value, minimum and dates. \\ \hline
@@ -707,7 +710,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -717,7 +720,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listProducts(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns all products. \\ \hline
+  listProducts() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Product\textgreater{} & public & Returns all products. \\ \hline
   create\allowbreak{}Product(\allowbreak{}productData) & productData: ProductData & M\_\allowbreak{}Product & public & Validates and creates a product with an audit entry. \\ \hline
   update\allowbreak{}Product(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: ProductData & M\_\allowbreak{}Product & public & Saves the changes with an audit entry. \\ \hline
   delete\allowbreak{}Product(\allowbreak{}id) & id: int & boolean & public & Deletes a product. \\ \hline
@@ -733,7 +736,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -743,7 +746,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listCategories(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Category\textgreater{} & public & Returns all categories. \\ \hline
+  listCategories() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Category\textgreater{} & public & Returns all categories. \\ \hline
   create\allowbreak{}Category(\allowbreak{}category\allowbreak{}Data) & category\allowbreak{}Data: Category\allowbreak{}Data & M\_\allowbreak{}Category & public & Creates a category with an audit entry. \\ \hline
   update\allowbreak{}Category(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: Category\allowbreak{}Data & M\_\allowbreak{}Category & public & Saves the changes with an audit entry. \\ \hline
   delete\allowbreak{}Category(\allowbreak{}id) & id: int & boolean & public & Deletes a category. \\ \hline
@@ -759,7 +762,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -769,7 +772,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listBranches(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Branch\textgreater{} & public & Returns all branches. \\ \hline
+  listBranches() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Branch\textgreater{} & public & Returns all branches. \\ \hline
   create\allowbreak{}Branch(\allowbreak{}branchData) & branchData: BranchData & M\_\allowbreak{}Branch & public & Rejects a duplicate code and creates the branch with an audit entry. \\ \hline
   update\allowbreak{}Branch(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: BranchData & M\_\allowbreak{}Branch & public & Saves the changes with an audit entry. \\ \hline
 \end{longtable}}
@@ -782,7 +785,7 @@
 
 \textbf{Use cases:} UC031, UC032.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -796,7 +799,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -806,7 +809,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listEmployees(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}Employee\textgreater{} & public & Returns the employees in scope. \\ \hline
+  listEmployees() & None & List\textless{}\allowbreak{}M\_\allowbreak{}Employee\textgreater{} & public & Returns the employees in scope. \\ \hline
   create\allowbreak{}Employee(\allowbreak{}employee\allowbreak{}Data) & employee\allowbreak{}Data: Employee\allowbreak{}Data & M\_\allowbreak{}Employee & public & Checks the allowed role and branch, rejects a duplicate username and creates the account with an audit entry. \\ \hline
   update\allowbreak{}Employee(\allowbreak{}id,\allowbreak{} changes) & id: int,\allowbreak{} changes: Employee\allowbreak{}Data & M\_\allowbreak{}Employee & public & Checks scope and saves the changes with an audit entry. \\ \hline
   resolve\allowbreak{}Manageable\allowbreak{}Role(\allowbreak{}role) & role: string & M\_\allowbreak{}Role & private & A manager may manage only Staff and Shipper accounts. \\ \hline
@@ -823,7 +826,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -833,9 +836,9 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  listTargets(\allowbreak{}) & None & List\textless{}\allowbreak{}M\_\allowbreak{}RoleTarget\allowbreak{}Policy\textgreater{},\allowbreak{} List\textless{}\allowbreak{}M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy\textgreater{} & public & Returns all policies. \\ \hline
-  create\allowbreak{}Target(\allowbreak{}kind,\allowbreak{} targetData) & kind: string,\allowbreak{} targetData: TargetData & Policy & public & Creates a role or branch policy; one per role or branch. \\ \hline
-  update\allowbreak{}Target(\allowbreak{}kind,\allowbreak{} id,\allowbreak{} changes) & kind: string,\allowbreak{} id: int,\allowbreak{} changes: TargetData & Policy & public & Saves the changes. \\ \hline
+  listTargets() & None & Target\allowbreak{}Policies & public & Returns the role policies and the branch policies. \\ \hline
+  create\allowbreak{}Target(\allowbreak{}kind,\allowbreak{} targetData) & kind: string,\allowbreak{} targetData: TargetData & M\_\allowbreak{}RoleTarget\allowbreak{}Policy \textbar{}\allowbreak{} M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy & public & Creates a role or branch policy; one per role or branch. \\ \hline
+  update\allowbreak{}Target(\allowbreak{}kind,\allowbreak{} id,\allowbreak{} changes) & kind: string,\allowbreak{} id: int,\allowbreak{} changes: TargetData & M\_\allowbreak{}RoleTarget\allowbreak{}Policy \textbar{}\allowbreak{} M\_\allowbreak{}Branch\allowbreak{}Target\allowbreak{}Policy & public & Saves the changes. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
 
@@ -848,7 +851,7 @@
 
 \textbf{Attributes:} none; the class keeps no state between requests.
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -858,7 +861,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getSettings(\allowbreak{}) & None & M\_\allowbreak{}System\allowbreak{}Setting & public & Returns the settings; the public part is also used by the home page. \\ \hline
+  getSettings() & None & M\_\allowbreak{}System\allowbreak{}Setting & public & Returns the settings; the public part is also used by the home page. \\ \hline
   update\allowbreak{}Settings(\allowbreak{}changes) & changes: Settings\allowbreak{}Data & M\_\allowbreak{}System\allowbreak{}Setting & public & Validates and saves the settings. \\ \hline
 \end{longtable}}
 \addtocounter{table}{-1}
@@ -870,7 +873,7 @@
 
 \textbf{Use cases:} UC036.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -884,7 +887,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}
@@ -894,7 +897,7 @@
   \hline
   \textbf{Method} & \textbf{Input} & \textbf{Output} & \textbf{Accessibility} & \textbf{Description} \\ \hline
   \endhead
-  getSummary(\allowbreak{}branchId,\allowbreak{} period) & branchId: int \textbar{}\allowbreak{} null,\allowbreak{} period: DateRange & Dashboard\allowbreak{}Data & public & Returns revenue, order counts, delivery outcomes, employee performance and target progress in scope. \\ \hline
+  getSummary(\allowbreak{}branchId) & branchId: int \textbar{}\allowbreak{} null & Dashboard\allowbreak{}Data & public & Returns order and revenue figures, revenue by day, delivery outcomes, staff performance of the month and target progress in scope. \\ \hline
   calculate\allowbreak{}Commission(\allowbreak{}employee) & employee: M\_\allowbreak{}Employee & int & private & Applies the role policy to the employee's results. \\ \hline
   calculate\allowbreak{}Branch\allowbreak{}Bonus(\allowbreak{}branch) & branch: M\_\allowbreak{}Branch & int & private & Applies the branch policy to the branch's results. \\ \hline
 \end{longtable}}
@@ -907,7 +910,7 @@
 
 \textbf{Use cases:} UC037.
 
-\Needspace{5\baselineskip}\textbf{Attributes:}
+\Needspace{8\baselineskip}\textbf{Attributes:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.9cm}|L{3.5cm}|L{2.1cm}|L{\dimexpr\textwidth-9.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
@@ -921,7 +924,7 @@
 \end{longtable}}
 \addtocounter{table}{-1}
 
-\Needspace{5\baselineskip}\textbf{Methods:}
+\Needspace{8\baselineskip}\textbf{Methods:}
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{|L{3.5cm}|L{3.1cm}|L{2.5cm}|L{2.1cm}|L{\dimexpr\textwidth-11.2cm-10\tabcolsep-6\arrayrulewidth\relax}|}

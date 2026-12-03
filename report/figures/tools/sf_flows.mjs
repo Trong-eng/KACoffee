@@ -3,9 +3,9 @@ import { Diagram } from "./lib.mjs";
 
 const W = 210, H = 50;
 const SCREEN = "rounded=0;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.5;fontSize=14;fontFamily=Helvetica;";
-const NOTE = "text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=13;fontFamily=Helvetica;fontColor=#444444;";
+const NOTE = "text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#444444;";
 const GROUP = "rounded=0;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#999999;dashed=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fontSize=13;fontStyle=2;fontFamily=Helvetica;fontColor=#444444;";
-const ES = "fontSize=13";
+const ES = "fontSize=14";
 
 class Flow extends Diagram {
   screen(id, name, cls, x, y) { this.vertex(id, `${name}\n(${cls})`, x, y, W, H, SCREEN); }
@@ -36,17 +36,19 @@ function customer() {
   d.go("menu", "opt", [[C[1] + W, m], [C[2], m]], "Choose");
   d.go("opt", "cart", [[cx(2), H], [cx(2), R4[1]]], "Add to Cart");
   d.go("home", "reg", [[cx(0), H], [cx(0), R4[1]]], "Register");
+  d.go("home", "login", [[cx(0) + 70, H], [cx(0) + 70, 100], [cx(1), 100], [cx(1), R4[1]]], "Log In", { lx: 0.6 });
   d.go("cart", "login", [[C[2], R4[1] + m], [C[1] + W, R4[1] + m]], "Not signed in");
   d.go("cart", "chk", [[cx(2), R4[1] + H], [cx(2), R4[2]]], "Checkout");
-  d.go("login", "chk", [[cx(1) + 40, R4[1] + H], [cx(1) + 40, R4[2] + m], [C[2], R4[2] + m]], "Log In (checkout)", { lx: 0.35 });
-  d.go("login", "prof", [[cx(1) - 40, R4[1] + H], [cx(1) - 40, R4[2] + m], [C[0] + W, R4[2] + m]], "Log In", { lx: 0.35 });
-  d.go("reg", "prof", [[cx(0), R4[1] + H], [cx(0), R4[2]]], "Registered");
+  // UC006: a customer always lands in the member area (My Profile)
+  d.go("login", "prof", [[cx(1), R4[1] + H], [cx(1), R4[2] + m], [C[0] + W, R4[2] + m]], "Log In", { lx: 0.3 });
+  // UC001 step 8: after registration the account summary opens
+  d.go("reg", "mem", [[C[0], R4[1] + m], [-50, R4[1] + m], [-50, R4[3] + m], [C[0], R4[3] + m]], "Registered", { lx: 0.5 });
   d.go("chk", "det", [[cx(2), R4[2] + H], [cx(2), R4[3]]], "Place Order");
   d.go("prof", "mem", [[cx(0) - 40, R4[2] + H], [cx(0) - 40, R4[3]]], "Membership");
   d.go("prof", "hist", [[cx(0) + 60, R4[2] + H], [cx(0) + 60, 375], [cx(1), 375], [cx(1), R4[3]]], "My Orders");
   d.go("hist", "det", [[C[1] + W, R4[3] + m], [C[2], R4[3] + m]], "View");
-  d.note("The header (V_AppHeader) of every signed-in screen offers Cart, Alerts (opens V_MembershipPage with V_NotificationPanel), Account and Log Out, which ends the session and returns to V_HomePage. Order Details offers Cancel Order while the order is Preparing.",
-    0, 525, C[2] + W, 60);
+  d.note("The header (V_AppHeader) of every signed-in screen offers Cart, Alerts (opens V_MembershipPage with V_NotificationPanel), Account (opens V_ProfilePage) and Log Out, which ends the session and returns to V_HomePage; a customer who signed in from the cart returns to it through Cart. Order Details offers Cancel Order while the order is Preparing.",
+    -50, 525, C[2] + W + 50, 80);
   return d;
 }
 
@@ -101,7 +103,7 @@ function admin() {
     const ty = ys[i] + H / 2;
     d.go("dash", `s${i}`, [[C[1] + W, dy + H / 2], [trunk, dy + H / 2], [trunk, ty], [TX, ty]], "");
   });
-  d.note("Sidebar menu", C[1] + W + 6, dy, 100, 20);
+  d.note("Sidebar menu", C[1] + W + 6, dy, 104, 20);
   d.note("Every administration screen shows the same sidebar and header, so any listed screen can be opened from any other; Log Out returns to the sign-in page.", 0, dy + 90, 400, 60);
   return d;
 }

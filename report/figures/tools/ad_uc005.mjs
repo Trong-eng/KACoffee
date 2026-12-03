@@ -4,7 +4,7 @@ import { Activity } from "./lib.mjs";
 export default function () {
   const d = new Activity("AD-UC005", {
     title: "Update Delivery Status",
-    pre: "The Shipper is signed in; the delivery is assigned to this shipper.",
+    pre: "The Shipper is signed in.",
     post: "Delivered: the order is completed and paid and member points are credited once. Failed: the order stays ready for reassignment.",
     lanes: ["Shipper", "KACoffee System"],
     laneWs: [290, 480],
@@ -17,22 +17,23 @@ export default function () {
   d.action("list", "Display assigned deliveries with address and items", S, 1, { w: 200, h: 50, dx: M });
   d.decision("dE", S, 2, { dx: M });
   d.end("e0", S, 2, { dx: M + 100 });
-  d.action("pick", "Collect the order and confirm pickup", H, 3);
-  d.action("sp", "Set picked up; record time and history", S, 3, { w: 200, dx: M });
-  d.action("start", "Confirm the start of the delivery", H, 4);
-  d.action("sd", "Set delivering; record time and history", S, 4, { w: 200, dx: M });
+  d.action("pick", "Collect the order and confirm pickup", H, 3, { w: 224 });
+  d.action("sp", "Check assignment and status; set picked up; record time and history", S, 3, { w: 220, h: 50, dx: M });
+  d.action("start", "Confirm the start of the delivery", H, 4, { w: 210 });
+  d.action("sd", "Check assignment and status; set delivering; record time and history", S, 4, { w: 220, h: 50, dx: M });
   d.decision("dO", H, 5);
-  d.action("hand", "Hand over, collect payment and confirm success", H, 6, { w: 190, h: 50 });
-  d.action("ok", "Set delivery delivered; set order completed and paid", S, 6, { w: 200, h: 50, dx: M });
+  d.action("hand", "Hand over, collect payment and confirm success", H, 6, { w: 200, h: 50 });
+  d.action("ok", "Check assignment and status; set delivery delivered and order completed and paid", S, 6, { w: 220, h: 54, dx: M });
   d.decision("dP", S, 7, { dx: M });
-  d.action("pts", "Award loyalty points; upgrade rank if reached", S, 8, { w: 200, h: 50, dx: M });
+  d.action("pts", "Award loyalty points; upgrade rank if reached", S, 8, { w: 230, h: 50, dx: M });
   d.decision("mP", S, 9, { dx: M });
   d.action("show", "Display the updated delivery", S, 10, { w: 200, dx: M });
   d.end("e1", S, 11, { dx: M });
-  d.action("fail", "Enter the failure reason and report a failed delivery", H, 8, { w: 190, h: 50 });
+  d.action("fail", "Enter the failure reason and report a failed delivery", H, 8, { w: 224, h: 50 });
   d.action("sf", "Set delivery failed; keep order ready; notify member", S, 8, { w: 170, h: 54, dx: F });
   d.end("e2", S, 9.3, { dx: F });
-  d.comment("n1", "A failure can also be reported before pickup or before the delivery starts (alternative flow A3).", H, 10.2, { w: 200, h: 62 });
+  d.comment("n1", "A3: a failure can also be reported before pickup or before the delivery starts.\nA2: the Shipper may also start the delivery without confirming pickup, or confirm success without starting the delivery.", H, 10.5, { w: 220, h: 100 });
+  d.comment("n2", "E1: an update of a delivery that is not assigned to this shipper is refused and the use case ends.\nE2: an action that the current status does not allow is rejected; the delivery keeps its status.", S, 10.8, { w: 205, h: 112, dx: F });
 
   const hx = d.cx(H), sx = d.cx(S, M);
   d.flow("s", "open");
@@ -56,5 +57,5 @@ export default function () {
   d.flow("fail", "sf", "r", "l");
   d.flow("sf", "e2");
   d.flow("n1", "fail", "t", "b", { endArrow: "none", dashed: true });
-  return d.finish(12);
+  return d.finish(13);
 }

@@ -5,22 +5,22 @@
 
 KACoffee keeps its persistent data in a MySQL relational database. A relational database suits the system because its data is highly structured and strongly linked: every order refers to a branch, a customer, products and possibly a discount code and a delivery, and these links must stay consistent when several staff members, shippers and customers work at the same time. Only the entity objects are stored; the View and Controller objects keep no data between requests.
 
-Each Model class is mapped to one table, and each attribute with a simple type to one column. Associations are mapped to foreign keys on the ``many'' side; a one-to-one association, such as an order and its delivery, is a foreign key with a unique constraint. The many-to-many association between discount codes and the membership ranks allowed to use them is stored in the association table \textbf{discount\_\allowbreak rank\_\allowbreak eligibilities}. The actor hierarchy of the use case model (Customer and the Employee roles) is not stored as an inheritance hierarchy: customers and employees sign in differently and have different data, so they are kept in two tables, and the role of an employee is a reference to the \textbf{roles} table.
+Each Model class is mapped to one table, and each attribute with a simple type to one column. Associations are mapped to foreign keys on the ``many'' side; a one-to-one association, such as an order and its delivery, is a foreign key with a unique constraint. The many-to-many association between discount codes and the membership ranks allowed to use them is stored in the association table \textbf{discount\_\allowbreak rank\_\allowbreak eligibilities}. The actor hierarchy of the use case model (Customer and the Employee roles) is not stored as an inheritance hierarchy: customers and employees sign in differently and have different data, so they are kept in two tables, and the role of an employee is a reference to the \textbf{roles} table. A few references are deliberately not foreign keys: the role code of a role target policy refers to the code of a role by value; the branch of an audit log entry has no foreign key, so that the log stays independent of the branch records it describes; and the actor type and identifier pairs of the refresh tokens, the audit log and the order status history can point either to a customer or to an employee, which a single foreign key cannot express.
 
 Two design choices protect the history of the data. First, an order line keeps a copy (snapshot) of the product name, type and unit price at the time of ordering, and an order keeps the code of the discount it used, so that later changes to the catalogue or the promotions do not change past orders. Second, every change of an order or delivery status is added to a history table instead of overwriting the previous one. Unique keys enforce two rules of the business: an order earns loyalty points at most once (\textbf{customer\_point\_ledger}.order\_id) and has at most one delivery (\textbf{deliveries}.order\_id).
 
-The database has 23 tables (Table~\ref{tab:db-tables}). Figures~\ref{fig:er-customers} to~\ref{fig:er-administration} show them in three subject areas, using crow's foot notation; a dashed box is a table of another area that a foreign key points to.
-
-\diagram[0.78]{ER-Customers}{Entity-relationship diagram: customers, membership and discounts}{fig:er-customers}{0.95}
-
-\diagram[0.82]{ER-Orders}{Entity-relationship diagram: catalogue, orders and deliveries}{fig:er-orders}{1.0}
-
-\diagram[0.7]{ER-Administration}{Entity-relationship diagram: branches, employees and administration}{fig:er-administration}{1.0}
+The database has 23 tables (Table~\ref{tab:db-tables}). Figures~\ref{fig:er-customers} to~\ref{fig:er-administration} after the table show them in three subject areas, using crow's foot notation; a dashed box is a table of another area that a foreign key points to.
 
 \input{tables/design/db_list}
 
+\diagram[0.78]{ER-Customers}{Entity-relationship diagram: customers, membership and discounts}{fig:er-customers}{0.95}
+
+\diagram[0.9]{ER-Orders}{Entity-relationship diagram: catalogue, orders and deliveries}{fig:er-orders}{1.0}
+
+\diagram[0.7]{ER-Administration}{Entity-relationship diagram: branches, employees and administration}{fig:er-administration}{1.0}
+
 \subsubsection{Detailed Data Storage Design}
 
-For each table, the following tables give the fields, their SQL datatypes, whether a field may be empty (Nullable) and its constraints. Every table has an auto-incremented integer primary key \texttt{id}. ``Indexed'' marks a field with an index for fast searches, such as the phone number of a customer or the status of an order.
+For each table, the following tables give the fields, their SQL datatypes, whether a field may be empty (Nullable) and its constraints. Every table has an auto-incremented integer primary key \texttt{id}. ``Indexed'' marks a field with an index for fast searches, such as the phone number of a customer or the status of an order. The defaults are set by the application when a row is inserted, and ``Set on update'' fields are refreshed by the application on every change.
 
 \input{tables/design/db_detail}

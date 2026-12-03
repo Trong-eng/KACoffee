@@ -1,13 +1,14 @@
 \begin{usecase}{UC007}{Log Out}
 \ucrow{Actor}{User (abstract; performed by a Customer or an Employee: Staff, Shipper, Manager or Admin)}
-\ucrow{Usage}{End the user's current session on the browser.}
+\ucrow{Usage}{End the user's current session so that its tokens can no longer be used to access the system.}
 \ucrow{Activation Event}{The user selects ``Log Out''.}
 \ucrow{Preconditions}{The user is signed in.}
 \ucflowhead
 \ucstep{1}{User}{Select ``Log Out''.}
-\ucstep{2}{System}{Remove the stored tokens and profile from the browser.}
-\ucstep{3}{System}{Show the signed-out header; a protected page redirects to the sign-in page of its portal.}
+\ucstep{2}{System}{Revoke the refresh token of the session.}
+\ucstep{3}{System}{Remove the stored tokens and profile from the browser.}
+\ucstep{4}{System}{Show the signed-out header; a protected page redirects to the sign-in page of its portal.}
 \ucflowend
-\ucrow{Postconditions}{The session is ended on the browser; protected screens require signing in again (UC006).}
-\ucrow{Business Rules}{The backend also offers a logout endpoint that revokes the refresh token so that it can no longer obtain new access tokens; the current web interface ends the session locally and does not call it.}
+\ucrow{Postconditions}{The refresh token of the session is revoked and can no longer obtain new access tokens; the session is ended on the browser and protected screens require signing in again (UC006).}
+\ucrow{Business Rules}{Logging out ends only the current session; sessions of the same user on other browsers stay valid. A revoked refresh token is never accepted again. Access tokens are short-lived (60 minutes by default) and refresh tokens expire after 14 days unless they are revoked earlier.}
 \end{usecase}

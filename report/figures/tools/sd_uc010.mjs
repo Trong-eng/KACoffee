@@ -23,15 +23,15 @@ export default function () {
   s.call("st", "ui", "submit(exchangeData)");
   s.call("ui", "ctl", "processExchange(request)");
   s.self("ctl", "checkMultipleOfFive(bottles)");
-  s.callRet("ctl", "pr", "find(productId)", "product");
+  s.callRet("ctl", "pr", "find(productId)", "product | null");
   s.opt("phone number entered", () => s.callRet("ctl", "cus", "findActiveByPhone(phone)", "customer | null"));
   s.alt(
-    ["invalid quantity, product or member", () => {
+    ["invalid quantity,\nproduct or member", () => {
       s.ret("ctl", "ui", "error: reason", { end: false });
       s.ret("ui", "st", "show reason", { end: false });
     }],
     ["exchange valid", () => {
-      s.self("ctl", "reward = bottles / 5");
+      s.self("ctl", "calculateReward(bottles)");
       s.callRet("ctl", "bx", "create(branch, staff, member, reward)", "exchange");
       s.callRet("ctl", "aud", "record(exchange)", "entry");
       s.ret("ctl", "ui", "exchange");
