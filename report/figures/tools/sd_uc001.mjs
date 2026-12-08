@@ -26,7 +26,7 @@ export default function () {
       s.call("ui", "ctl", "register(registrationData)");
       s.self("ctl", "validateLengths(data)");
       s.alt(
-        ["a value is too short or too long", () => {
+        ["a length is invalid", () => {
           s.ret("ctl", "ui", "validation errors", { end: false });
           s.ret("ui", "g", "show field errors", { end: false });
         }],
@@ -41,6 +41,7 @@ export default function () {
               s.callRet("ctl", "rank", "getDefaultRank()", "New rank");
               s.callRet("ctl", "cus", "create(data, rank, 0 points)", "customer");
               s.callRet("ctl", "ntf", "createWelcome(customer)", "notification");
+              s.self("ctl", "issueTokens(customer)");
               s.callRet("ctl", "tok", "store(refreshTokenHash, actor)", "stored");
               s.ret("ctl", "ui", "access + refresh tokens");
               s.self("ui", "saveSession(tokens)");

@@ -14,6 +14,7 @@ export default function () {
       { id: "aud", kind: "entity", name: "AuditLog" },
     ],
     gaps: 60,
+    compact: true,
   });
   s.call("st", "ui", "openOrderStatus()");
   s.call("ui", "ctl", "listOrders()");
@@ -23,6 +24,7 @@ export default function () {
   s.call("st", "ui", "changeStatus(order, newStatus)");
   s.call("ui", "ctl", "updateStatus(orderId, newStatus)");
   s.callRet("ctl", "ord", "find(orderId)", "order");
+  s.self("ctl", "ensureSameBranch(branchId)");
   s.self("ctl", "checkTransition(from, to)");
   s.alt(
     ["order of another branch", () => {

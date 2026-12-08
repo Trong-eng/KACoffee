@@ -72,7 +72,7 @@ function profile() {
 
 function orderHistory() {
   const wf = new Wireframe("WF-OrderHistoryPage", { title: "KACoffee – My Orders", h: 426 });
-  customerBar(wf, -1);
+  customerBar(wf, -1, "Cart (0)");
   accountMenu(wf, 2, 316);
   wf.heading(220, 86, 400, "My Orders", 18);
   wf.table(220, 122, [["Order no.", 104], ["Date", 82], ["Method", 70], ["Status", 86], ["Total", 72], ["", 102]], [
@@ -89,7 +89,7 @@ function orderHistory() {
 
 function orderDetail() {
   const wf = new Wireframe("WF-OrderDetailPage", { title: "KACoffee – Order Details", h: 650 });
-  customerBar(wf, -1);
+  customerBar(wf, -1, "Cart (0)");
   accountMenu(wf, 2, 540);
   wf.heading(220, 86, 400, "Order KA-0012", 18);
   // status progress
@@ -121,7 +121,7 @@ function orderDetail() {
 
 function membership() {
   const wf = new Wireframe("WF-MembershipPage", { title: "KACoffee – Membership & Points", h: 700 });
-  customerBar(wf, -1);
+  customerBar(wf, -1, "Cart (0)");
   accountMenu(wf, 1, 590);
   wf.heading(220, 86, 400, "Membership & Points", 18);
   let y = wf.panel(220, 120, 516, 120, "Current rank: Silver");

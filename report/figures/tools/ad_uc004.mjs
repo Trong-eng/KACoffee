@@ -4,7 +4,7 @@ import { Activity } from "./lib.mjs";
 export default function () {
   const d = new Activity("AD-UC004", {
     title: "Create Discount Code",
-    pre: "The Admin is signed in with the admin role.",
+    pre: "The Admin is signed in with the admin role. The membership ranks exist (needed to restrict a code by rank).",
     post: "A new active discount code exists with zero or more eligible ranks.",
     lanes: ["Admin", "KACoffee System"],
     laneWs: [330, 300],

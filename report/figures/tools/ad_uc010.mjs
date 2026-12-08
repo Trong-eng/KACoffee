@@ -6,7 +6,7 @@ import { Activity } from "./lib.mjs";
 export default function () {
   const d = new Activity("AD-UC010", {
     title: "Process Bottle Exchange",
-    pre: "Staff is signed in and assigned to a branch; an active bottled product exists.",
+    pre: "Staff is signed in and assigned to a branch. At least one active bottled product exists.",
     post: "An exchange record exists for the branch with the reward quantity and the member, if identified; an audit log entry is stored.",
     lanes: ["Staff", "Store Customer", "KACoffee System"],
     laneWs: [300, 200, 290],

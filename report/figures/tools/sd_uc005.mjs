@@ -14,6 +14,8 @@ export default function () {
       { id: "aud", kind: "entity", name: "AuditLog" },
     ],
     gaps: 60,
+    compact: true,
+    alignGuards: true,
   });
   s.call("sh", "ui", "openDeliveries()");
   s.call("ui", "ctl", "listAssigned()");
@@ -21,20 +23,25 @@ export default function () {
   s.ret("ctl", "ui", "deliveries");
   s.ret("ui", "sh", "assigned deliveries");
   // A1: with no assigned delivery the shipper only sees the empty list.
-  // The loop guard is tested before each pass; E1 (no longer assigned) and a
-  // delivered or failed delivery end it, E2 lets the shipper choose again.
-  s.opt("deliveries assigned", () => s.loop("delivery assigned to this shipper\nand not yet delivered or failed", () => {
+  // The loop guard is tested before each pass; a delivered or failed delivery
+  // ends it, E1 (not assigned) breaks out of it and ends the use case, and
+  // E2 lets the shipper choose another action.
+  s.opt("deliveries assigned", () => s.loop("an assigned delivery is not\nyet delivered or failed", () => {
     s.call("sh", "ui", "act(delivery, action, reason)");
     s.alt(
       ["action is failed and\nthe reason is empty", () => {
         s.ret("ui", "sh", "ask for a reason", { end: false });
       }],
-      ["otherwise", () => {
+      ["else", () => {
         s.call("ui", "ctl", "updateDelivery(id, action, reason)");
         s.callRet("ctl", "del", "find(deliveryId)", "delivery");
+        s.brk("not assigned to this shipper", () => {
+          s.ret("ctl", "ui", "error: access denied", { end: false });
+          s.ret("ui", "sh", "show error", { end: false });
+        });
         s.alt(
-          ["not assigned to this shipper\nor action not allowed", () => {
-            s.ret("ctl", "ui", "error: reason", { end: false });
+          ["action not allowed\nfrom the current status", () => {
+            s.ret("ctl", "ui", "error: invalid action", { end: false });
             s.ret("ui", "sh", "show error", { end: false });
           }],
           ["action allowed", () => {

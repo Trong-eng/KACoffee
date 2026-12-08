@@ -21,7 +21,7 @@ export default function () {
   s.ret("ui", "a", "code list, creation form");
   s.call("a", "ui", "submit(codeData)");
   s.call("ui", "ctl", "createCode(codeData)");
-  s.self("ctl", "normaliseAndValidate()");
+  s.self("ctl", "normaliseAndValidate(codeData)");
   s.alt(
     ["values invalid", () => {
       s.ret("ctl", "ui", "validation errors", { end: false });

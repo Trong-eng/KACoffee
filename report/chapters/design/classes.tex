@@ -1,7 +1,7 @@
 \clearpage
 \subsection{Class Specification Design}\label{sec:class-spec}
 
-This section specifies every design class: its purpose, its attributes and its methods. All attributes are private and are read or changed only through the methods of the class. Public methods are called by other classes; private methods are internal steps of a public method. Datatypes are written as in the implementation: \texttt{int}, \texttt{string}, \texttt{boolean}, \texttt{datetime}, \texttt{List<T>} for a list of objects of type \texttt{T}, and \texttt{T | null} for a value that may be missing. Types such as \texttt{OrderRequest} or \texttt{ProfileData} are the data structures sent between the View and the Controller; for example, \texttt{LoginResult} holds the tokens and the profile returned at sign-in, \texttt{AppliedDiscount} holds the discount amount or the reason a code is refused, \texttt{DiscountPageData} holds the discount codes and the ranks to choose from, and \texttt{TargetPolicies} holds the role and the branch target policies.
+This section specifies every design class: its purpose, its attributes and its methods. All attributes are private and are read or changed only through the methods of the class. Public methods are called by other classes; private methods are internal steps of a public method. Datatypes are written as in the implementation: \texttt{int}, \texttt{string}, \texttt{boolean}, \texttt{datetime}, \texttt{List<T>} for a list of objects of type \texttt{T}, and \texttt{T | null} for a value that may be missing. Types such as \texttt{OrderRequest} or \texttt{ProfileData} are the data structures sent between the View and the Controller; for example, \texttt{LoginResult} holds the tokens and the profile returned at sign-in, \texttt{AppliedDiscount} holds the discount amount or the reason a code is refused, \texttt{DiscountPageData} holds the discount codes and the ranks to choose from, and \texttt{TargetPolicies} holds the role and the branch target policies. A View type that has the name of an entity, such as \texttt{Product}, \texttt{Order} or \texttt{Delivery}, is the JSON form of the matching Model object (\texttt{M\_Product}, \texttt{M\_Order}, \texttt{M\_Delivery}) that the Controller sends to the View.
 
 \subsubsection{Model Package}
 
@@ -15,6 +15,6 @@ The attributes of a Model class are the columns of its table (Section~\ref{sec:d
 \input{tables/design/classes_view}
 
 \clearpage
-\subsubsection{Controller Package}
+\subsubsection{Control Package}
 
 \input{tables/design/classes_control}

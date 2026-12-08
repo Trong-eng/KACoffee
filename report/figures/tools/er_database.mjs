@@ -23,6 +23,10 @@ export const AREAS = [
       "audit_logs", "system_settings"], cols: 4, rows: 3, seed: 9 },
 ];
 
+// Compositions drawn 1..* in CD-Model: an order has at least one line and one
+// status entry, a delivery at least one status entry (written when it is created).
+const ONE_OR_MANY = new Set(["order_items.order_id", "order_status_history.order_id", "delivery_status_history.delivery_id"]);
+
 function areaDiagram({ name, tables, cols, rows, seed }) {
   const d = new Diagram(name);
   // foreign keys of the area's tables; targets outside the area become stubs
@@ -39,7 +43,7 @@ function areaDiagram({ name, tables, cols, rows, seed }) {
   for (const t of stubs) erTable(d, t, { table: t }, pos[t].x + 10, pos[t].y + 10, pos[t].w, pos[t].h, { stub: true });
   for (const l of links) {
     // child end: many (or zero-or-one for a unique key); parent end: one (zero-or-one if the key is optional)
-    const child = l.col.unique ? "ERzeroToOne" : "ERzeroToMany";
+    const child = l.col.unique ? "ERzeroToOne" : ONE_OR_MANY.has(`${l.from}.${l.col.name}`) ? "ERoneToMany" : "ERzeroToMany";
     const parent = l.col.nullable ? "ERzeroToOne" : "ERmandOne";
     const pts = route(d, l.from, l.to);
     d.edge(l.from, l.to, pts, { endArrow: "none", endFill: 0, kind: "assoc",

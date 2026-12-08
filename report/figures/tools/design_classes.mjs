@@ -357,7 +357,7 @@ export const VIEW = {
       ["openRegistration()", "None", "None", pub, "Shows the empty form."],
       ["submit(registrationData)", "registrationData: RegistrationData", "None", pub, "Sends the form to the controller."],
       ["checkRequiredFields()", "None", "boolean", pri, "Checks that the required fields are filled before sending."],
-      ["saveSession(tokens)", "tokens: Tokens", "None", pri, "Stores the tokens and opens the member area."],
+      ["saveSession(tokens)", "tokens: Tokens", "None", pri, "Hands the tokens and profile to the session controller and opens the work area."],
     ],
   },
   V_LoginForm: {
@@ -367,7 +367,7 @@ export const VIEW = {
     methods: [
       ["openSignIn(portal)", "portal: string", "None", pub, "Shows the form of the portal."],
       ["submit(credentials)", "credentials: Credentials", "None", pub, "Sends the credentials to the controller."],
-      ["saveSession(tokens, profile)", "tokens: Tokens, profile: Profile", "None", pri, "Stores the session and opens the work area of the role."],
+      ["saveSession(tokens, profile)", "tokens: Tokens, profile: Profile", "None", pri, "Hands the tokens and profile to the session controller and opens the work area."],
     ],
   },
   V_AppHeader: {
@@ -599,14 +599,17 @@ export const CONTROL = {
     methods: [
       ["register(registrationData)", "registrationData: RegistrationData", "Tokens", pub, "Validates, rejects a registered phone, creates the customer with the New rank, sends the welcome notification and issues tokens."],
       ["validateLengths(data)", "data: RegistrationData", "List<string>", pri, "Returns the validation errors."],
+      ["issueTokens(customer)", "customer: M_Customer", "Tokens", pri, "Creates an access token (1 hour) and stores a refresh token (14 days) for the new customer."],
     ],
   },
   C_LoginController: {
-    group: "account", ucs: ["UC006"],
-    desc: "Authenticates customers and employees and issues tokens.",
+    group: "account", ucs: ["UC006", "UC007"],
+    desc: "Authenticates customers and employees, issues and renews tokens and revokes them at log-out.",
     attrs: [["tokenService", "TokenService", "Creates signed access and refresh tokens."]],
     methods: [
       ["logIn(portal, credentials)", "portal: string, credentials: Credentials", "LoginResult", pub, "Finds the active account of the portal, verifies the password and issues tokens with the role."],
+      ["logOut(refreshToken)", "refreshToken: string", "None", pub, "Finds the stored token with M\\_RefreshToken.findValid and revokes it."],
+      ["refresh(refreshToken)", "refreshToken: string", "Tokens", pub, "Issues a new access token if the refresh token is valid."],
       ["verifyPassword(password, hash)", "password: string, hash: string", "boolean", pri, "Compares the password with the stored hash."],
       ["issueTokens(actor)", "actor: M_Customer | M_Employee", "Tokens", pri, "Creates an access token (1 hour) and stores a refresh token (14 days)."],
     ],
@@ -616,8 +619,9 @@ export const CONTROL = {
     desc: "Runs in the browser: keeps the session (tokens and profile) of the signed-in user, renews the access token and ends the session.",
     attrs: [["tokens", "Tokens", "Stored access and refresh tokens."], ["profile", "Profile", "Signed-in user and role."]],
     methods: [
-      ["logOut()", "None", "None", pub, "Asks the server to revoke the refresh token of the session, then clears the local session."],
-      ["refresh(refreshToken)", "refreshToken: string", "Tokens", pub, "Obtains a new access token with a valid refresh token."],
+      ["startSession(tokens, profile)", "tokens: Tokens, profile: Profile", "None", pub, "Keeps the tokens and profile of the signed-in user."],
+      ["logOut()", "None", "None", pub, "Calls C\\_LoginController.logOut on the server with the refresh token of the session, then clears the local session."],
+      ["refresh(refreshToken)", "refreshToken: string", "Tokens", pub, "Calls C\\_LoginController.refresh on the server to obtain a new access token."],
       ["clearTokensAndProfile()", "None", "None", pri, "Removes the tokens and profile from the browser."],
     ],
   },
@@ -905,7 +909,7 @@ export const ANALYSIS_MAP = [
   ["SessionController", "C_SessionController"],
   ["PlaceOrderController", "C_PlaceOrderController"],
   ["StaffOrderController", "C_StaffOrderController"],
-  ["OrderStatusController", "C_OrderStatusController"],
+  ["OrderStatusController", "C_OrderStatusController, C_AccessGuard"],
   ["BottleExchangeController", "C_BottleExchangeController"],
   ["DeliveryStatusController", "C_DeliveryStatusController"],
   ["AssignDeliveryController", "C_AssignDeliveryController"],

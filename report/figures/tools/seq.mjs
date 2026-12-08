@@ -38,7 +38,11 @@ const r = (v) => Math.round(v * 100) / 100;
 export class Sequence {
   static gapOverride = {};
   // parts: [{id, kind: actor|boundary|control|entity, name}], gaps: distances between lifelines
-  constructor(name, { title, parts, gaps, left = 60, gate = 0, number = false }) {
+  constructor(name, { title, parts, gaps, left = 60, gate = 0, number = false, alignGuards = false, compact = false }) {
+    // compact: less space below each message, for the tallest diagrams
+    this.after = compact ? 6 : 9;
+    // alignGuards: separator guards start after the tag too, like the first guard
+    this.alignGuards = alignGuards;
     this.gate = gate;
     this.name = name;
     this.title = title;
@@ -146,7 +150,7 @@ export class Sequence {
     this.arrow("call", x1, x2, y, this.num(label), from, to, opts);
     this.touch(c - BAR / 2 - 2, c + BAR / 2 + 2);
     p.open.push({ y0: y, c });
-    this.y = y + 9;
+    this.y = y + this.after;
     return this;
   }
   // reply; ends the activation of `from` unless end === false
@@ -158,7 +162,7 @@ export class Sequence {
     const x2 = this.edgeX(to, -dir);
     this.arrow("ret", x1, x2, y, label, from, to, { at });
     if (end) this.close(from, y);
-    this.y = y + 9;
+    this.y = y + this.after;
     return this;
   }
   close(id, y) {
@@ -177,7 +181,7 @@ export class Sequence {
     const y = this.y + this.rowFor(label) + 2;
     const dir = Math.sign(this.P(to).x - this.P(from).x);
     this.arrow(opts.dashed ? "ret" : "call", this.edgeX(from, dir), this.edgeX(to, -dir), y, opts.plain ? label : this.num(label), from, to, opts);
-    this.y = y + 9;
+    this.y = y + this.after;
     return this;
   }
   // self call with a short nested activation; label to the right of the loop
@@ -194,7 +198,7 @@ export class Sequence {
     this.text("msg", this.num(label), xr + 30, y + 8, "west", id2);
     this.labels.push({ self: id, w: textW(label) });
     p.bars.push({ c, y0: y2 - 4, y1: y2 + 10 });
-    this.y = y2 + 16;
+    this.y = y2 + this.after + 7;
     return this;
   }
   // message from the diagram frame (gate) to a part, and the reply back to the gate
@@ -205,7 +209,7 @@ export class Sequence {
     const x1 = this.gateX();
     this.arrow("call", x1, c - BAR / 2, y, this.num(label), null, to, { at: opts.at ?? (x1 + c - BAR / 2) / 2 });
     p.open.push({ y0: y, c });
-    this.y = y + 9;
+    this.y = y + this.after;
     return this;
   }
   gateRet(from, label, { end = true } = {}) {
@@ -213,7 +217,7 @@ export class Sequence {
     const x1 = this.edgeX(from, -1), x2 = this.gateX();
     this.arrow("ret", x1, x2, y, label, from, null, { at: (x1 + x2) / 2 });
     if (end) this.close(from, y);
-    this.y = y + 9;
+    this.y = y + this.after;
     return this;
   }
   gateX() { return this.left - this.gate; }
@@ -294,7 +298,7 @@ export class Sequence {
     for (const g of f.guards) {
       const gl = g.text.split("\n");
       const w = Math.max(...gl.map((l) => textW(l))) + 3;
-      let x = g.sep ? f.x0 + 6 : f.x0 + tagW + 6;
+      let x = g.sep && !this.alignGuards ? f.x0 + 6 : f.x0 + tagW + 6;
       for (let n = 0; n < 10; n++) {
         const b = barHit(x, x + w, g.y, g.y + LINE * gl.length + 2);
         if (!b) break;
@@ -314,6 +318,8 @@ export class Sequence {
   alt(...operands) { return this.frag("alt", operands); }
   opt(guard, body) { return this.frag("opt", [[guard, body]]); }
   loop(guard, body) { return this.frag("loop", [[guard, body]]); }
+  // break: the operand runs instead of the rest of the enclosing fragment
+  brk(guard, body) { return this.frag("break", [[guard, body]]); }
   // interaction use covering the given parts
   ref(label, ids) {
     const xs = ids.map((i) => this.P(i).x);

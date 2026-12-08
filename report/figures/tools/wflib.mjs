@@ -181,7 +181,8 @@ export class Wireframe extends Diagram {
 // visitors and customers see the same links; the brand returns to the homepage
 export const PUBLIC_LINKS = ["Menu", "Promotions", "About", "Contact"];
 export function guestBar(wf, active = -1) { return wf.navbar(26, "KACoffee", PUBLIC_LINKS, ["Cart (4)", "Log In", "Register"], active); }
-export function customerBar(wf, active = -1) { return wf.navbar(26, "KACoffee", PUBLIC_LINKS, ["Cart (4)", "Alerts (3)", "Account", "Log Out"], active); }
+// cart: header cart label; "Cart (0)" once the order is placed and the cart emptied (UC002)
+export function customerBar(wf, active = -1, cart = "Cart (4)") { return wf.navbar(26, "KACoffee", PUBLIC_LINKS, [cart, "Alerts (3)", "Account", "Log Out"], active); }
 export const STAFF_MENU = ["Order Status", "New Order (POS)", "Bottle Exchange"];
 export const MANAGER_MENU = ["Dashboard", "Deliveries", "Employees", "Audit Log"];
 export const ADMIN_MENU = ["Dashboard", "Deliveries", "Employees", "Audit Log", "Branches", "Targets",

@@ -11,10 +11,10 @@
 \ucstep{5}{System}{Update the line items and the running subtotal.}
 \ucstep{6}{Staff}{Ask whether the customer is a member; if so, enter the member's phone number and look it up.}
 \ucstep{7}{System}{Extension point \emph{Look Up Member} (UC021): display the member's name, membership rank and current points.}
-\ucstep{8}{Staff}{Enter the recipient information, the fulfilment method and, if provided, a discount code.}
+\ucstep{8}{Staff}{Enter the recipient information, the fulfilment method and, for delivery, the delivery address, and, if provided, a discount code.}
 \ucstep{9}{Staff}{Confirm the order.}
 \ucstep{10}{System}{Validate the products, the recipient and delivery data and the member; at the extension point \emph{Apply Discount Code} (UC016), validate the code, if any; then calculate the official total.}
-\ucstep{11}{System}{Record the order in the staff member's branch (source in-store or phone, status preparing, payment unpaid) with the creating employee, the items, the status history and the discount usage, if any.}
+\ucstep{11}{System}{Record the order in the staff member's branch (source in-store or phone, status preparing, payment unpaid) with the creating employee, the items, the status history and the discount usage, if any, and write an audit log entry with the acting employee.}
 \ucstep{12}{System}{Display the created order with the server-calculated discount and total.}
 \ucflowend
 \ucalthead

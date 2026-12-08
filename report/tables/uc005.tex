@@ -11,16 +11,16 @@
 \ucstep{5}{Shipper}{Confirm the start of the delivery.}
 \ucstep{6}{System}{Check the assignment and status, set the delivery to delivering and record the time and status history.}
 \ucstep{7}{Shipper}{Hand over the order, collect the offline payment and confirm successful delivery.}
-\ucstep{8}{System}{Check the assignment and status, set the delivery to delivered, set the related order to completed and its payment to paid, and record the status history.}
+\ucstep{8}{System}{Check the assignment and status, set the delivery to delivered, set the related order to completed and its payment to paid, and record the status history and an audit log entry.}
 \ucstep{9}{System}{If the order belongs to a member and no points have been awarded yet, credit the points and upgrade the membership rank when a threshold is reached.}
 \ucstep{10}{System}{Display the updated delivery.}
 \ucflowend
 \ucalthead
 \ucalt{A1}{2}{No assigned deliveries.}{The system shows an empty list and the use case ends.}
 \ucalt{A2}{3, 5}{Shortened path.}{The system also accepts starting the delivery directly from assigned (step 5) and confirming success directly from picked up (step 7).}
-\ucalt{A3}{3, 5 or 7}{The order cannot be delivered, e.g. the customer is absent or the address is wrong.}{The Shipper enters a failure reason and reports a failed delivery. The system sets the delivery to failed, keeps the order in the ready status, records the reason in the delivery history and notifies the member, if any. The use case ends; reassignment is handled in UC009.}
+\ucalt{A3}{3, 5 or 7}{The order cannot be delivered, e.g. the customer is absent or the address is wrong.}{The Shipper enters a failure reason and reports a failed delivery. The system sets the delivery to failed, keeps the order in the ready status, records the reason in the delivery history and the audit log, and notifies the member, if any. The use case ends; reassignment is handled in UC009.}
 \ucalt{E1}{4, 6, 8}{The delivery is not assigned to this shipper.}{Access is denied and the use case ends.}
-\ucalt{E2}{4, 6, 8}{The action is not allowed from the current status.}{The system rejects the update; the delivery keeps its status and the Shipper chooses an allowed action.}
+\ucalt{E2}{4, 6, 8}{The action is not allowed from the current status.}{The system rejects the update; the delivery keeps its status and the Shipper chooses an allowed action, continuing from step 3, 5 or 7.}
 \ucalt{E3}{in A3}{No failure reason is entered.}{The system asks for a reason (1--255 characters); the Shipper enters it and A3 continues.}
 \ucflowend
 \ucrow{Postconditions}{Every change is stored in the delivery status history. Delivered: the order is completed and paid, and member points are credited once. Failed: the order remains ready and is available for follow-up and reassignment (UC009).}

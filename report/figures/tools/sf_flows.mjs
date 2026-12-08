@@ -34,6 +34,8 @@ function customer() {
   const m = H / 2;
   d.go("home", "menu", [[C[0] + W, m], [C[1], m]], "View Menu");
   d.go("menu", "opt", [[C[1] + W, m], [C[2], m]], "Choose");
+  // homepage best-seller cards also offer Choose options
+  d.go("home", "opt", [[cx(0) + 40, 0], [cx(0) + 40, -40], [cx(2), -40], [cx(2), 0]], "Choose options", { lx: 0.5 });
   d.go("opt", "cart", [[cx(2), H], [cx(2), R4[1]]], "Add to Cart");
   d.go("home", "reg", [[cx(0), H], [cx(0), R4[1]]], "Register");
   d.go("home", "login", [[cx(0) + 70, H], [cx(0) + 70, 100], [cx(1), 100], [cx(1), R4[1]]], "Log In", { lx: 0.6 });
@@ -61,9 +63,8 @@ function staff() {
   d.go("login", "st", [[C[0] + W, 15], [C[1], 15]], "Log In");
   d.go("st", "login", [[C[1], 37], [C[0] + W, 37]], "Log Out");
   d.go("st", "pos", [[C[1] + W, 15], [C[2], 15]], "New Order");
-  d.go("pos", "st", [[C[2], 37], [C[1] + W, 37]], "Confirm");
   d.go("st", "bx", [[cx(1), H], [cx(1), R[1] + H / 2], [C[2], R[1] + H / 2]], "Bottle Exchange");
-  d.note("The staff menu (sidebar) switches between the three screens at any time. Manager and Admin reach the same screens with their own accounts.", 0, 230, 730, 40);
+  d.note("Confirm on New Order (POS) shows the created order on the same screen. The staff menu (sidebar) switches between the three screens at any time. Manager and Admin reach the same screens with their own accounts.", 0, 230, 730, 40);
   return d;
 }
 

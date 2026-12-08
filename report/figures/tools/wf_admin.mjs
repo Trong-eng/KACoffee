@@ -21,18 +21,19 @@ function fixedBranch(wf, x, y, w, label = "Branch: Hoan Kiem (fixed)") {
 }
 
 function deliveryBoard() {
-  const wf = adminFrame("WF-DeliveryBoard", "Deliveries", "Deliveries", 390, "manager1 · Hoan Kiem");
+  const wf = adminFrame("WF-DeliveryBoard", "Deliveries", "Deliveries", 418, "manager1 · Hoan Kiem");
   fixedBranch(wf, X, 112, 190);
   wf.select(X + 202, 112, 166, "", "All delivery statuses");
   wf.input(X + 380, 112, 178, "", "Order no., name or phone");
   wf.table(X, 152, [["Order no.", 72], ["Recipient / address", 180], ["Status", 96], ["Shipper", 124], ["Action", 86]], [
-    ["KA-0012", "Nguyen Van A, Trang Tien", "Pending", "Select shipper ▾", "[Assign]"],
+    ["KA-0012", "Nguyen Van A, Trang Tien", "Assigned", "shipper1 ▾", "[Reassign]"],
     ["KA-0011", "Le Van D, Ly Thuong Kiet", "Delivering", "shipper1", "–"],
     ["KA-0008", "Pham Thi E, 3 Hang Bong", "Failed", "shipper2 ▾", "[Reassign]"],
     ["KA-0006", "Do Van F, 21 Hang Gai", "Delivered", "shipper1", "–"],
+    ["KA-0005", "Hoang Van G, 5 Hang Ma", "Pending", "Select shipper ▾", "[Assign]"],
   ]);
-  wf.text(X, 290, CW, "Only active shippers of the delivery's branch can be chosen. A Manager sees the own branch; an Admin can filter all branches.", { ...NOTE, h: 34 });
-  wf.box(X, 334, CW, 30, "KA-0012 assigned to shipper1. It now appears in the shipper's list.", { fill: "#f7f7f7", align: "left" });
+  wf.text(X, 318, CW, "Only active shippers of the delivery's branch can be chosen. A Manager sees the own branch; an Admin can filter all branches.", { ...NOTE, h: 34 });
+  wf.box(X, 362, CW, 30, "KA-0012 assigned to shipper1. It now appears in the shipper's list.", { fill: "#f7f7f7", align: "left" });
   return wf;
 }
 
@@ -79,7 +80,7 @@ function employees() {
   wf.input(X + 287, y + 54, 255, "New password (optional)", "Leave empty to keep");
   wf.input(X + 16, y + 108, 255, "Full name", "Tran Van I", { filled: true });
   wf.input(X + 287, y + 108, 255, "Phone", "0911 222 333", { filled: true });
-  wf.checkbox(X + 16, y + 168, "Active", true, 80);
+  wf.checkbox(X + 16, y + 168, "Active", false, 80);
   wf.button(X + 312, y + 164, 100, "Cancel", { h: 26 });
   wf.button(X + 424, y + 164, 118, "Save Changes", { primary: true, h: 26 });
   wf.text(X, 354, 170, "Employee list", { bold: true, size: 13, h: 20 });
@@ -122,11 +123,12 @@ function branches() {
   wf.input(X + 370, y + 54, 172, "City", "Hanoi", { filled: true });
   wf.input(X + 16, y + 108, 172, "Opening hours", "07:00 – 22:30", { filled: true });
   wf.input(X + 200, y + 108, 342, "Map link", "https://maps.example/…");
-  wf.input(X + 16, y + 162, 342, "Image URL and amenities", "Wi-Fi | Parking | Air conditioning");
+  wf.input(X + 16, y + 162, 260, "Image URL", "https://…/hoan-kiem.jpg");
+  wf.input(X + 288, y + 162, 254, "Amenities", "Wi-Fi | Parking | Air conditioning", { filled: true });
   wf.checkbox(X + 16, y + 218, "Active", true, 80);
   wf.button(X + 312, y + 214, 100, "Cancel", { h: 26 });
   wf.button(X + 424, y + 214, 118, "Save Changes", { primary: true, h: 26 });
-  wf.table(X, 408, [["Code", 70], ["Name", 160], ["City", 80], ["Phone", 110], ["Status", 66], ["Action", 72]], [
+  wf.table(X, 408, [["Code", 90], ["Name", 140], ["City", 80], ["Phone", 110], ["Status", 66], ["Action", 72]], [
     ["hoan-kiem", "KACoffee Hoan Kiem", "Hanoi", "024 3825 0000", "Active", "[Edit]"],
     ["cau-giay", "KACoffee Cau Giay", "Hanoi", "024 3768 0000", "Active", "[Edit]"],
     ["dong-da", "KACoffee Dong Da", "Hanoi", "024 3513 0000", "Inactive", "[Edit]"],
@@ -141,10 +143,10 @@ function settings() {
   wf.input(X + 16, y, 260, "Site title", "KACoffee", { filled: true });
   wf.input(X + 288, y, 254, "Delivery fee (VND)", "20000", { filled: true });
   wf.input(X + 16, y + 54, 526, "Home page headline", "Fresh coffee, trusted service and one shared membership…", { filled: true });
-  wf.input(X + 16, y + 108, 526, "Home page subheadline", "Discover signature drinks, easy online ordering…", { filled: true, h: 44 });
+  wf.input(X + 16, y + 108, 526, "Home page subheadline", "Order online for pickup or delivery in Hanoi and collect points at every branch.", { filled: true, h: 44 });
   wf.input(X + 16, y + 180, 260, "Support phone", "1900 1234", { filled: true });
   wf.input(X + 288, y + 180, 254, "Support email", "support@kacoffee.vn", { filled: true });
-  wf.input(X + 16, y + 234, 526, "Public notice", "Delivery is available within Hanoi.", { filled: true, h: 44 });
+  wf.input(X + 16, y + 234, 526, "Public notice", "Delivery is available within Hanoi; the delivery fee is shown at checkout.", { filled: true, h: 44 });
   wf.button(X + 392, y + 300, 150, "Save Settings", { primary: true });
   wf.text(X + 16, y + 306, 360, "The delivery fee applies to new delivery orders.", NOTE);
   return wf;
@@ -180,10 +182,10 @@ function targets() {
 function categories() {
   const wf = adminFrame("WF-CategoryPage", "Categories", "Categories", 500);
   let y = wf.panel(X, 112, CW, 150, "Create category");
-  wf.input(X + 16, y, 200, "Name", "Fruit Tea", { filled: true });
-  wf.input(X + 228, y, 160, "Slug", "fruit-tea", { filled: true });
-  wf.input(X + 400, y, 142, "Display order", "3", { filled: true });
-  wf.input(X + 16, y + 54, 372, "Description", "Tea with fresh fruit");
+  wf.input(X + 16, y, 200, "Name", "Seasonal Drinks", { filled: true });
+  wf.input(X + 228, y, 160, "Slug", "seasonal-drinks", { filled: true });
+  wf.input(X + 400, y, 142, "Display order", "5", { filled: true });
+  wf.input(X + 16, y + 54, 372, "Description", "Limited drinks of the season");
   wf.checkbox(X + 400, y + 76, "Active", true, 60);
   wf.button(X + 462, y + 72, 80, "Save", { primary: true, h: 26 });
   wf.table(X, 276, [["Name", 140], ["Slug", 130], ["Order", 60], ["Active", 70], ["Action", 158]], [
@@ -196,17 +198,17 @@ function categories() {
 function products() {
   const wf = adminFrame("WF-ProductPage", "Products", "Products", 628);
   let y = wf.panel(X, 112, CW, 288, "Create product");
-  wf.select(X + 16, y, 170, "Category", "Coffee");
-  wf.input(X + 198, y, 186, "Name", "Coconut Coffee", { filled: true });
-  wf.input(X + 396, y, 146, "Slug", "coconut-coffee", { filled: true });
+  wf.select(X + 16, y, 170, "Category", "Tea");
+  wf.input(X + 198, y, 186, "Name", "Matcha Latte", { filled: true });
+  wf.input(X + 396, y, 146, "Slug", "matcha-latte", { filled: true });
   wf.select(X + 16, y + 54, 170, "Product type", "Takeaway drink");
-  wf.input(X + 198, y + 54, 110, "Medium price", "45000", { filled: true });
-  wf.input(X + 316, y + 54, 110, "Small (optional)", "39000", { filled: true });
-  wf.input(X + 434, y + 54, 108, "Large (optional)", "55000", { filled: true });
-  wf.input(X + 16, y + 108, 260, "Image URL", "https://…/coconut.jpg");
+  wf.input(X + 198, y + 54, 110, "Medium price", "49000", { filled: true });
+  wf.input(X + 316, y + 54, 110, "Small (optional)", "42000", { filled: true });
+  wf.input(X + 434, y + 54, 108, "Large (optional)", "59000", { filled: true });
+  wf.input(X + 16, y + 108, 260, "Image URL", "https://…/matcha.jpg");
   wf.input(X + 288, y + 108, 120, "Badge", "New", { filled: true });
-  wf.input(X + 420, y + 108, 122, "Flavour note", "Creamy");
-  wf.input(X + 16, y + 162, 526, "Description", "Iced coffee with coconut cream");
+  wf.input(X + 420, y + 108, 122, "Flavour note", "Earthy, milky");
+  wf.input(X + 16, y + 162, 526, "Description", "Japanese matcha with fresh milk");
   wf.checkbox(X + 16, y + 222, "Featured", false, 90);
   wf.checkbox(X + 116, y + 222, "Active", true, 70);
   wf.checkbox(X + 196, y + 222, "Sold online", true, 100);
@@ -248,7 +250,7 @@ function discounts() {
   wf.input(X + 144, y, 150, "Minimum order (VND)", "");
   wf.input(X + 306, y, 112, "Start date", "01/12/2026", { filled: true });
   wf.input(X + 430, y, 112, "End date", "31/12/2026", { filled: true });
-  wf.checkbox(X + 16, y + 62, "Active", true, 80);
+  wf.checkbox(X + 16, y + 62, "Active", false, 80);
   wf.text(X + 100, y + 56, 200, "Description, type and ranks are edited as in the create form.", { ...NOTE, h: 34 });
   wf.button(X + 312, y + 58, 100, "Cancel", { h: 26 });
   wf.button(X + 424, y + 58, 118, "Save Changes", { primary: true, h: 26 });

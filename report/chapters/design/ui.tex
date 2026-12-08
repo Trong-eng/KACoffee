@@ -120,7 +120,7 @@ Each interface is specified by its content, the condition under which it is open
 \paragraph{Product Options}
 \uispec{Product Options (V\_ProductOptionsForm)}
   {Dialog for one product: size, ice level, sugar level, quantity (1--50) and an optional note, with the line total; adds the configured product to the cart (UC013) or saves the changes of a cart line (UC014).}
-  {Any visitor selects ``Choose options'' on the menu, or ``Edit'' on a cart line.}
+  {Any visitor selects ``Choose options'' on the menu or on a best seller of the homepage, or ``Edit'' on a cart line.}
   {Simple}
 
 \paragraph{Cart}
@@ -209,7 +209,7 @@ Each interface is specified by its content, the condition under which it is open
 
 \paragraph{Deliveries}
 \uispec{Deliveries (V\_DeliveryBoard)}
-  {Deliveries in scope with order number, recipient and address, status and shipper, filtered by branch (fixed to the own branch for a Manager), status and text; a shipper selector with Assign or Reassign for pending and failed deliveries (UC009).}
+  {Deliveries in scope with order number, recipient and address, status and shipper, filtered by branch (fixed to the own branch for a Manager), status and text; a shipper selector with Assign for a pending delivery and Reassign for an assigned or failed one (UC009).}
   {A signed-in Manager (own branch) or Admin (all branches) selects ``Deliveries''.}
   {Medium}
 
@@ -233,7 +233,7 @@ Each interface is specified by its content, the condition under which it is open
 
 \paragraph{Branches}
 \uispec{Branches (V\_BranchPage)}
-  {Branch form (code, name, phone, address, city, opening hours, map link, image and amenities, active state) and the branch list. ``New Branch'' empties the form to create a branch (UC029); ``Edit'' on a row loads the branch into the form to change its details and active state (UC030).}
+  {Branch form (code, name, phone, address, city, opening hours, map link, image URL, amenities, active state) and the branch list. ``New Branch'' empties the form to create a branch (UC029); ``Edit'' on a row loads the branch into the form to change its details and active state (UC030).}
   {A signed-in Admin selects ``Branches''.}
   {Medium}
 

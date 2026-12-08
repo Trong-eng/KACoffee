@@ -2,13 +2,13 @@
 
 \subsubsection{Package Diagram}
 
-Our project is constructed based on the MVC (Model -- View -- Controller) architecture. MVC divides the application into a front-end and a back-end, so that the two parts can be developed, tested and updated independently, as long as they keep the same interface between them. Figure~\ref{fig:pk-architecture} shows the three packages, the part of the system in which each one runs and the dependencies between them.
+Our project is constructed based on the MVC (Model -- View -- Controller) architecture. MVC divides the application into a front-end and a back-end, so that the two parts can be developed, tested and updated independently, as long as they keep the same interface between them. Figure~\ref{fig:pk-architecture} shows the three packages, the part of the system in which each one runs and the dependencies between them. The Controller package has a client-side part that runs in the browser and a server-side part that runs on the application server, so it is drawn as two boxes, one in each part of the system.
 
 \diagram[0.32]{PK-Architecture}{Package diagram of the KACoffee architecture}{fig:pk-architecture}{0.95}
 
 \begin{itemize}
   \item \textbf{View} is the presentation layer that runs in the web browser. It contains the screens and forms through which visitors, customers and employees work with the system: it displays data, captures user input and performs simple checks such as required fields. A View object never reads the database; it calls a controller and shows the result.
-  \item \textbf{Controller} carries the logic of the use cases. Most of it runs on the application server and receives requests over HTTP, with data in JSON format. Each server-side controller carries the logic of one use case or of a small group of closely related use cases: it checks the access rights of the user, validates the request, applies the business rules, coordinates the Model objects and returns the result. Cross-cutting rules, such as the token, role and branch checks, are placed in one shared controller so that every protected request is checked in the same way. Two controllers run in the browser instead, because the state they keep belongs to one user's visit: the session controller keeps the tokens and profile of the signed-in user, renews the access token and ends the session, and the cart controller keeps the cart lines until checkout. They are still part of the Controller package and, like the View, reach the server only through HTTP requests; the server prices the cart again when an order is placed.
+  \item \textbf{Controller} carries the logic of the use cases. Most of it runs on the application server and receives requests over HTTP, with data in JSON format. Each server-side controller carries the logic of one use case or of a small group of closely related use cases: it checks the access rights of the user, validates the request, applies the business rules, coordinates the Model objects and returns the result. Cross-cutting rules, such as the token, role and branch checks, are placed in one shared controller so that every protected request is checked in the same way. Two controllers run in the browser instead, because the state they keep belongs to one user's visit: the session controller keeps the tokens and profile of the signed-in user and asks the server-side login controller to renew the access token or to revoke the refresh token at log-out, and the cart controller keeps the cart lines until checkout. They are still part of the Controller package and, like the View, reach the server only through HTTP requests; the server prices the cart again when an order is placed.
   \item \textbf{Model} represents the data of the application and the operations on it. Each Model class corresponds to one table of the database (Section~\ref{sec:data-storage}); it loads, creates and updates its records and keeps the rules that belong to the data itself, such as computing the price of a size or recording a status change.
 \end{itemize}
 
@@ -22,7 +22,7 @@ The design covers all the use cases of the catalogue in Section~3.1, not only th
 
 \input{tables/design/uc_trace}
 
-The access guard (\texttt{C\_AccessGuard}) is not repeated in Table~\ref{tab:uc-trace}: it serves every protected use case, that is, every use case except UC001, UC006, UC007 (log-out only presents the refresh token to be revoked) and UC012--UC015, and checks the token, role and branch of each request before the controller of the use case runs.
+The access guard (\texttt{C\_AccessGuard}) is not repeated in Table~\ref{tab:uc-trace}: it serves every protected use case, that is, every use case except UC001, UC006, UC007 (at log-out the login controller itself checks the refresh token it is asked to revoke) and UC012--UC015, and checks the token, role and branch of each request before the controller of the use case runs.
 
 \subsubsection{Detailed Package Diagram}
 

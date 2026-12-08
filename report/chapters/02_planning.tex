@@ -17,9 +17,9 @@ KACoffee will support coffee chain operations through shared order and membershi
 The proposed system must fulfil the following key requirements:
 
 \begin{itemize}
-  \item \textbf{Separate accounts for each user group:} Customer, Staff, Shipper, Manager and Admin users each have their own login credentials, and Guest is a visitor who has no account yet (Table~\ref{tab:user-groups}). Staff, Shipper and Admin have role-specific sign-in pages and work areas, supported by a shared employee authentication service.
+  \item \textbf{Separate accounts for each user group:} Customer, Staff, Shipper, Manager and Admin users each have their own login credentials, and Guest is a visitor who has no account yet (Table~\ref{tab:user-groups}). Staff, Shipper and Admin have role-specific sign-in pages and work areas, supported by a shared employee authentication service; a Manager signs in on the administration sign-in page and works in the administration area, limited to their own branch.
   \item \textbf{Register and authenticate users:} A customer registers with a unique phone number, full name and password; email is optional. A new account starts at the New membership rank with zero points. Customers sign in with their phone number and employees sign in with an assigned username. Passwords are stored as hashes, and authenticated sessions use access and refresh tokens. Inactive accounts and invalid credentials are rejected, and signed-in users can log out.
-  \item \textbf{Provision internal accounts:} The initial Admin account is provisioned during system setup. Admin can create employee accounts and assign their roles and branches; a Manager can create and update Staff and Shipper accounts of their own branch. Internal users do not use the public customer registration form.
+  \item \textbf{Provision internal accounts:} The initial Admin account is provisioned during system setup. The Admin can create employee accounts and assign their roles and branches; a Manager can create and update Staff and Shipper accounts of their own branch. Internal users do not use the public customer registration form.
   \item \textbf{Support online ordering:} A signed-in customer chooses active products available online, sets supported size, ice and sugar options, manages the cart, selects a branch and either store pickup or delivery (providing recipient and address information for delivery), and may apply a discount code. The system validates the code, calculates the final amount including any delivery fee and records the order with its items and initial status.
   \item \textbf{Support staff-assisted ordering:} Staff create orders for walk-in customers and telephone callers, with product selection, drink customisation, optional member lookup by phone number and eligible discounts. Customers without an account can also be served. The order belongs to the employee's branch and records the employee who created it. Staff of that branch then mark the order as ready, complete a pickup order or cancel an order that is still being prepared.
   \item \textbf{Support discount codes:} Admin views the existing discount codes and creates new ones using a percentage reduction or a fixed amount in VND, with an optional minimum order value and optional eligible membership ranks. A new code is always active and has no validity dates; Admin sets validity dates, deactivates a code or changes its other fields later when updating it. Order processing checks these conditions before applying a code and records its use with the transaction.
@@ -102,7 +102,7 @@ This section examines whether KACoffee can be built and used successfully from f
   \item \textbf{Compatibility:} The interface runs in current versions of the major browsers (Chrome, Edge, Firefox and Safari) on desktop computers, counter tablets and mobile phones, without installing an application. The data layer targets MySQL 8, and Docker is used to package the application and the database for deployment.
 \end{itemize}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Proposed technology stack}
   \label{tab:tech-stack}
@@ -118,7 +118,7 @@ This section examines whether KACoffee can be built and used successfully from f
   \end{tabularx}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Initial risks and mitigation}
   \label{tab:risks}
@@ -134,8 +134,6 @@ This section examines whether KACoffee can be built and used successfully from f
   \end{tabularx}
 \end{table}
 
-\textbf{Feasibility decision:} The team proposes proceeding with the scoped academic project, subject to confirming the course schedule and the shared design. The first checkpoint requires working role-based sign-in and an agreed data model; the next checkpoint requires an integrated order flow. Any additional feature will be considered against these commitments and the time reserved for integration and documentation.
-
 \subsubsection{Operational Feasibility}
 
 \begin{itemize}
@@ -146,7 +144,7 @@ This section examines whether KACoffee can be built and used successfully from f
 
 \subsubsection{Economic Feasibility}
 
-The economic analysis follows the course method: identify the cost and benefit items, give them values, build the cash flow over a number of years and evaluate it with ROI, BEP and NPV. KACoffee has not been operated with real customers yet, so every value below is an \textbf{assumption} for a chain of four branches, the size of the demonstration data; the figures show the order of magnitude and must be recalculated with real transaction volumes and quotations before an investment decision.
+The economic analysis follows the course method: identify the cost and benefit items, give them values, build the cash flow over a number of years and evaluate it with ROI, BEP and NPV. KACoffee has not been operated with real customers yet, so every value below is an \textbf{assumption} for a chain of four branches, matching the four branches of the demonstration data; the figures show the order of magnitude and must be recalculated with real transaction volumes and quotations before an investment decision.
 
 \begin{itemize}
   \item \textbf{Development costs (year 0), VND 255 million:} development team salaries of five members for two months at VND 20 million per member per month (VND 200 million); setting up the servers and training the staff of the four branches (VND 15 million); one tablet for the point-of-sale screen in each branch at VND 10 million (VND 40 million).
@@ -181,13 +179,13 @@ From Table~\ref{tab:cash-flow}:
   \item \textbf{NPV} with a discount rate of 10\%: the present value of the benefits is 121.75 + 184.46 + 167.69 = 473.90 and the present value of the costs is 255.00 + 72.73 + 66.12 + 60.11 = 453.95, so NPV = 473.90 $-$ 453.95 = VND 19.95 million.
 \end{itemize}
 
-The ROI and NPV are positive and the investment is recovered within the third year, so the project is economically feasible under these assumptions. The margin is small, however: if the chain gains fewer online orders than assumed, payback moves beyond three years. The benefits grow with the number of branches while most of the costs do not, so the case becomes stronger as the chain expands.
+The ROI and NPV are positive and the investment is recovered within the third year, so the project is economically feasible under these assumptions. The margin is small, however: the NPV becomes negative if the additional online orders fall below about 18 per day (20 are assumed), and payback moves beyond three years below about 14 per day. The benefits grow with the number of branches while most of the costs do not, so the case becomes stronger as the chain expands.
 
 \subsubsection{Legal \& Regulatory Feasibility}
 
 \begin{itemize}
   \item \textbf{Data privacy:} KACoffee handles customer contact details, delivery addresses and employee account information. The team will minimise the information collected, restrict its visibility by role and use fictional records for development and demonstrations. Passwords and internal account data will not appear in public responses or reports.
-  \item \textbf{Compliance:} Before any real deployment, the team will review applicable data protection obligations, third-party licences and service terms.
+  \item \textbf{Compliance:} Before any real deployment, the team will review the obligations of the Law on Personal Data Protection (Law No.~91/\allowbreak 2025/\allowbreak QH15) and its guiding decree, as well as third-party licences and service terms.
 \end{itemize}
 
 \subsubsection{Market Feasibility}
@@ -198,6 +196,8 @@ The ROI and NPV are positive and the investment is recovered within the third ye
   \item \textbf{Target and value proposition:} The project targets a coffee chain that needs shared membership policies and coordinated sales across several branches. Its value proposition is the combination of customer ordering, assisted sales and internal delivery in one application.
   \item \textbf{User fit:} The team will assess user fit through scenario walkthroughs and feedback on the proposed screens. Adoption levels and competitive advantage remain hypotheses until evaluated with actual operators and customers.
 \end{itemize}
+
+\textbf{Feasibility decision:} Taken together, the five analyses show that KACoffee is feasible: the technology is available and familiar to the team, the workflows fit the business, the investment pays back within three years under the stated assumptions, the legal obligations can be met before a real deployment, and there is a clear need for one system across channels. The team therefore proposes proceeding with the scoped academic project, subject to confirming the course schedule and the shared design. The first checkpoint requires working role-based sign-in and an agreed data model; the next checkpoint requires an integrated order flow. Any additional feature will be considered against these commitments and the time reserved for integration and documentation.
 
 \subsection{Initial Project Plan}
 
@@ -214,7 +214,7 @@ Key reasons for choosing this approach are:
 
 \subsubsection{Project Scope Estimation}
 
-\paragraph{Scope Size:} The project focuses on the transaction flow from account registration and order creation to preparation, collection or delivery, and completion. The analysis covers 38 use cases grouped into eight packages; ten of them (UC001 to UC010) are specified in detail in Section~\ref{sec:uc-details}. Development is organised around the first five, the five core use cases, each owned by one member, with authentication, product data and branch data as the shared foundation. Each core use case is listed with its acceptance focus:
+\paragraph{Scope Size:} The project focuses on the transaction flow from account registration and order creation to preparation, collection or delivery, and completion. The analysis covers 38 use cases grouped into eight packages; ten of them (UC001 to UC010) are specified in detail in Section~\ref{sec:uc-details}. Development is organised around the first five (the core use cases), each owned by one member, with authentication, product data and branch data as the shared foundation. Each core use case is listed with its acceptance focus:
 
 \begin{itemize}
   \item \textbf{UC001 Register as Customer:} Valid registration creates one account; invalid or duplicate input produces an understandable error without creating another account.
@@ -228,7 +228,7 @@ Supporting functions (product, branch and employee management, bottle exchanges,
 
 \paragraph{Time Estimate:} The project will span eight weeks, organised as short iterations and expressed in relative project weeks (Table~\ref{tab:schedule}). The team will confirm calendar dates against the course deadline and adjust task sizes while protecting time for integration and final review.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Proposed schedule and milestones}
   \label{tab:schedule}
@@ -237,7 +237,7 @@ Supporting functions (product, branch and employee management, bottle exchanges,
     \textbf{Period} & \textbf{Planned work} & \textbf{Expected output} \\ \hline
     Week 1 & Confirm scope, accounts, business rules and member responsibilities. & Agreed requirements, initial backlog and use case descriptions. \\ \hline
     Week 2 & Design the data model, screens and API contracts; establish the shared environment. & Schema, interface sketches, contracts and a running project skeleton. \\ \hline
-    Weeks 3 and 4 & Implement registration, role-based sign-in, product access, online and assisted ordering. & Demonstrable UC001 to UC003 with basic access checks. \\ \hline
+    Weeks 3 and 4 & Implement registration, role-based sign-in, product access, online and assisted ordering; discounts are tested with seeded discount codes until UC004 is ready. & Demonstrable UC001 to UC003 with basic access checks. \\ \hline
     Weeks 5 and 6 & Connect discount management, delivery and completion; integrate supporting functions. & UC004 and UC005 plus a connected order and loyalty flow. \\ \hline
     Week 7 & Review permissions and business rules, exercise failure cases and fix integration defects. & Reviewed test results, corrected defects and a stable demo dataset. \\ \hline
     Week 8 & Complete the report, usage guide and presentation; rehearse the demonstration. & Final application package, documentation and team demonstration. \\ \hline
@@ -248,7 +248,7 @@ Supporting functions (product, branch and employee management, bottle exchanges,
 
 The five members will own the five core use cases. Ownership covers requirement analysis, interface and API design, implementation, tests and documentation for the assigned flow. Supporting functions are grouped with the nearest business area (Table~\ref{tab:staffing}).
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \caption{Team structure and responsibilities}
   \label{tab:staffing}

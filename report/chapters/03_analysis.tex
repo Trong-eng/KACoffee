@@ -24,7 +24,12 @@ The system has six concrete actors and three abstract actors:
 
 Each use case is started by exactly one primary actor, so no use case is linked to two actors. When several actors can perform the same use case, they inherit it from a common parent instead (Figure~\ref{fig:uc-actors}): a specialised actor takes part in every use case of its parent with the same role. Guest and User specialise Visitor, so both can browse the menu and use the cart; Customer and Employee specialise User, so both sign in and sign out through UC006 and UC007; Manager specialises Staff and Admin specialises Manager, so a Manager or an Admin can also perform the Staff use cases, and the Staff use cases are drawn only once.
 
-\diagram[0.5]{UC-Actors}{Actors of the KACoffee system and their generalisation}{fig:uc-actors}{0.62}
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=0.62\textwidth,height=0.5\textheight,keepaspectratio]{figures/UC-Actors.pdf}
+  \caption{Actors of the KACoffee system and their generalisation}
+  \label{fig:uc-actors}
+\end{figure}
 
 The use case diagrams of the eight packages follow. A use case that belongs to one package but extends a use case of another package, such as UC016 Apply Discount Code, is drawn again in the diagram of the package that uses it; in the package diagram this appears as the dependency of P2 Online Ordering on P4 Store Operations.
 
@@ -105,7 +110,7 @@ Each use case is specified with the fields of the template, extended with Altern
 
 \input{tables/uc001}
 \input{tables/uc006}
-\Needspace{30\baselineskip}
+\Needspace{12\baselineskip}
 \input{tables/uc007}
 
 \subsubsection{Customer's Use Cases}
@@ -154,13 +159,13 @@ Each activity diagram uses swimlanes to show who performs each action. The left 
 \subsubsection{Customer's Use Cases}
 
 \paragraph{UC002: Place Online Order}
-\diagram[0.84]{AD-UC002}{Activity diagram of UC002 Place Online Order}{fig:ad-uc002}{1.0}
+\diagram[0.88]{AD-UC002}{Activity diagram of UC002 Place Online Order}{fig:ad-uc002}{1.0}
 
 \clearpage
 \subsubsection{Staff's Use Cases}
 
 \paragraph{UC003: Create Staff-Assisted Order}
-\diagram[0.84]{AD-UC003}{Activity diagram of UC003 Create Staff-Assisted Order}{fig:ad-uc003}{1.0}
+\diagram[0.88]{AD-UC003}{Activity diagram of UC003 Create Staff-Assisted Order}{fig:ad-uc003}{1.0}
 
 \clearpage
 \paragraph{UC008: Update Store Order Status}
@@ -197,7 +202,7 @@ The sequence diagrams show, for each use case specified in Section~\ref{sec:uc-d
   \item \textbf{Entity} objects hold the data that the system keeps, such as customers, orders, deliveries and discount codes.
 \end{itemize}
 
-The actor only talks to a boundary object, and a boundary object talks to its controller; entities are reached through the controller. The only message between two boundary objects is in UC007, where the header tells the open protected page that the session has ended. Each diagram is framed and tagged with the code of its use case; the shared interaction, which is not a use case, is tagged with its name. Solid arrows with a filled head are calls and dashed arrows are replies, read from top to bottom. Activation bars show when an object is working; the actor stays active for the whole interaction. In UC006 and UC007 the actor is \emph{User}, the abstract actor of Section~3.1 that generalises Customer and Employee, as in their activity diagrams. Combined fragments model the alternative and exception flows of the use case tables: \texttt{alt} for mutually exclusive branches, \texttt{opt} for an optional step and \texttt{loop} for repeated actions. A \texttt{ref} fragment points to another interaction that is drawn once and reused: the extending use cases Apply Discount Code (UC016) and Look Up Member (UC021), and the Award Loyalty Points interaction, which the system performs inside UC005 and UC008 and which is therefore not a use case. The controller of the base use case sends the first message of the referenced interaction to a gate on the border of the \texttt{ref} frame and receives the reply from it; the frame covers the lifelines of the base diagram that also take part in the referenced interaction. Participants who never use the system directly, such as the store customer in UC003 and UC010, are left out because they exchange no messages with it.
+The actor only talks to a boundary object, and a boundary object talks to its controller; entities are reached through the controller. The only message between two boundary objects is in UC007, where the header tells the open protected page that the session has ended. In the same diagram the session controller, which keeps the tokens in the browser, does not touch the stored refresh token itself: it asks the login controller on the server to log out, and that controller finds the token and revokes it. Each diagram is framed and tagged with the code of its use case; the shared interaction, which is not a use case, is tagged with its name. Solid arrows with a filled head are calls and dashed arrows are replies, read from top to bottom. Activation bars show when an object is working; the actor stays active for the whole interaction. In UC006 and UC007 the actor is \emph{User}, the abstract actor of Section~3.1 that generalises Customer and Employee, as in their activity diagrams. Combined fragments model the alternative and exception flows of the use case tables: \texttt{alt} for mutually exclusive branches, \texttt{opt} for an optional step, \texttt{loop} for repeated actions and \texttt{break} for an exception that ends the enclosing loop and with it the use case, as when a delivery in UC005 is not assigned to the shipper. A \texttt{ref} fragment points to another interaction that is drawn once and reused: the extending use cases Apply Discount Code (UC016) and Look Up Member (UC021), and the Award Loyalty Points interaction, which the system performs inside UC005 and UC008 and which is therefore not a use case. The controller of the base use case sends the first message of the referenced interaction to a gate on the border of the \texttt{ref} frame and receives the reply from it; the frame covers the lifelines of the base diagram that also take part in the referenced interaction. Participants who never use the system directly, such as the store customer in UC003 and UC010, are left out because they exchange no messages with it.
 
 Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams.
 
@@ -224,23 +229,23 @@ Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams
 
 \clearpage
 \paragraph{UC007: Log Out}
-\diagram[0.86]{SD-UC007}{Sequence diagram of UC007 Log Out}{fig:sd-uc007}{0.85}
+\diagram[0.86]{SD-UC007}{Sequence diagram of UC007 Log Out}{fig:sd-uc007}{1.0}
 
 \clearpage
 \subsubsection{Customer's Use Cases}
 
 \paragraph{UC002: Place Online Order}
-\diagram[0.85]{SD-UC002}{Sequence diagram of UC002 Place Online Order}{fig:sd-uc002}{1.0}
+\diagram[0.87]{SD-UC002}{Sequence diagram of UC002 Place Online Order}{fig:sd-uc002}{1.0}
 
 \clearpage
 \subsubsection{Staff's Use Cases}
 
 \paragraph{UC003: Create Staff-Assisted Order}
-\diagram[0.85]{SD-UC003}{Sequence diagram of UC003 Create Staff-Assisted Order}{fig:sd-uc003}{1.0}
+\diagram[0.87]{SD-UC003}{Sequence diagram of UC003 Create Staff-Assisted Order}{fig:sd-uc003}{1.0}
 
 \clearpage
 \paragraph{UC008: Update Store Order Status}
-\diagram[0.88]{SD-UC008}{Sequence diagram of UC008 Update Store Order Status}{fig:sd-uc008}{1.0}
+\diagram[0.91]{SD-UC008}{Sequence diagram of UC008 Update Store Order Status}{fig:sd-uc008}{1.0}
 
 \clearpage
 \paragraph{UC010: Process Bottle Exchange}
@@ -250,7 +255,7 @@ Table~\ref{tab:analysis-classes} lists the analysis classes used in the diagrams
 \subsubsection{Shipper's Use Cases}
 
 \paragraph{UC005: Update Delivery Status}
-\diagram[0.85]{SD-UC005}{Sequence diagram of UC005 Update Delivery Status}{fig:sd-uc005}{1.0}
+\diagram[0.87]{SD-UC005}{Sequence diagram of UC005 Update Delivery Status}{fig:sd-uc005}{1.0}
 
 \clearpage
 \subsubsection{Manager's and Admin's Use Cases}
@@ -302,12 +307,13 @@ Besides the functional requirements described by the use cases, the system must 
   \item Every protected operation must check the role of the user (role-based access control) and, for Staff, Shipper and Manager, the branch of the user. Customers can read and change only their own records, and shippers can update only the deliveries assigned to them.
   \item Access tokens must expire after a short time (one hour), after which the user must use a valid refresh token or sign in again.
   \item Data exchanged between the browser and the server must be encrypted with HTTPS in production.
-  \item Important business actions, such as creating orders, changing order and delivery status, assigning deliveries and processing bottle exchanges, must be recorded in an audit log with the acting user and the time.
+  \item Important business actions, such as creating orders, changing order status, assigning deliveries, recording delivery outcomes and processing bottle exchanges, must be recorded in an audit log with the acting user and the time.
 \end{itemize}
 
+\Needspace{6\baselineskip}
 \textbf{Cultural and Political Requirements:}
 \begin{itemize}
   \item The user interface is presented in Vietnamese, the language of the customers and employees; prices are shown in Vietnamese đồng (VND) and phone numbers follow the Vietnamese format.
-  \item The collection and processing of customers' personal data (name, phone number, email and address) must comply with Vietnam's regulations on personal data protection (Decree 13/2023/ND-CP); customers can view and update their own profile.
+  \item The collection and processing of customers' personal data (name, phone number, email and address) must comply with the Law on Personal Data Protection (Law No.~91/\allowbreak 2025/\allowbreak QH15) and its guiding decree; customers can view and update their own profile.
   \item The customer-facing screens must conform to WCAG 2.1 level AA, which covers, for example, colour contrast, text resizing, keyboard operation and clear validation messages, so that customers of all ages can order without help.
 \end{itemize}

@@ -15,10 +15,11 @@ export default function () {
       { id: "aud", kind: "entity", name: "AuditLog" },
     ],
     gaps: 60,
+    compact: true,
   });
   s.call("st", "ui", "openPOS(source)");
   s.call("ui", "ctl", "getInStoreProducts()");
-  s.callRet("ctl", "pr", "findInStore()", "products");
+  s.callRet("ctl", "pr", "findInStore(null)", "products");
   s.ret("ctl", "ui", "products");
   s.ret("ui", "st", "product list");
   s.loop("for each line item", () => s.callRet("st", "ui", "addItem(product, options)", "items, subtotal"));
@@ -35,23 +36,33 @@ export default function () {
   s.opt("member phone entered", () => s.callRet("ctl", "cus", "findActiveByPhone(phone)", "customer | null"));
   s.callRet("ctl", "pr", "findInStore(productIds)", "products");
   s.self("ctl", "checkItemsAndDelivery()");
-  s.opt("discount code entered", () => {
-    s.self("ctl", "requireMember()");
-    s.refCall("ctl", "Apply Discount\nCode (UC016)", ["dc"], "validate(code, customer, subtotal)", "discount or reason");
-  });
-  s.self("ctl", "calculateTotal()");
+  // E3 (and E1 left in the form): items, delivery data or member rejected before the discount
   s.alt(
-    ["a check failed", () => {
+    ["items, delivery or member invalid", () => {
       s.ret("ctl", "ui", "error: reason", { end: false });
       s.ret("ui", "st", "show reason", { end: false });
     }],
-    ["order valid", () => {
-      s.callRet("ctl", "ord", "create(branch, source, staff, items)", "order");
-      s.callRet("ctl", "ord", "addStatusHistory(created)", "history");
-      s.opt("discount applied", () => s.callRet("ctl", "dc", "recordUsage(customer, order)", "usage"));
-      s.callRet("ctl", "aud", "record(orderCreated)", "entry");
-      s.ret("ctl", "ui", "order, discount, total");
-      s.ret("ui", "st", "created order, discount, total");
+    ["items, delivery and member valid", () => {
+      s.opt("discount code entered", () => {
+        s.self("ctl", "requireMember()");
+        s.refCall("ctl", "Apply Discount\nCode (UC016)", ["dc"], "validate(code, customer, subtotal)", "discount or reason");
+      });
+      s.self("ctl", "calculateTotal()");
+      // E2: code without a member, or an invalid code
+      s.alt(
+        ["discount code rejected", () => {
+          s.ret("ctl", "ui", "error: reason", { end: false });
+          s.ret("ui", "st", "show reason", { end: false });
+        }],
+        ["no code or code valid", () => {
+          s.callRet("ctl", "ord", "create(orderData, items)", "order");
+          s.callRet("ctl", "ord", "addStatusHistory(created)", "history");
+          s.opt("discount applied", () => s.callRet("ctl", "dc", "recordUsage(customer, order)", "usage"));
+          s.callRet("ctl", "aud", "record(orderCreated)", "entry");
+          s.ret("ctl", "ui", "order, discount, total");
+          s.ret("ui", "st", "created order, discount, total");
+        }],
+      );
     }],
   );
   return s.finish();

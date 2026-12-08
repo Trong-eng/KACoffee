@@ -40,7 +40,7 @@ export default function () {
   d.flow("open", "list", "r", "l");
   d.flow("list", "dE");
   d.flow("dE", "e0", "r", "l", { label: "[none]", lx: 0, oy: -11 });
-  d.flow("dE", "pick", "b", "t", { label: "[has deliveries]", lx: -1, ox: 56, oy: 14 });
+  d.flow("dE", "pick", "b", "t", { label: "[has deliveries]", lx: -1, ox: -72, oy: 5 });
   d.flow("pick", "sp", "r", "l");
   d.flow("sp", "start", "b", "t");
   d.flow("start", "sd", "r", "l");

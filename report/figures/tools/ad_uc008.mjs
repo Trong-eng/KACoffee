@@ -1,4 +1,4 @@
-import { Activity } from "./lib.mjs";
+import { Activity, ST } from "./lib.mjs";
 
 // AD-UC008 Update Store Order Status
 export default function () {
@@ -7,7 +7,7 @@ export default function () {
     pre: "Staff is signed in and assigned to a branch.",
     post: "The order has a new status and a status history entry.",
     lanes: ["Staff", "KACoffee System"],
-    laneWs: [260, 560],
+    laneWs: [260, 600],
   });
   const T = 0, S = 1;
   d.start("s", T, 0);
@@ -22,10 +22,15 @@ export default function () {
   d.decision("dS", S, 6.9);
   d.action("ready", "Notify the member; create a delivery record for delivery orders", S, 8.2, { w: 160, h: 64, dx: -180 });
   d.action("canc", "Set the payment status to cancelled", S, 8.2, { w: 150, h: 64 });
-  d.action("comp", "Record payment as paid; award member points", S, 8.2, { w: 160, h: 64, dx: 180 });
-  d.decision("m", S, 9.7);
-  d.action("show", "Display the updated order", S, 10.7, { w: 190 });
-  d.end("e", S, 11.7);
+  d.action("comp", "Record the payment as paid", S, 8.2, { w: 160, h: 64, dx: 180 });
+  // A2: points only if the order belongs to a member and none were awarded yet
+  d.decision("dP", S, 9.25, { dx: 180 });
+  d.action("pts", "Award loyalty points; upgrade rank if reached", S, 10.3, { w: 170, h: 50, dx: 180 });
+  // one merge for the four branches; a larger diamond so that two flows can enter from the right
+  const mz = 48, cxS = d.cx(S);
+  d.vertex("m", "", cxS - mz / 2, d.cy(11.2) - mz / 2, mz, mz, ST.decision);
+  d.action("show", "Display the updated order", S, 12.1, { w: 190 });
+  d.end("e", S, 13);
 
   d.flow("s", "open");
   d.flow("open", "list", "r", "l");
@@ -42,8 +47,13 @@ export default function () {
   d.flow("dS", "comp", "r", "t", { label: "[completed, pickup only]", lx: -0.3, oy: -10 });
   d.flow("ready", "m", "b", "l");
   d.flow("canc", "m", "b", "t");
-  d.flow("comp", "m", "b", "r");
+  d.flow("comp", "dP");
+  d.flow("dP", "pts", "b", "t", { label: "[member, no points yet]", lx: -0.1, ox: -76 });
+  const mn = d.nodes.m, facet = [mn.x + 0.75 * mn.w, mn.y + 0.25 * mn.h];
+  d.edge("pts", "m", [d.port("pts", "b"), [d.port("pts", "b")[0], facet[1]], facet]);
+  d.edge("dP", "m", [d.port("dP", "r"), [cxS + 285, d.port("dP", "r")[1]], [cxS + 285, d.port("m", "r")[1]], d.port("m", "r")],
+    { label: "[otherwise]", lx: -0.8, oy: -10 });
   d.flow("m", "show");
   d.flow("show", "e");
-  return d.finish(12.7);
+  return d.finish(14);
 }

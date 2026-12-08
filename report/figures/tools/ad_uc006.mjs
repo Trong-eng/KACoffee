@@ -4,7 +4,7 @@ import { Activity } from "./lib.mjs";
 export default function () {
   const d = new Activity("AD-UC006", {
     title: "Log In",
-    pre: "The user has an active customer or employee account.",
+    pre: "The user has an active account: a customer account created through UC001, or an employee account provisioned by Admin or Manager.",
     post: "The user is authenticated and the work area of the user's role is displayed.",
     lanes: ["User", "KACoffee System"],
   });
