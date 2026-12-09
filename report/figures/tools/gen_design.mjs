@@ -46,8 +46,8 @@ const write = (name, text) => {
 // a \small row of k lines takes about (k + 0.15) * 0.94 of them.
 const plain = (t) => String(t).replace(/\\allowbreak\{\}/g, "").replace(/\\text\w+\{\}/g, "x")
   .replace(/\\[a-zA-Z]+/g, "").replace(/[{}$\\]/g, "");
-const cellLines = (t, w) => Math.max(1, Math.ceil(plain(t).length * 0.165 / (w - 0.15)));
-const rowH = (cells, widths) => (Math.max(...cells.map((c, i) => cellLines(c, widths[i]))) + 0.15) * 0.94;
+const cellLines = (t, w) => Math.max(1, Math.ceil(plain(t).length * 0.151 / (w - 0.15)));
+const rowH = (cells, widths) => (Math.max(...cells.map((c, i) => cellLines(c, widths[i]))) + 0.15) * 0.83;
 const ns = (h) => `\\Needspace{${(Math.ceil(h * 10) / 10).toFixed(1)}\\baselineskip}`;
 // A table whose rows take at most SHORT lines never breaks; a longer one keeps
 // at least two rows and MINPART lines of rows on each side of a page break, so
@@ -67,7 +67,7 @@ const layout = (widths, head, rows) => {
 const longtable = (cols, widths, head, rows) => {
   const { tie } = layout(widths, head, rows);
   return [
-    "{\\small\\setlength{\\tabcolsep}{4pt}",
+    "{\\footnotesize\\setlength{\\tabcolsep}{4pt}",
     `\\begin{longtable}{${cols}}`,
     "  \\hline", `  ${head.join(" & ")}${TIE}`, "  \\endfirsthead", "  \\hline", `  ${head.join(" & ")} \\\\ \\hline`, "  \\endhead",
     ...rows.map((r, i) => `  ${r.join(" & ")}${tie[i] ? TIE : " \\\\ \\hline"}`),
