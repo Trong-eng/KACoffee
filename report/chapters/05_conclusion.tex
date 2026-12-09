@@ -4,9 +4,9 @@
 
 This report has planned, analysed and designed KACoffee, a web platform that brings the online ordering, in-store sales, delivery, membership and administration of a coffee shop chain into one system. Its central idea is that every order, whether a customer places it online or a staff member enters it at the counter, follows one lifecycle from creation to completion, so that prices, discounts, loyalty points, bottle exchanges and reports are calculated in the same way at every branch. Each user group (guests and customers, counter staff, shippers, managers and administrators) works in its own part of the application, and managers only see the data of their own branch.
 
-The planning chapter showed that the project is feasible. The team has used the chosen technologies in earlier coursework, the proposed workflows follow the existing responsibilities of a coffee business, and, under the stated assumptions for four branches, the investment of VND 255 million returns an ROI of 17.2\% over three years, breaks even after 2.4 years and has a positive NPV of VND 19.95 million at a 10\% discount rate. The same analysis showed where the result is sensitive: it depends mainly on the number of additional online orders, and the margin disappears if the chain receives fewer than about 18 online orders a day.
+The planning chapter showed that the project is feasible. The team has used the main technologies (React, FastAPI and MySQL) in earlier coursework, the proposed workflows follow the existing responsibilities of a coffee business, and, under the stated assumptions for four branches, the investment of VND 255 million returns an ROI of 17.2\% over three years, breaks even after 2.4 years and has a positive NPV of VND 19.95 million at a 10\% discount rate. The same analysis showed where the result is sensitive: it depends mainly on the number of additional online orders, and the margin disappears if the chain receives fewer than about 18 online orders a day.
 
-The analysis chapter described the required behaviour in 38 use cases, grouped into eight packages by business area, with performance, operational, security, and cultural and political requirements, including the protection of personal data. The ten core use cases, which cover registration, sign-in and log-out, online and in-store ordering, discount codes, order processing, delivery assignment and progress, and bottle exchanges, are specified step by step with their alternative and exception flows, and each has an activity diagram. Their interactions are shown in thirteen sequence diagrams, including the extending use cases and the shared interaction that awards loyalty points.
+The analysis chapter described the required behaviour in 38 use cases, grouped into eight packages by business area, with performance, operational, security, and cultural and political requirements, including the protection of personal data. The ten use cases specified in detail, the five core use cases and five supporting ones, which cover registration, sign-in and log-out, online and in-store ordering, discount codes, order processing, delivery assignment and progress, and bottle exchanges, are specified step by step with their alternative and exception flows, and each has an activity diagram. Their interactions are shown in thirteen sequence diagrams, including the extending use cases and the shared interaction that awards loyalty points.
 
 The design chapter turned this analysis into a structure that can be implemented directly. The system follows the Model--View--Controller architecture, with 23 Model, 29 View and 28 Controller classes; every use case is traced to the View and Controller classes that carry it out, and every message in the sequence diagrams is a method of a design class. The data is stored in a relational database of 23 tables and 227 columns, designed so that past orders keep their prices and discounts after the catalogue changes and so that business rules such as ``an order earns loyalty points at most once'' are enforced by the database itself. The user interface is specified as 28 interfaces with their content, opening conditions and complexity, together with the screen flow of each user group.
 
@@ -14,7 +14,7 @@ The main difficulties of the project came from rules that cross several parts of
 
 \subsection{Future Work}
 
-The current scope covers a browser-based application for the chain's branches in Hanoi. The following extensions are planned for later versions:
+The current scope covers a browser-based application, with delivery limited to addresses in Hanoi. The following extensions are planned for later versions:
 
 \begin{itemize}
   \item \textbf{Online payment:} integrate payment gateways and e-wallets so that customers can pay for online orders in advance.
@@ -22,5 +22,5 @@ The current scope covers a browser-based application for the chain's branches in
   \item \textbf{Live delivery tracking:} show the shipper's position to the customer during a delivery.
   \item \textbf{Ingredient stock management:} track ingredient stock per branch and mark products as unavailable when an ingredient runs out.
   \item \textbf{Mobile application:} provide a mobile application for customers and shippers in addition to the web interface.
-  \item \textbf{Wider delivery area:} extend delivery beyond Hanoi when the chain opens branches in other cities.
+  \item \textbf{Wider delivery area:} extend delivery to other cities.
 \end{itemize}
